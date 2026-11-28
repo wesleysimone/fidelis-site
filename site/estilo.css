@@ -274,3 +274,65 @@ main { padding-top: var(--topo-h); } /* o kit já reserva o espaço da barra ama
 .tabela-res tfoot th { border-top: 2px solid var(--marinho); border-bottom: 0; }
 .tabela-res small { color: var(--texto-suave); font-size: .8rem; }
 @media (max-width: 560px) { .tabela-res { font-size: .86rem; } .tabela-res th, .tabela-res td { padding: 8px 4px; } }
+/* ===== Página inicial — sugestões #002 a #008 (v0.4.0) ===== */
+/* #003 Nossos serviços: cartões um pouco mais largos, ícones maiores, texto com mais contraste */
+#servicos > .cards-inicio { max-width: calc(var(--largura) + 80px); }
+.cards-inicio .card { padding: 28px 22px; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.cards-inicio .card:hover { box-shadow: 0 14px 32px rgba(8, 29, 48, .14); }
+.cards-inicio .ic { width: 56px; height: 56px; border-radius: 14px; }
+.cards-inicio .ic svg { width: 28px; height: 28px; }
+.cards-inicio .card p { color: var(--texto); }
+.cards-inicio h3 { font-size: 1.08rem; }
+
+/* #004 FIDELIS MEI */
+.app-marca { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.app-marca img { width: 31px; height: 34px; }
+.app-in .cab-txt + .cab-txt { margin-top: 12px; }
+.lista-recursos-ic { gap: 22px 26px; }
+.lista-recursos-ic li { display: grid; grid-template-columns: 26px 1fr; column-gap: 10px; align-items: start; align-content: start; padding: 8px 0 8px 14px; }
+.lista-recursos-ic svg { width: 22px; height: 22px; fill: none; stroke: var(--ouro); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; grid-row: span 2; margin-top: 1px; }
+.lista-recursos-ic b, .lista-recursos-ic span { grid-column: 2; }
+.nota-prevista { margin: 18px 0 0; font-size: .82rem; color: rgba(248, 245, 239, .65); }
+
+/* #005 Ferramentas: 3 por linha, cartões largos e baixos */
+.cards-ferr3 { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; }
+.card-ferr3 { flex-direction: row; align-items: flex-start; gap: 16px; padding: 22px 20px; }
+.card-ferr3:hover { box-shadow: 0 14px 32px rgba(8, 29, 48, .14); }
+.card-ferr3 .ic { margin: 0; }
+.cf-txt { display: flex; flex-direction: column; gap: 6px; flex: 1; min-height: 100%; }
+.cf-txt h3 { font-size: 1rem; margin: 0; }
+.cf-txt p { color: var(--texto); }
+.cf-rodape { margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cf-rodape .mais { margin: 0; padding: 0; }
+.cf-valid { font-size: .74rem; color: var(--cinza); border: 1px solid #d9dee4; border-radius: 999px; padding: 2px 9px; }
+.nota-valid { text-align: center; max-width: 760px; margin: 22px auto 0; font-size: .86rem; color: var(--cinza); }
+#ferramentas .centro { margin-top: 26px; }
+
+/* #006 Quem somos */
+.prop-in:has(.simbolos-ic) { align-items: center; }
+.simbolos-ic { grid-auto-rows: 1fr; }
+.simbolos-ic li { display: flex; gap: 16px; align-items: center; border: 1px solid rgba(212, 175, 117, .55); border-left: 4px solid var(--ouro); }
+.simbolos-ic svg { width: 36px; height: 36px; flex-shrink: 0; fill: none; stroke: var(--ouro); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.simbolos-ic b { font-size: .95rem; margin-bottom: 4px; }
+
+/* #008 Chamada final */
+.chamada-inicio { padding-top: 56px; padding-bottom: 56px; }
+.chamada-inicio .chamada-in { max-width: 760px; }
+.chamada-botoes { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.chamada-botoes .btn { width: 270px; transition: background .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s; }
+.chamada-botoes .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, .25); }
+.btn-contador { background: transparent; border-color: var(--ouro); color: var(--ouro-claro); }
+.btn-contador:hover { background: rgba(212, 175, 117, .12); }
+.btn-contador svg { width: 18px; height: 18px; fill: currentColor; }
+.chamada-selos { margin: 22px 0 0 !important; font-size: .86rem; color: var(--ouro-claro) !important; letter-spacing: .02em; }
+.chamada-selos span { white-space: nowrap; display: inline-block; }
+.chamada-selos i { font-style: normal; margin: 0 8px; color: var(--ouro); }
+
+@media (max-width: 1000px) { .cards-ferr3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 860px) { .simbolos-ic { grid-auto-rows: auto; } }
+@media (max-width: 560px) {
+  .cards-ferr3 { grid-template-columns: 1fr; }
+  .chamada-botoes { flex-direction: column; align-items: stretch; }
+  .chamada-botoes .btn { width: 100%; }
+  .cards-ferr3 { grid-auto-rows: auto; }
+}

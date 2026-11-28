@@ -25,7 +25,20 @@ const ICONES = {
   grafico: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   calc: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h2M12 11h0M16 11h0M8 15h2M12 15h0M16 15h0M8 19h2M12 19h4"/>',
   celular: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
-  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'
+  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  financeiro: '<path d="M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l11-4 2 4M16 13.5h2"/>',
+  limite: '<path d="M4 18a8 8 0 1 1 16 0M12 18l4-6M2 18h20"/>',
+  crescimento: '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+  agenda: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8.5 15l2.5 2.5 4.5-4.5"/>',
+  relatorio: '<path d="M6 2h9l5 5v15H6zM14 2v6h6M9.5 18v-3M12.5 18v-5M15.5 18v-2"/>',
+  dinheiro: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 10v4M18 10v4"/>',
+  sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  maleta: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12.5h18M11 12.5v2h2v-2"/>',
+  custo: '<circle cx="9" cy="7" r="3.5"/><path d="M2 21c0-3.9 3.1-7 7-7 1.4 0 2.7.4 3.8 1.1"/><circle cx="18" cy="17" r="4"/><path d="M18 15v4"/>',
+  balanca: '<path d="M12 3v18M8 21h8M5 7h14M5 7l-3 7c0 1.7 1.3 2.5 3 2.5s3-.8 3-2.5zM19 7l-3 7c0 1.7 1.3 2.5 3 2.5s3-.8 3-2.5z"/>',
+  cruz: '<path d="M12 2.5v19M6.5 8h11"/>',
+  coluna: '<path d="M4.5 4h15M6 6.8h12M8 6.8v11.5M12 6.8v11.5M16 6.8v11.5M5.5 18.3h13M4 21h16"/>',
+  arco: '<path d="M3 20.5C6.5 10 13 5.5 20.5 4M15.5 2.8l5 1.2-2.3 4.6"/>'
 };
 const icone = (n) => `<div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONES[n] || ICONES.grafico}</svg></div>`;
 const selo = (s) => ({ consulta: '<span class="selo">Sob consulta</span>', futuro: '<span class="selo selo-futuro">Em breve</span>', 'em-breve': '<span class="selo selo-futuro">Em breve</span>', dev: '<span class="selo selo-futuro">Em desenvolvimento</span>', teste: '<span class="selo selo-futuro">Em validação</span>' }[s] || '');
@@ -166,14 +179,18 @@ const blocoApp = (L) => `
     <section class="secao secao-marinho" id="fidelis-mei">
       <div class="app-in">
         <div>
-          <p class="sobre-titulo">FIDELIS MEI ${selo('dev')}</p>
-          <h2>Seu MEI organizado, no computador e no celular</h2>
-          <p class="cab-txt">Aplicativo de gestão empresarial <b>incluso no seu plano de acompanhamento contábil FIDELIS, sem cobrança adicional</b>. Também poderá ser contratado separadamente.</p>
+          <p class="sobre-titulo app-marca"><img src="${L('assets/simbolo-dourado-160.png')}" alt="" width="31" height="34">FIDELIS MEI ${selo('dev')}</p>
+          <h2>Seu negócio organizado na palma da mão.</h2>
+          <p class="cab-txt">Organize suas finanças, acompanhe seu faturamento e mantenha suas obrigações em dia com o FIDELIS MEI.</p>
+          <p class="cab-txt"><b>Incluso nos planos de acompanhamento contábil elegíveis da FIDELIS, sem cobrança adicional.</b> Também poderá ser contratado separadamente.</p>
           <div class="hero-acoes"><a class="btn btn-ouro" href="${L('fidelis-mei/')}">Conheça o FIDELIS MEI</a></div>
         </div>
-        <ul class="lista-recursos">
-${C.appRecursos.map(([t, d]) => `          <li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('\n')}
-        </ul>
+        <div>
+          <ul class="lista-recursos lista-recursos-ic">
+${C.inicioApp.map(([ic, t, d]) => `            <li><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[ic]}</svg><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('\n')}
+          </ul>
+          <p class="nota-prevista">Funcionalidades previstas para a primeira versão do aplicativo.</p>
+        </div>
       </div>
     </section>`;
 
@@ -194,6 +211,20 @@ ${C.ferramentas.map((f) => f.situacao === 'teste'
         </article>`).join('\n')}
       </div>`;
 
+const ferramentasInicio = (L) => `
+      ${cab('Ferramentas gratuitas', 'Calculadoras e simuladores gratuitos', 'Simule valores trabalhistas, tributários e empresariais de forma simples, prática e sem necessidade de cadastro.')}
+      <div class="cards cards-ferr3">
+${C.ferramentas.map((f) => `        <a class="card card-link card-ferr3" id="${f.slug}" href="${L('ferramentas/' + f.slug + '/')}">
+          ${icone(f.icone)}
+          <div class="cf-txt">
+            <h3>${esc(f.card[0])}</h3>
+            <p>${esc(f.card[1])}</p>
+            <span class="cf-rodape"><span class="mais">${f.situacao === 'teste' ? 'Testar agora' : esc(f.acao)} →</span>${f.situacao === 'teste' ? '<small class="cf-valid">Em validação</small>' : ''}</span>
+          </div>
+        </a>`).join('\n')}
+      </div>
+      ${C.ferramentas.some((f) => f.situacao === 'teste') ? '<p class="nota nota-valid">As ferramentas marcadas “Em validação” estão em revisão técnica: os resultados são preliminares e servem como estimativa até a conclusão da validação.</p>' : ''}`;
+
 const blocoDuvidas = () => `
       <div class="faq">
 ${C.duvidas.map(([q, r]) => `        <details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('\n')}
@@ -205,6 +236,19 @@ const chamada = (L, titulo = 'Vamos conversar sobre o seu negócio?', texto = 'C
         <h2>${esc(titulo)}</h2>
         <p>${esc(texto)}</p>
         <a class="btn btn-ouro" href="${L('proposta/')}">Solicitar proposta</a>
+      </div>
+    </section>`;
+
+const chamadaInicio = (L) => `
+    <section class="secao chamada chamada-inicio">
+      <div class="chamada-in">
+        <h2>Conte com a FIDELIS para suas necessidades contábeis.</h2>
+        <p>Seja para sua empresa, seu MEI ou suas obrigações pessoais, oferecemos orientação especializada e soluções adequadas às suas necessidades, com transparência e responsabilidade.</p>
+        <div class="chamada-botoes">
+          <a class="btn btn-ouro" href="${L('proposta/')}">Solicitar proposta</a>
+          <a class="btn btn-contador${E.whatsapp ? ' js-whats' : ''}" href="${E.whatsapp ? zap('Olá! Quero falar com um contador da FIDELIS.') : L('contato/')}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.5c0 2.4.7 4.7 2 6.7L3 29l7-2.2c1.9 1 4 1.6 6 1.6 7 0 12.7-5.6 12.7-12.5S23 3 16 3z"/></svg>Fale com um contador</a>
+        </div>
+        <p class="chamada-selos"><span>Atendimento personalizado</span><i aria-hidden="true">•</i><span>Propostas transparentes</span><i aria-hidden="true">•</i><span>Atendimento online</span></p>
       </div>
     </section>`;
 
@@ -223,7 +267,6 @@ pagina('', 'Início', 'Início', 'Contabilidade e consultoria em Brasília para 
           <div class="hero-acoes">
             <a class="btn btn-ouro" href="${L('servicos/')}" id="hero-servicos">Conheça nossos serviços</a>
             <a class="btn btn-linha" href="${L('proposta/')}">Solicitar proposta</a>
-            <a class="btn btn-linha" href="${L('fidelis-mei/')}">Conheça o FIDELIS MEI</a>
           </div>
         </div>
         <div class="hero-simbolo"><img src="${L('assets/simbolo-dourado.png')}" alt="Símbolo da FIDELIS: letra F dourada com cruz, coluna e arco ascendente" width="550" height="600"></div>
@@ -238,13 +281,20 @@ ${C.necessidades.map((n) => `        <a href="${L(n.href)}">${esc(n.rotulo)}<spa
     </section>
 
     <section class="secao secao-creme" id="servicos">
-      ${cab('Nossos serviços', 'Contabilidade, impostos e pessoas', 'Atendimento para o microempreendedor, para empresas em crescimento e para a sua declaração de Imposto de Renda.')}
-${cardsGrupos(L)}
+      ${cab('Nossos serviços', 'Soluções contábeis para pessoas e empresas.', 'Oferecemos soluções contábeis, tributárias e trabalhistas para microempreendedores, empresas e pessoas físicas, com segurança, responsabilidade e atendimento personalizado.')}
+      <div class="cards cards-4 cards-inicio">
+${C.inicioServicos.map((g) => `        <a class="card card-link" href="${L(`servicos/${g.id}/`)}">
+          ${icone(g.icone)}
+          <h3>${esc(g.titulo)}</h3>
+          <p>${esc(g.texto)}</p>
+          <span class="mais">${esc(g.botao)} →</span>
+        </a>`).join('\n')}
+      </div>
     </section>
 ${blocoApp(L)}
 
     <section class="secao" id="ferramentas">
-${blocoFerramentas(L)}
+${ferramentasInicio(L)}
       <p class="centro"><a class="btn btn-linha-escura" href="${L('ferramentas/')}">Ver todas as ferramentas</a></p>
     </section>
 
@@ -252,23 +302,24 @@ ${blocoFerramentas(L)}
       <div class="prop-in">
         <div class="prop-txt">
           <p class="sobre-titulo">Quem somos</p>
-          <h2>Fidelis: fiel, leal e digno de confiança</h2>
-          <p>O nome vem do latim e traduz o que orienta o nosso trabalho: fidelidade, responsabilidade, honestidade, ética e compromisso com as pessoas, valores que nascem da fé cristã e se refletem na forma de cuidar de cada cliente.</p>
+          <h2>FIDELIS: contabilidade com propósito e compromisso.</h2>
+          <p>FIDELIS vem do latim e significa fiel, leal e digno de confiança.</p>
+          <p>Nascemos com o propósito de oferecer soluções contábeis, tributárias e trabalhistas, unindo conhecimento técnico, tecnologia e atendimento personalizado.</p>
+          <p>Nossa atuação é fundamentada em princípios cristãos, que se refletem na honestidade, na responsabilidade, na ética e no compromisso com cada cliente.</p>
+          <p>Acreditamos que a contabilidade vai além dos números: é uma ferramenta de segurança, organização e crescimento.</p>
           <p><a class="link-seta" href="${L('sobre/')}">Conheça a FIDELIS →</a></p>
         </div>
-        <ul class="simbolos">
-          <li><b>Cruz</b><span>A fé como base dos nossos valores.</span></li>
-          <li><b>Coluna</b><span>Estrutura, solidez e sustentação.</span></li>
-          <li><b>Arco ascendente</b><span>Crescimento e desenvolvimento.</span></li>
+        <ul class="simbolos simbolos-ic">
+${C.inicioSimbolos.map(([ic, t, d]) => `          <li><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[ic]}</svg><div><b>${esc(t)}</b><span>${esc(d)}</span></div></li>`).join('\n')}
         </ul>
       </div>
     </section>
 
     <section class="secao" id="duvidas">
-      ${cab('Perguntas frequentes', 'Dúvidas comuns')}
+      ${cab('Perguntas frequentes', 'Como podemos ajudar você?', 'Esclareça as principais dúvidas sobre nossos serviços, atendimento e soluções contábeis.')}
 ${blocoDuvidas()}
     </section>
-${chamada(L)}`);
+${chamadaInicio(L)}`);
 
 // SOBRE
 pagina('sobre/', 'Sobre', 'Sobre a FIDELIS', 'Conheça a FIDELIS – Contabilidade & Consultoria: significado do nome, propósito, valores cristãos e compromisso com os clientes.', (L) => `
@@ -324,12 +375,12 @@ ${chamada(L, 'Quer uma proposta para este serviço?', 'Conte a sua situação. R
 pagina('espaco-mei/', 'Espaço MEI', 'Espaço MEI', 'Espaço MEI da FIDELIS: orientação para abrir o MEI, obrigações de quem já é MEI e links para os serviços oficiais do governo.', (L) => `
 ${topoPagina('Espaço MEI', 'Tudo para o microempreendedor em um só lugar', 'Orientação para quem quer se formalizar e apoio para quem já é MEI e quer manter tudo em dia.')}
     <section class="secao" id="abrir">
-      ${cab('Quero abrir um MEI', 'Antes de se formalizar', '', 'cab-esq')}
+      ${cab('Quero abrir um MEI', 'Abra o seu MEI com tranquilidade', 'Você não precisa descobrir tudo sozinho. A FIDELIS trabalha para que tudo dê certo e acompanha você em cada etapa.', 'cab-esq')}
       <ul class="checklist">
-        <li>Confirme se a sua atividade é permitida para o MEI.</li>
-        <li>Verifique se você se enquadra nas condições (faturamento anual, sócios, empregados).</li>
-        <li>Separe documentos pessoais e o endereço onde a atividade será exercida.</li>
-        <li>Entenda as obrigações que vêm depois da abertura: guia mensal, declaração anual e notas fiscais.</li>
+        <li>A FIDELIS avalia a sua atividade e confirma se ela pode ser exercida como MEI.</li>
+        <li>Verificamos as condições de faturamento e de enquadramento antes da formalização.</li>
+        <li>Cuidamos da abertura junto com você, sem que você precise correr atrás de cada detalhe.</li>
+        <li>Depois da abertura, a FIDELIS e o aplicativo FIDELIS MEI facilitam o entendimento das obrigações: guia mensal, declaração anual e notas fiscais.</li>
       </ul>
       <p><a class="btn btn-ouro" href="${L('proposta/?interesse=mei')}">Quero ajuda para abrir meu MEI</a></p>
     </section>

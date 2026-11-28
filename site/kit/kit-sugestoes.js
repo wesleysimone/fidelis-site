@@ -145,10 +145,10 @@ window.KitSugestoes = (function () {
       <label for="n-area">Área</label>
       <select id="n-area">${AREAS.map((a) => `<option ${(r.area || areaDaTela()) === a ? 'selected' : ''}>${a}</option>`).join('')}</select>
       <div class="rotulo-mic"><label for="n-desc">O que você sugere?</label><button type="button" class="mic-btn" data-mic="n-desc">🎙️ Falar</button></div>
-      <textarea id="n-desc" rows="4" maxlength="3000" placeholder="Ex.: trocar a foto do topo por uma da fachada">${esc(r.descricao || '')}</textarea>
+      <textarea id="n-desc" rows="4" maxlength="20000" placeholder="Ex.: trocar a foto do topo por uma da fachada">${esc(r.descricao || '')}</textarea>
       <div id="n-parecidas"></div>
       <div class="rotulo-mic"><label for="n-obs">Observações (opcional)</label><button type="button" class="mic-btn" data-mic="n-obs">🎙️ Falar</button></div>
-      <textarea id="n-obs" rows="2" maxlength="3000" placeholder="Detalhes, exemplos, prioridade…">${esc(r.observacoes || '')}</textarea>
+      <textarea id="n-obs" rows="2" maxlength="20000" placeholder="Detalhes, exemplos, prioridade…">${esc(r.observacoes || '')}</textarea>
       <div class="a-row" style="justify-content:space-between;margin:4px 0 10px"><small class="a-muted" id="n-salvo">${r.descricao ? '✓ rascunho salvo' : ''}</small></div>
       <button class="btn btn-primary btn-block" id="n-salvar">Salvar sugestão</button>`;
   }
@@ -169,9 +169,9 @@ window.KitSugestoes = (function () {
         ${s.afeta_aprovada ? `<dt>Atenção</dt><dd>⚠️ Mexe em algo já aprovado (${num(s.afeta_aprovada)}). Precisa de autorização do administrador.</dd>` : ''}
       </dl>
       <div class="rotulo-mic"><label for="d-desc">Sugestão</label>${podeEditar ? '<button type="button" class="mic-btn" data-mic="d-desc">🎙️ Falar</button>' : ''}</div>
-      ${podeEditar ? `<textarea id="d-desc" rows="4" maxlength="3000">${esc(s.descricao)}</textarea>` : `<p class="d-txt">${esc(s.descricao)}</p>`}
+      ${podeEditar ? `<textarea id="d-desc" rows="4" maxlength="20000">${esc(s.descricao)}</textarea>` : `<p class="d-txt">${esc(s.descricao)}</p>`}
       <div class="rotulo-mic"><label for="d-obs">Observações</label>${podeEditar ? '<button type="button" class="mic-btn" data-mic="d-obs">🎙️ Falar</button>' : ''}</div>
-      ${podeEditar ? `<textarea id="d-obs" rows="2" maxlength="3000">${esc(s.observacoes)}</textarea>` : `<p class="d-txt">${esc(s.observacoes || '—')}</p>`}
+      ${podeEditar ? `<textarea id="d-obs" rows="2" maxlength="20000">${esc(s.observacoes)}</textarea>` : `<p class="d-txt">${esc(s.observacoes || '—')}</p>`}
       ${podeEditar ? `<small class="a-muted" id="d-salvo">Alterações salvas automaticamente</small>` : ''}
 
       ${s.situacao === 'Aguardando aprovação' && (minha || eu.admin) ? `
@@ -215,7 +215,7 @@ window.KitSugestoes = (function () {
           if (!t) continue;
           if (e.results[i].isFinal) {
             const frase = !campo.value.trim() || /[.!?]\s*$/.test(campo.value) ? t.charAt(0).toUpperCase() + t.slice(1) : t;
-            campo.value = (campo.value + base() + frase).slice(0, campo.maxLength > 0 ? campo.maxLength : 3000);
+            campo.value = (campo.value + base() + frase).slice(0, campo.maxLength > 0 ? campo.maxLength : 20000);
             campo.dispatchEvent(new Event('input', { bubbles: true }));
           } else parcial += t + ' ';
         }

@@ -36,11 +36,12 @@
       for (const m of D().menu) h.ok(links.some((a) => a.textContent.trim() === m.rotulo), `Esperava "${m.rotulo}" no menu`);
       h.ok(links.some((a) => /WhatsApp/.test(a.textContent)), 'Esperava o botão do WhatsApp no topo'); } },
 
-    { modulo: 'Início', nome: 'Abertura com título, descrição e 3 botões', async fn(h) {
+    { modulo: 'Início', nome: 'Abertura com título, descrição e 2 botões', async fn(h) {
       const r = await buscar('');
       h.ok(/Segurança para o seu negócio/.test(r.doc.querySelector('.hero h1')?.textContent || ''), 'Esperava o título do prompt');
-      const botoes = [...r.doc.querySelectorAll('.hero-acoes a')].map((a) => a.textContent.trim());
-      ['Conheça nossos serviços', 'Solicitar proposta', 'Conheça o FIDELIS MEI'].forEach((b) => h.ok(botoes.includes(b), `Esperava o botão "${b}"`)); } },
+      const botoes = [...r.doc.querySelectorAll('.hero .hero-acoes a')].map((a) => a.textContent.trim());
+      ['Conheça nossos serviços', 'Solicitar proposta'].forEach((b) => h.ok(botoes.includes(b), `Esperava o botão "${b}"`));
+      h.ok(!botoes.includes('Conheça o FIDELIS MEI'), 'O botão do FIDELIS MEI saiu da abertura (sugestão #002)'); } },
 
     { modulo: 'Início', nome: '"Do que você precisa?" leva a páginas que existem', async fn(h) {
       const r = await buscar('');

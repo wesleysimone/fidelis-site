@@ -96,12 +96,18 @@ export const gruposServicos = [
 
 /* Ferramentas (prompt 7). Situação 'teste': funcionam no protótipo para conferência, com tabelas pendentes de revisão do contador. */
 export const ferramentas = [
-  { nome: 'Simulador de limite e faturamento do MEI', slug: 'limite-mei', situacao: 'teste', desc: 'Veja quanto do limite anual você já usou e a projeção até dezembro.' },
-  { nome: 'Calculadora de salário líquido', slug: 'salario-liquido', situacao: 'teste', desc: 'Descontos de INSS e IRRF com a tabela vigente e a data de referência.' },
-  { nome: 'Calculadora de férias', slug: 'calculadora-ferias', situacao: 'teste', desc: 'Valor das férias com o terço constitucional e os descontos.' },
-  { nome: 'Calculadora de rescisão trabalhista', slug: 'calculadora-rescisao', situacao: 'teste', desc: 'Estimativa das verbas rescisórias conforme o tipo de desligamento.' },
-  { nome: 'Custo de contratação de empregado', slug: 'custo-contratacao', situacao: 'teste', desc: 'Quanto um funcionário custa por mês, além do salário.' },
-  { nome: 'Simulação MEI x ME', slug: 'mei-x-me', situacao: 'teste', desc: 'Compare o custo de continuar MEI com o de virar ME no Simples Nacional.' }
+  { nome: 'Simulador de limite e faturamento do MEI', slug: 'limite-mei', situacao: 'teste', desc: 'Veja quanto do limite anual você já usou e a projeção até dezembro.',
+    card: ['Simulador de Faturamento MEI', 'Acompanhe o limite anual do seu MEI e simule seu faturamento até o final do ano.'], icone: 'limite', acao: 'Simular agora' },
+  { nome: 'Calculadora de salário líquido', slug: 'salario-liquido', situacao: 'teste', desc: 'Descontos de INSS e IRRF com a tabela vigente e a data de referência.',
+    card: ['Calculadora de Salário Líquido', 'Descubra quanto você receberá após os descontos de INSS, IRRF e demais valores informados.'], icone: 'dinheiro', acao: 'Calcular agora' },
+  { nome: 'Calculadora de férias', slug: 'calculadora-ferias', situacao: 'teste', desc: 'Valor das férias com o terço constitucional e os descontos.',
+    card: ['Calculadora de Férias', 'Simule o valor das suas férias, incluindo o adicional de um terço constitucional e os descontos aplicáveis.'], icone: 'sol', acao: 'Calcular agora' },
+  { nome: 'Calculadora de rescisão trabalhista', slug: 'calculadora-rescisao', situacao: 'teste', desc: 'Estimativa das verbas rescisórias conforme o tipo de desligamento.',
+    card: ['Calculadora de Rescisão Trabalhista', 'Estime suas verbas rescisórias conforme o salário, período trabalhado e motivo do desligamento.'], icone: 'maleta', acao: 'Calcular agora' },
+  { nome: 'Custo de contratação de empregado', slug: 'custo-contratacao', situacao: 'teste', desc: 'Quanto um funcionário custa por mês, além do salário.',
+    card: ['Calculadora de Custo de Empregado', 'Descubra quanto custa contratar e manter um funcionário, considerando salários, encargos e provisões.'], icone: 'custo', acao: 'Calcular agora' },
+  { nome: 'Simulação MEI x ME', slug: 'mei-x-me', situacao: 'teste', desc: 'Compare o custo de continuar MEI com o de virar ME no Simples Nacional.',
+    card: ['Simulador MEI x ME', 'Compare os custos tributários de permanecer como MEI ou migrar para uma microempresa no Simples Nacional.'], icone: 'balanca', acao: 'Simular agora' }
 ];
 export const ferramentasFuturas = ['13º salário', 'Horas extras', 'Adicional noturno', 'IRRF', 'INSS', 'Pró-labore', 'CLT x PJ', 'Simples Nacional', 'Fator R', 'Desenquadramento do MEI', 'IR do titular de MEI', 'Margem de lucro', 'Preço de venda', 'Ponto de equilíbrio'];
 
@@ -129,9 +135,49 @@ export const linksOficiais = [
 
 /* Perguntas frequentes (prompt 6.2) — sem promessas nem números que dependam de validação */
 export const duvidas = [
+  ['Quais serviços a FIDELIS oferece?', 'Oferecemos serviços contábeis, fiscais, tributários e trabalhistas, incluindo abertura e regularização de empresas, acompanhamento de MEI, Imposto de Renda, consultoria e auditoria de folha de pagamento.'],
+  ['O atendimento pode ser realizado totalmente online?', 'Sim. Nosso atendimento pode ser realizado de forma digital, facilitando o envio de documentos, a troca de informações, as orientações e o acompanhamento dos serviços contratados.'],
+  ['Quero abrir uma empresa. Por onde devo começar?', 'A FIDELIS auxilia na análise da atividade empresarial, escolha da natureza jurídica, enquadramento tributário e procedimentos necessários à formalização do seu negócio.'],
+  ['Como funciona a troca de contador?', 'Orientamos você durante a transição, auxiliando na transferência dos documentos e informações necessárias e na organização das responsabilidades contábeis.'],
+  ['Minha empresa possui débitos ou pendências. Vocês podem ajudar?', 'Sim. Realizamos a análise da situação fiscal e orientamos sobre as alternativas disponíveis para regularização, parcelamento e cumprimento das obrigações pendentes.'],
+  ['Sou MEI. Preciso contratar um contador?', 'Embora o MEI geralmente não seja obrigado a contratar um contador, o acompanhamento profissional pode auxiliar no controle do faturamento, cumprimento das obrigações, regularização e planejamento do crescimento empresarial.'],
+  ['Meu faturamento está crescendo. Posso continuar como MEI?', 'A permanência como MEI depende do faturamento e das demais condições legais de enquadramento. A FIDELIS pode auxiliar na análise preventiva e no planejamento de uma eventual migração para microempresa.'],
+  ['A FIDELIS realiza declaração de Imposto de Renda Pessoa Física?', 'Sim. Realizamos a elaboração e retificação de declarações, análise de rendimentos, orientação tributária e regularização de pendências relacionadas ao Imposto de Renda.'],
+  ['Como a FIDELIS pode ajudar a reduzir riscos trabalhistas?', 'Por meio de consultoria trabalhista, auditoria de folha de pagamento, conferência de rescisões, revisão de encargos e identificação de possíveis irregularidades nas rotinas de departamento pessoal.'],
+  ['Posso contratar apenas um serviço específico, sem mensalidade?', 'Sim. Além do acompanhamento mensal, disponibilizamos serviços avulsos conforme a necessidade de cada cliente.'],
+  // resposta cortada na sugestão #007 (limite de texto); completada com o texto da #004 — CONFIRMAR com o Wesley
+  ['Como funciona o aplicativo FIDELIS MEI?', 'O aplicativo está em desenvolvimento e será incluso nos planos de acompanhamento contábil elegíveis da FIDELIS, sem cobrança adicional. Também poderá ser contratado separadamente. Ele vai reunir o controle financeiro, o limite do MEI, as obrigações e os relatórios em um só lugar.']
+];
+export const duvidasAntigas = [ // substituídas pela sugestão #007 (guardadas para consulta)
   ['O que é o MEI?', 'O Microempreendedor Individual é a forma simplificada de formalizar quem trabalha por conta própria. Ele tem limite anual de faturamento e uma lista de atividades permitidas, definidos em lei, e paga os tributos em uma guia mensal (DAS).'],
   ['Meu faturamento está crescendo. Posso continuar MEI?', 'Depende do quanto você fatura no ano e de outras condições do enquadramento. Quando o faturamento se aproxima do limite, vale fazer uma análise preventiva para planejar a mudança para microempresa (ME) no momento certo, sem multas nem surpresas.'],
   ['O aplicativo FIDELIS MEI já está disponível?', 'Ainda não. Ele está em desenvolvimento. Será um benefício incluso nos planos de acompanhamento contábil elegíveis, e também poderá ser contratado separadamente.'],
   ['Como funciona a troca de contador?', 'Você nos autoriza, combinamos a data de início e cuidamos da transição dos documentos com o contador anterior, sem interromper as suas obrigações.'],
   ['Quanto custam os serviços?', 'Depende do serviço e da situação da sua empresa. Depois de entender a sua necessidade, enviamos uma proposta com o escopo e os honorários por escrito.']
+];
+/* PÁGINA INICIAL — textos aprovados pelo Wesley nas sugestões #003, #004 e #006 (28/11/2026). */
+export const inicioServicos = [
+  { id: 'mei', titulo: 'Serviços para o MEI', icone: 'mei', botao: 'Conheça as soluções para MEI',
+    texto: 'Abertura, regularização, declaração anual, controle de faturamento e acompanhamento mensal do seu negócio.' },
+  { id: 'empresas', titulo: 'Contabilidade Empresarial', icone: 'empresa', botao: 'Soluções para sua empresa',
+    texto: 'Abertura e alteração de empresas, regularização, assessoria contábil, fiscal e planejamento tributário.' },
+  { id: 'imposto-de-renda', titulo: 'Imposto de Renda', icone: 'ir', botao: 'Saiba mais sobre o IRPF',
+    texto: 'Elaboração e retificação de declarações, análise de rendimentos e regularização de pendências fiscais de pessoas físicas.' },
+  { id: 'trabalhista', titulo: 'Departamento Pessoal e Consultoria Trabalhista', icone: 'pessoas', botao: 'Conheça nossos serviços trabalhistas',
+    texto: 'Consultoria trabalhista, auditoria de folha de pagamento, conferência de rescisões, revisão de encargos e prevenção de riscos.' }
+];
+
+export const inicioApp = [
+  ['financeiro', 'Controle financeiro', 'Registre suas receitas e despesas e acompanhe os resultados do seu negócio.'],
+  ['limite', 'Controle do limite do MEI', 'Acompanhe seu faturamento anual e receba alertas ao se aproximar do limite permitido.'],
+  ['crescimento', 'Planejamento e crescimento', 'Projete seu faturamento e antecipe a necessidade de migrar para outro enquadramento empresarial.'],
+  ['agenda', 'Obrigações e DAS', 'Organize seus vencimentos, pagamentos e obrigações fiscais em um só lugar.'],
+  ['relatorio', 'Relatórios financeiros', 'Acompanhe suas receitas mensais e gere relatórios em PDF para facilitar sua organização.'],
+  ['celular', 'Acesse de onde estiver', 'Utilize pelo computador ou instale o aplicativo diretamente no celular, em dispositivos compatíveis.']
+];
+
+export const inicioSimbolos = [
+  ['cruz', 'Cruz — Fé e princípios', 'Representa nossa fé cristã, fundamento da honestidade, da ética e do compromisso que orientam nosso trabalho.'],
+  ['coluna', 'Coluna — Solidez e segurança', 'Representa a estrutura, a responsabilidade e a confiança necessárias para sustentar cada negócio.'],
+  ['arco', 'Arco ascendente — Crescimento e futuro', 'Representa a evolução, o desenvolvimento e a busca pelo crescimento sustentável dos nossos clientes.']
 ];
