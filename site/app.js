@@ -27,7 +27,12 @@
   }
 
   // Dúvidas
-  $$('.faq details').forEach((d) => d.addEventListener('toggle', () => { if (d.open) registrar('Abriu dúvida: ' + $('summary', d).textContent); }));
+  // perguntas frequentes: só uma aberta por vez (o atributo name já faz isso nos navegadores novos; aqui garante nos antigos)
+  $$('.faq details').forEach((d) => d.addEventListener('toggle', () => {
+    if (!d.open) return;
+    $$('.faq details[open]').forEach((o) => { if (o !== d) o.open = false; });
+    registrar('Abriu dúvida: ' + $('summary', d).textContent);
+  }));
 
   // Formulário de proposta
   const form = $('#form-orc');

@@ -227,7 +227,13 @@ ${C.ferramentas.map((f) => `        <a class="card card-link card-ferr3" id="${f
 
 const blocoDuvidas = () => `
       <div class="faq">
-${C.duvidas.map(([q, r]) => `        <details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('\n')}
+${C.duvidas.map(([q, r]) => `        <details name="duvidas"><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('\n')}
+      </div>`;
+
+const duvidasChamada = (L) => `
+      <div class="faq-mais">
+        <div><b>Ainda tem dúvidas?</b><span>Nossa equipe está à disposição para orientar você.</span></div>
+        <a class="btn btn-ouro${E.whatsapp ? ' js-whats' : ''}" href="${E.whatsapp ? zap('Olá! Tenho uma dúvida para a FIDELIS.') : L('contato/')}">Fale com a FIDELIS</a>
       </div>`;
 
 const chamada = (L, titulo = 'Vamos conversar sobre o seu negócio?', texto = 'Conte o que você precisa e receba uma proposta por escrito, com escopo e honorários claros.') => `
@@ -318,6 +324,7 @@ ${C.inicioSimbolos.map(([ic, t, d]) => `          <li><svg viewBox="0 0 24 24" a
     <section class="secao" id="duvidas">
       ${cab('Perguntas frequentes', 'Como podemos ajudar você?', 'Esclareça as principais dúvidas sobre nossos serviços, atendimento e soluções contábeis.')}
 ${blocoDuvidas()}
+${duvidasChamada(L)}
     </section>
 ${chamadaInicio(L)}`);
 

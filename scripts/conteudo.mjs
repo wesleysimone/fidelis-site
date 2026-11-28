@@ -145,8 +145,8 @@ export const duvidas = [
   ['A FIDELIS realiza declaração de Imposto de Renda Pessoa Física?', 'Sim. Realizamos a elaboração e retificação de declarações, análise de rendimentos, orientação tributária e regularização de pendências relacionadas ao Imposto de Renda.'],
   ['Como a FIDELIS pode ajudar a reduzir riscos trabalhistas?', 'Por meio de consultoria trabalhista, auditoria de folha de pagamento, conferência de rescisões, revisão de encargos e identificação de possíveis irregularidades nas rotinas de departamento pessoal.'],
   ['Posso contratar apenas um serviço específico, sem mensalidade?', 'Sim. Além do acompanhamento mensal, disponibilizamos serviços avulsos conforme a necessidade de cada cliente.'],
-  // resposta cortada na sugestão #007 (limite de texto); completada com o texto da #004 — CONFIRMAR com o Wesley
-  ['Como funciona o aplicativo FIDELIS MEI?', 'O aplicativo está em desenvolvimento e será incluso nos planos de acompanhamento contábil elegíveis da FIDELIS, sem cobrança adicional. Também poderá ser contratado separadamente. Ele vai reunir o controle financeiro, o limite do MEI, as obrigações e os relatórios em um só lugar.']
+  ['Como funciona o aplicativo FIDELIS MEI?', 'O aplicativo está em desenvolvimento e tem como objetivo facilitar o controle financeiro, o acompanhamento do faturamento e a organização das obrigações do microempreendedor. Será incluso nos planos contábeis elegíveis e poderá ser contratado separadamente.'],
+  ['Quanto custam os serviços da FIDELIS?', 'Os honorários são definidos conforme o serviço solicitado, a complexidade das atividades e as necessidades do cliente. Após uma análise inicial, apresentamos uma proposta detalhada e transparente.']
 ];
 export const duvidasAntigas = [ // substituídas pela sugestão #007 (guardadas para consulta)
   ['O que é o MEI?', 'O Microempreendedor Individual é a forma simplificada de formalizar quem trabalha por conta própria. Ele tem limite anual de faturamento e uma lista de atividades permitidas, definidos em lei, e paga os tributos em uma guia mensal (DAS).'],

@@ -336,3 +336,20 @@ main { padding-top: var(--topo-h); } /* o kit já reserva o espaço da barra ama
   .chamada-botoes .btn { width: 100%; }
   .cards-ferr3 { grid-auto-rows: auto; }
 }
+/* #007 completa — perguntas frequentes (v0.4.1) */
+#duvidas .faq { max-width: 1000px; }
+.faq details { overflow: hidden; transition: background-color .25s, border-color .25s; }
+.faq details[open] { background: var(--bege); border-color: rgba(161, 124, 64, .45); }
+.faq summary { border-radius: 12px; transition: color .2s; }
+.faq summary:hover { color: var(--marinho-2); }
+.faq summary:focus { outline: none; }
+.faq summary:focus-visible { outline: 2px solid var(--ouro-escuro); outline-offset: -2px; }
+.faq summary::after { content: "+"; transition: transform .25s; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details[open] p { animation: faq-abre .28s ease-out; }
+@keyframes faq-abre { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .faq details[open] p { animation: none; } }
+.faq-mais { max-width: 1000px; margin: 28px auto 0; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; background: var(--marinho); color: var(--bege); border-radius: var(--raio); padding: 22px 26px; border-left: 4px solid var(--ouro); }
+.faq-mais b { display: block; font-family: var(--titulo); color: var(--ouro); font-size: 1.1rem; }
+.faq-mais span { font-size: .95rem; }
+@media (max-width: 560px) { .faq-mais { flex-direction: column; align-items: stretch; text-align: center; } .faq-mais .btn { width: 100%; } }
