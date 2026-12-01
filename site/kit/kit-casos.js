@@ -43,6 +43,14 @@
       ['Conheça nossos serviços', 'Solicitar proposta'].forEach((b) => h.ok(botoes.includes(b), `Esperava o botão "${b}"`));
       h.ok(!botoes.includes('Conheça o FIDELIS MEI'), 'O botão do FIDELIS MEI saiu da abertura (sugestão #002)'); } },
 
+    { modulo: 'Atendimento', nome: 'Bloco final igual nas páginas (botões e selos)', async fn(h) {
+      for (const cam of ['', 'sobre/', 'servicos/', 'espaco-mei/']) {
+        const r = await buscar(cam);
+        const b = [...r.doc.querySelectorAll('.chamada-botoes a')].map((a) => a.textContent.trim()).join(' | ');
+        h.ok(b === 'Solicitar proposta | Fale com um contador', `Esperava os 2 botões de atendimento em /${cam} (achei "${b}")`);
+        h.ok(r.doc.querySelectorAll('.chamada-selos span').length === 3, `Esperava os 3 selos de atendimento em /${cam}`);
+      } } },
+
     { modulo: 'Início', nome: '"Do que você precisa?" leva a páginas que existem', async fn(h) {
       const r = await buscar('');
       const links = [...r.doc.querySelectorAll('.necessidades a')];

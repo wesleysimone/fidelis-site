@@ -148,8 +148,12 @@ main { padding-top: var(--topo-h); } /* o kit já reserva o espaço da barra ama
 .simbolos b { display: block; font-family: var(--titulo); color: var(--ouro); letter-spacing: .06em; }
 .simbolos span { font-size: .9rem; }
 .link-seta { font-weight: 600; text-decoration: none; }
-.valores { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-.valores li { background: var(--branco); border: 1px solid #d9dee4; border-radius: 999px; padding: 9px 18px; font-weight: 500; color: var(--marinho); font-size: .92rem; }
+.valores { list-style: none; padding: 0; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.valores li { display: flex; gap: 14px; align-items: flex-start; background: rgba(255, 255, 255, .7); border-top: 2px solid var(--ouro); border-radius: 4px; padding: 20px; }
+.valores svg { width: 26px; height: 26px; flex-shrink: 0; fill: none; stroke: var(--ouro-escuro); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.valores b { display: block; color: var(--marinho); margin-bottom: 4px; }
+.valores span { color: var(--texto-suave); font-size: .92rem; }
+.cab-txt + .cab-txt { margin-top: 14px; }
 
 /* Listas de serviços e orientações */
 .lista-servicos { list-style: none; padding: 0; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 32px; }
@@ -316,8 +320,8 @@ main { padding-top: var(--topo-h); } /* o kit já reserva o espaço da barra ama
 .simbolos-ic b { font-size: .95rem; margin-bottom: 4px; }
 
 /* #008 Chamada final */
-.chamada-inicio { padding-top: 56px; padding-bottom: 56px; }
-.chamada-inicio .chamada-in { max-width: 760px; }
+.chamada { padding-top: 56px; padding-bottom: 56px; }
+.chamada .chamada-in { max-width: 760px; }
 .chamada-botoes { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
 .chamada-botoes .btn { width: 270px; transition: background .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s; }
 .chamada-botoes .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, .25); }
@@ -353,3 +357,7 @@ main { padding-top: var(--topo-h); } /* o kit já reserva o espaço da barra ama
 .faq-mais b { display: block; font-family: var(--titulo); color: var(--ouro); font-size: 1.1rem; }
 .faq-mais span { font-size: .95rem; }
 @media (max-width: 560px) { .faq-mais { flex-direction: column; align-items: stretch; text-align: center; } .faq-mais .btn { width: 100%; } }
+
+/* Página Sobre — valores em cartões informativos (v0.4.2) */
+@media (max-width: 1000px) { .valores { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .valores { grid-template-columns: 1fr; } }

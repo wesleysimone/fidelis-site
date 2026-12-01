@@ -36,6 +36,9 @@ const ICONES = {
   maleta: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12.5h18M11 12.5v2h2v-2"/>',
   custo: '<circle cx="9" cy="7" r="3.5"/><path d="M2 21c0-3.9 3.1-7 7-7 1.4 0 2.7.4 3.8 1.1"/><circle cx="18" cy="17" r="4"/><path d="M18 15v4"/>',
   balanca: '<path d="M12 3v18M8 21h8M5 7h14M5 7l-3 7c0 1.7 1.3 2.5 3 2.5s3-.8 3-2.5zM19 7l-3 7c0 1.7 1.3 2.5 3 2.5s3-.8 3-2.5z"/>',
+  fidelidade: '<path d="M12 2.5l8 3v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10v-6zM8.5 12l2.5 2.5 4.5-4.5"/>',
+  honestidade: '<path d="M2 12c2.6-4.4 6-6.6 10-6.6s7.4 2.2 10 6.6c-2.6 4.4-6 6.6-10 6.6S4.6 16.4 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  estrela: '<path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/>',
   cruz: '<path d="M12 2.5v19M6.5 8h11"/>',
   coluna: '<path d="M4.5 4h15M6 6.8h12M8 6.8v11.5M12 6.8v11.5M16 6.8v11.5M5.5 18.3h13M4 21h16"/>',
   arco: '<path d="M3 20.5C6.5 10 13 5.5 20.5 4M15.5 2.8l5 1.2-2.3 4.6"/>'
@@ -236,25 +239,23 @@ const duvidasChamada = (L) => `
         <a class="btn btn-ouro${E.whatsapp ? ' js-whats' : ''}" href="${E.whatsapp ? zap('Olá! Tenho uma dúvida para a FIDELIS.') : L('contato/')}">Fale com a FIDELIS</a>
       </div>`;
 
-const chamada = (L, titulo = 'Vamos conversar sobre o seu negócio?', texto = 'Conte o que você precisa e receba uma proposta por escrito, com escopo e honorários claros.') => `
+const simbolosIcones = (lista) => `
+        <ul class="simbolos simbolos-ic">
+${lista.map(([ic, t, d]) => `          <li><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[ic]}</svg><div><b>${esc(t)}</b><span>${esc(d)}</span></div></li>`).join('\n')}
+        </ul>`;
+
+// Bloco de atendimento único do site (textos em conteudo.mjs › blocoAtendimento)
+const A = C.blocoAtendimento;
+const chamada = (L, titulo = A.titulo, texto = A.texto) => `
     <section class="secao chamada">
       <div class="chamada-in">
         <h2>${esc(titulo)}</h2>
         <p>${esc(texto)}</p>
-        <a class="btn btn-ouro" href="${L('proposta/')}">Solicitar proposta</a>
-      </div>
-    </section>`;
-
-const chamadaInicio = (L) => `
-    <section class="secao chamada chamada-inicio">
-      <div class="chamada-in">
-        <h2>Conte com a FIDELIS para suas necessidades contábeis.</h2>
-        <p>Seja para sua empresa, seu MEI ou suas obrigações pessoais, oferecemos orientação especializada e soluções adequadas às suas necessidades, com transparência e responsabilidade.</p>
         <div class="chamada-botoes">
-          <a class="btn btn-ouro" href="${L('proposta/')}">Solicitar proposta</a>
-          <a class="btn btn-contador${E.whatsapp ? ' js-whats' : ''}" href="${E.whatsapp ? zap('Olá! Quero falar com um contador da FIDELIS.') : L('contato/')}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.5c0 2.4.7 4.7 2 6.7L3 29l7-2.2c1.9 1 4 1.6 6 1.6 7 0 12.7-5.6 12.7-12.5S23 3 16 3z"/></svg>Fale com um contador</a>
+          <a class="btn btn-ouro" href="${L('proposta/')}">${esc(A.botaoProposta)}</a>
+          <a class="btn btn-contador${E.whatsapp ? ' js-whats' : ''}" href="${E.whatsapp ? zap(A.mensagemWhats) : L('contato/')}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.5c0 2.4.7 4.7 2 6.7L3 29l7-2.2c1.9 1 4 1.6 6 1.6 7 0 12.7-5.6 12.7-12.5S23 3 16 3z"/></svg>${esc(A.botaoContador)}</a>
         </div>
-        <p class="chamada-selos"><span>Atendimento personalizado</span><i aria-hidden="true">•</i><span>Propostas transparentes</span><i aria-hidden="true">•</i><span>Atendimento online</span></p>
+        <p class="chamada-selos">${A.selos.map((x) => `<span>${esc(x)}</span>`).join('<i aria-hidden="true">•</i>')}</p>
       </div>
     </section>`;
 
@@ -315,9 +316,7 @@ ${ferramentasInicio(L)}
           <p>Acreditamos que a contabilidade vai além dos números: é uma ferramenta de segurança, organização e crescimento.</p>
           <p><a class="link-seta" href="${L('sobre/')}">Conheça a FIDELIS →</a></p>
         </div>
-        <ul class="simbolos simbolos-ic">
-${C.inicioSimbolos.map(([ic, t, d]) => `          <li><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[ic]}</svg><div><b>${esc(t)}</b><span>${esc(d)}</span></div></li>`).join('\n')}
-        </ul>
+${simbolosIcones(C.inicioSimbolos)}
       </div>
     </section>
 
@@ -326,34 +325,31 @@ ${C.inicioSimbolos.map(([ic, t, d]) => `          <li><svg viewBox="0 0 24 24" a
 ${blocoDuvidas()}
 ${duvidasChamada(L)}
     </section>
-${chamadaInicio(L)}`);
+${chamada(L)}`);
 
 // SOBRE
 pagina('sobre/', 'Sobre', 'Sobre a FIDELIS', 'Conheça a FIDELIS – Contabilidade & Consultoria: significado do nome, propósito, valores cristãos e compromisso com os clientes.', (L) => `
-${topoPagina('Sobre a FIDELIS', 'Fiel, leal e digno de confiança', 'Fidelis é uma expressão de origem latina. Escolhemos esse nome porque ele resume o compromisso que queremos ter com cada cliente.')}
+${topoPagina('Sobre a FIDELIS', 'Fiel, leal e digno de confiança', 'FIDELIS é uma expressão de origem latina que representa a essência do nosso trabalho. Inspirados em princípios cristãos, unimos conhecimento técnico, ética e responsabilidade para oferecer soluções contábeis com excelência, transparência e compromisso com cada cliente.')}
     <section class="secao">
       <div class="prop-in">
         <div class="prop-txt">
-          <h2>Propósito</h2>
-          <p>Ser um escritório de contabilidade tecnologicamente organizado, que usa ferramentas próprias para atender melhor, orientar com clareza e ajudar empreendedores a crescer com segurança.</p>
+          <h2>Nosso propósito</h2>
+          <p>Nosso propósito é servir pessoas e empresas por meio de uma contabilidade ética, responsável e comprometida com o desenvolvimento de cada cliente.</p>
+          <p>Inspirados em princípios cristãos, unimos conhecimento técnico, atendimento humanizado e tecnologia para simplificar obrigações, orientar decisões e contribuir para um crescimento sólido e sustentável.</p>
           ${E.responsavel ? `<h2>Responsável técnico</h2>
           <p>${esc(E.responsavel)}${E.crc ? ' · ' + esc(E.crc) : ''}</p>` : ''}
         </div>
-        <ul class="simbolos">
-          <li><b>Cruz</b><span>A fé como base de todos os valores.</span></li>
-          <li><b>Coluna</b><span>Estrutura, solidez e segurança financeira.</span></li>
-          <li><b>Arco ascendente</b><span>Evolução, progresso e crescimento sustentável.</span></li>
-        </ul>
+${simbolosIcones(C.sobreSimbolos)}
       </div>
     </section>
     <section class="secao secao-creme">
-      ${cab('Valores', 'O que orienta o nosso trabalho')}
+      ${cab('Valores', 'O que orienta o nosso trabalho', 'Princípios cristãos que orientam nossas decisões, nossos relacionamentos e a maneira como exercemos a contabilidade.')}
       <ul class="valores">
-${['Fidelidade', 'Responsabilidade', 'Honestidade', 'Justiça', 'Prudência', 'Ética', 'Trabalho', 'Compromisso com as pessoas'].map((v) => `        <li>${v}</li>`).join('\n')}
+${C.sobreValores.map(([ic, t, d]) => `        <li><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[ic]}</svg><div><b>${esc(t)}</b><span>${esc(d)}</span></div></li>`).join('\n')}
       </ul>
     </section>
     <section class="secao">
-      ${cab('Compromisso', 'Tecnologia a serviço da contabilidade', 'Usamos tecnologia para organizar, orientar e prevenir problemas, nunca para substituir a análise profissional. Cálculos e orientações são revisados por contador e informam sempre a data de referência e as suas limitações.')}
+      ${cab('Compromisso', 'Tecnologia a serviço da contabilidade', 'Acreditamos que a tecnologia deve simplificar processos, facilitar o acesso às informações e aproximar o contador de seus clientes.</p>\n      <p class="cab-txt">Por isso, investimos no desenvolvimento de ferramentas próprias que contribuem para a organização, a produtividade e a prevenção de riscos, sem abrir mão da responsabilidade técnica, da segurança das informações e do atendimento humanizado.</p>\n      <p class="cab-txt">A tecnologia potencializa nosso trabalho, mas nunca substitui o conhecimento e a análise profissional.')}
     </section>
 ${chamada(L)}`);
 

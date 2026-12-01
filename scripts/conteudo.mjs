@@ -181,3 +181,30 @@ export const inicioSimbolos = [
   ['coluna', 'Coluna — Solidez e segurança', 'Representa a estrutura, a responsabilidade e a confiança necessárias para sustentar cada negócio.'],
   ['arco', 'Arco ascendente — Crescimento e futuro', 'Representa a evolução, o desenvolvimento e a busca pelo crescimento sustentável dos nossos clientes.']
 ];
+
+/* PÁGINA SOBRE — textos das sugestões de 01/12/2026. */
+export const sobreSimbolos = [
+  ['cruz', 'Cruz — Fé e valores', 'A fé cristã como fundamento da nossa atuação, guiando nossas escolhas com honestidade, ética e responsabilidade.'],
+  ['coluna', 'Coluna — Solidez e confiança', 'Estrutura, organização e conhecimento técnico para oferecer segurança na condução dos negócios.'],
+  ['arco', 'Arco ascendente — Crescimento e evolução', 'Compromisso com o desenvolvimento sustentável, a prosperidade e o futuro dos nossos clientes.']
+];
+
+export const sobreValores = [
+  ['fidelidade', 'Fidelidade', 'Compromisso com a confiança depositada por cada cliente.'],
+  ['honestidade', 'Honestidade e ética', 'Transparência e integridade em todas as relações.'],
+  ['balanca', 'Justiça e prudência', 'Responsabilidade e equilíbrio na orientação das decisões.'],
+  ['agenda', 'Responsabilidade', 'Respeito aos compromissos e às obrigações assumidas.'],
+  ['estrela', 'Excelência no trabalho', 'Dedicação, qualidade técnica e aperfeiçoamento contínuo.'],
+  ['pessoas', 'Compromisso com as pessoas', 'Respeito, atenção e atendimento humanizado.']
+];
+
+/* BLOCO DE ATENDIMENTO (final das páginas). Mudou aqui, muda em todas as páginas.
+ * Páginas com assunto próprio (ex.: Espaço MEI) trocam só o título e o texto; botões e selos são sempre estes. */
+export const blocoAtendimento = {
+  titulo: 'Conte com a FIDELIS para suas necessidades contábeis.',
+  texto: 'Seja para sua empresa, seu MEI ou suas obrigações pessoais, oferecemos orientação especializada e soluções adequadas às suas necessidades, com transparência e responsabilidade.',
+  botaoProposta: 'Solicitar proposta',
+  botaoContador: 'Fale com um contador',
+  mensagemWhats: 'Olá! Quero falar com um contador da FIDELIS.',
+  selos: ['Atendimento personalizado', 'Propostas transparentes', 'Atendimento online']
+};
