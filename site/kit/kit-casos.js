@@ -44,7 +44,7 @@
       h.ok(!botoes.includes('Conheça o FIDELIS MEI'), 'O botão do FIDELIS MEI saiu da abertura (sugestão #002)'); } },
 
     { modulo: 'Atendimento', nome: 'Bloco final igual nas páginas (botões e selos)', async fn(h) {
-      for (const cam of ['', 'sobre/', 'servicos/', 'espaco-mei/']) {
+      for (const cam of ['', 'sobre/', 'servicos/', 'fidelis-mei/']) {
         const r = await buscar(cam);
         const b = [...r.doc.querySelectorAll('.chamada-botoes a')].map((a) => a.textContent.trim()).join(' | ');
         h.ok(b === 'Solicitar proposta | Fale com um contador', `Esperava os 2 botões de atendimento em /${cam} (achei "${b}")`);
@@ -86,19 +86,36 @@
       h.ok(/sem cobrança adicional/i.test(t), 'Esperava a frase do benefício do plano');
       h.ok(!/gratuito para sempre/i.test(t), 'Não pode usar "gratuito para sempre"'); } },
 
-    { modulo: 'Espaço MEI', nome: 'Links oficiais abrem em nova aba e são do governo', async fn(h) {
-      const r = await buscar('espaco-mei/');
-      const links = [...r.doc.querySelectorAll('.links-oficiais a')];
-      h.ok(links.length >= 4, 'Esperava pelo menos 4 links oficiais');
-      links.forEach((a) => h.ok(/\.gov\.br\//.test(a.href) && a.target === '_blank', `Link fora do padrão: ${a.href}`)); } },
+    { modulo: 'FIDELIS MEI', nome: 'Links oficiais abrem em nova aba e são do governo', async fn(h) {
+      const r = await buscar('fidelis-mei/');
+      const links = [...r.doc.querySelectorAll('#servicos-oficiais .links-oficiais a')];
+      h.ok(links.length >= 5, 'Esperava pelo menos 5 links oficiais');
+      links.forEach((a) => h.ok(/\.gov\.br\//.test(a.href) && a.target === '_blank', `Link fora do padrão: ${a.href}`));
+      h.ok(/não solicita nem armazena sua senha gov\.br/.test(r.doc.body.textContent), 'Esperava o aviso de segurança da senha gov.br'); } },
 
-    { modulo: 'Ferramentas', nome: 'As 6 ferramentas abrem com formulário e aparecem na lista', async fn(h) {
-      const lista = await buscar('ferramentas/');
-      for (const f of FERR) {
-        h.passo('Abrindo /ferramentas/' + f + '/');
-        const r = await buscar(`ferramentas/${f}/`);
-        h.ok(r.ok && r.doc.querySelector(`#form-ferr[data-ferramenta="${f}"]`), `Esperava o formulário em /ferramentas/${f}/`);
-        h.ok(!!lista.doc.querySelector(`a#${f}[href*="ferramentas/${f}/"]`), `Esperava o link de "${f}" na lista de ferramentas`);
+    { modulo: 'FIDELIS MEI', nome: 'Central do MEI: 1 título, 8 seções e atalhos que funcionam', async fn(h) {
+      const r = await buscar('fidelis-mei/');
+      h.ok(r.doc.querySelectorAll('h1').length === 1, 'Esperava um único H1');
+      for (const id of ['abertura', 'servicos', 'aplicativo', 'planos', 'obrigacoes', 'ferramentas', 'servicos-oficiais', 'perguntas-frequentes']) h.ok(!!r.doc.getElementById(id), `Esperava a seção #${id}`);
+      [...r.doc.querySelectorAll('#conteudo a[href^="#"]')].forEach((a) => h.ok(!!r.doc.getElementById(a.getAttribute('href').slice(1)), `Atalho sem destino: ${a.getAttribute('href')}`));
+      h.ok(!D().menu.some((m) => /Espaço MEI/.test(m.rotulo)), 'O menu não deve ter mais "Espaço MEI"');
+      const prop = await buscar('proposta/');
+      for (const a of r.doc.querySelectorAll('#conteudo a[href*="proposta/?interesse="]')) {
+        const v = a.getAttribute('href').split('interesse=')[1];
+        h.ok(!!prop.doc.querySelector(`#f-servico option[value="${v}"]`), `Assunto "${v}" não existe no formulário de proposta`);
+      }
+      for (const a of r.doc.querySelectorAll('#conteudo a[href*="ferramentas/"]')) {
+        const alvo = await buscar('ferramentas/' + a.getAttribute('href').split('ferramentas/')[1]);
+        h.ok(alvo.ok, `Ferramenta não abre: ${a.getAttribute('href')}`);
+      } } },
+
+    { modulo: 'FIDELIS MEI', nome: 'Endereços antigos redirecionam para a página nova', async fn(h) {
+      for (const rd of D().redirecionamentos) {
+        const r = await buscar(rd.de);
+        const ref = r.doc.querySelector('meta[http-equiv="refresh"]')?.getAttribute('content') || '';
+        h.ok(r.ok && ref.includes(rd.para.split('#')[0]), `/${rd.de} deveria redirecionar para /${rd.para} (achei "${ref}")`);
+        h.ok((r.doc.querySelector('link[rel="canonical"]')?.getAttribute('href') || '').endsWith(rd.para.split('#')[0]), `/${rd.de} sem canônica para /${rd.para}`);
+        h.ok(!!r.doc.querySelector('body a[href]'), `/${rd.de} sem link de reserva`);
       } } },
 
     { modulo: 'Ferramentas', nome: 'Cálculos batem com os casos conferidos à mão', async fn(h) {

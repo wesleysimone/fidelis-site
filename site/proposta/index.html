@@ -23,8 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../estilo.css?v=0.4.2.mx4uxcff">
-  <link rel="stylesheet" href="../kit/kit.css?v=0.4.2.mx4uxcff">
+  <link rel="stylesheet" href="../estilo.css?v=0.5.0.mx5x141q">
+  <link rel="stylesheet" href="../kit/kit.css?v=0.5.0.mx5x141q">
 </head>
 <body data-pagina="Proposta">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -39,7 +39,6 @@
         <a href="../">Início</a>
         <a href="../sobre/">Sobre</a>
         <a href="../servicos/">Serviços</a>
-        <a href="../espaco-mei/">Espaço MEI</a>
         <a href="../fidelis-mei/">FIDELIS MEI</a>
         <a href="../ferramentas/">Ferramentas</a>
         <a href="../conteudos/">Conteúdos</a>
@@ -81,12 +80,23 @@
             <option value="empresas">Serviços empresariais</option>
             <option value="imposto-de-renda">Imposto de Renda</option>
             <option value="trabalhista">Departamento pessoal e área trabalhista</option>
-            <option value="fidelis-mei">Aplicativo FIDELIS MEI</option>
+            <optgroup label="Microempreendedor (MEI)">
+              <option value="mei-abertura" data-perfil="sem-empresa">MEI · Abertura de MEI</option>
+              <option value="mei-regularizacao" data-perfil="mei">MEI · Regularização e débitos</option>
+              <option value="mei-declaracao" data-perfil="mei">MEI · Declaração anual (DASN-SIMEI)</option>
+              <option value="mei-acompanhamento" data-perfil="mei">MEI · Acompanhamento mensal</option>
+              <option value="mei-alteracao" data-perfil="mei">MEI · Alterações e baixa</option>
+              <option value="mei-faturamento" data-perfil="mei">MEI · Controle de faturamento</option>
+              <option value="mei-migracao" data-perfil="mei">MEI · Desenquadramento e migração para ME</option>
+              <option value="mei-notas" data-perfil="mei">MEI · Orientação sobre notas fiscais</option>
+              <option value="app-interesse" data-perfil="mei">Interesse no Aplicativo FIDELIS MEI (não é contratação)</option>
+            </optgroup>
             <option value="outro">Outro / ainda não sei</option>
           </select>
         </label>
         <label class="larga">Mensagem (opcional)<textarea id="f-msg" name="msg" rows="3" placeholder="Ex.: sou MEI e meu faturamento está perto do limite"></textarea></label>
         <label class="larga consent"><input type="checkbox" id="f-ok"> <span>Concordo que a FIDELIS use estes dados para responder ao meu pedido, conforme a <a href="../privacidade/">Política de privacidade</a>.</span></label>
+        <p class="aviso-dev larga" id="form-interesse" hidden><b>Registro de interesse, não é contratação.</b> O Aplicativo FIDELIS MEI está em desenvolvimento. Este pedido só informa a FIDELIS do seu interesse; não há envio automático de avisos.</p>
         <p class="form-erro larga" id="form-erro" role="alert"></p>
         <button class="btn btn-ouro larga" id="form-enviar" type="submit">Enviar pedido</button>
         <div class="previa larga" id="form-previa" hidden></div>
@@ -118,21 +128,21 @@
       <div class="rod-legal">
         <p>FIDELIS – Contabilidade &amp; Consultoria</p>
         
-        <p class="aviso-prot">Protótipo para aprovação · conteúdo em revisão · v0.4.2</p>
+        <p class="aviso-prot">Protótipo para aprovação · conteúdo em revisão · v0.5.0</p>
       </div>
     </div>
   </footer>
 
-  <script src="../dados.js?v=0.4.2.mx4uxcff"></script>
-  <script src="../app.js?v=0.4.2.mx4uxcff"></script>
-  <script src="../kit/pwa.js?v=0.4.2.mx4uxcff"></script>
+  <script src="../dados.js?v=0.5.0.mx5x141q"></script>
+  <script src="../app.js?v=0.5.0.mx5x141q"></script>
+  <script src="../kit/pwa.js?v=0.5.0.mx5x141q"></script>
 
   <!-- KIT PROTÓTIPO (remover na versão final) -->
-  <script src="../kit/kit-config.js?v=0.4.2.mx4uxcff"></script>
-  <script src="../kit/kit-core.js?v=0.4.2.mx4uxcff"></script>
-  <script src="../kit/kit-equipe.js?v=0.4.2.mx4uxcff"></script>
-  <script src="../kit/kit-sugestoes.js?v=0.4.2.mx4uxcff"></script>
-  <script src="../kit/kit-testes.js?v=0.4.2.mx4uxcff"></script>
-  <script src="../kit/kit-casos.js?v=0.4.2.mx4uxcff"></script>
+  <script src="../kit/kit-config.js?v=0.5.0.mx5x141q"></script>
+  <script src="../kit/kit-core.js?v=0.5.0.mx5x141q"></script>
+  <script src="../kit/kit-equipe.js?v=0.5.0.mx5x141q"></script>
+  <script src="../kit/kit-sugestoes.js?v=0.5.0.mx5x141q"></script>
+  <script src="../kit/kit-testes.js?v=0.5.0.mx5x141q"></script>
+  <script src="../kit/kit-casos.js?v=0.5.0.mx5x141q"></script>
 </body>
 </html>

@@ -36,6 +36,10 @@ const ICONES = {
   maleta: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12.5h18M11 12.5v2h2v-2"/>',
   custo: '<circle cx="9" cy="7" r="3.5"/><path d="M2 21c0-3.9 3.1-7 7-7 1.4 0 2.7.4 3.8 1.1"/><circle cx="18" cy="17" r="4"/><path d="M18 15v4"/>',
   balanca: '<path d="M12 3v18M8 21h8M5 7h14M5 7l-3 7c0 1.7 1.3 2.5 3 2.5s3-.8 3-2.5zM19 7l-3 7c0 1.7 1.3 2.5 3 2.5s3-.8 3-2.5z"/>',
+  alerta: '<path d="M12 3l9.5 17H2.5zM12 10v4.5M12 17.5v.01"/>',
+  editar: '<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>',
+  recibo: '<path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6M9 15h4"/>',
+  externo: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
   fidelidade: '<path d="M12 2.5l8 3v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10v-6zM8.5 12l2.5 2.5 4.5-4.5"/>',
   honestidade: '<path d="M2 12c2.6-4.4 6-6.6 10-6.6s7.4 2.2 10 6.6c-2.6 4.4-6 6.6-10 6.6S4.6 16.4 2 12z"/><circle cx="12" cy="12" r="3"/>',
   estrela: '<path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/>',
@@ -58,7 +62,7 @@ function moldura(pg, corpo) {
   const whatsTopo = E.whatsapp
     ? `<a class="btn btn-peq btn-whats js-whats" aria-label="WhatsApp" href="${zap('Olá! Vim pelo site da FIDELIS.')}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.5c0 2.4.7 4.7 2 6.7L3 29l7-2.2c1.9 1 4 1.6 6 1.6 7 0 12.7-5.6 12.7-12.5S23 3 16 3z"/></svg><span>WhatsApp</span></a>`
     : `<a class="btn btn-peq btn-whats" aria-label="WhatsApp" href="${L('proposta/')}" title="Fale com a FIDELIS"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.5c0 2.4.7 4.7 2 6.7L3 29l7-2.2c1.9 1 4 1.6 6 1.6 7 0 12.7-5.6 12.7-12.5S23 3 16 3z"/></svg><span>WhatsApp</span></a>`;
-  const titulo = pg.caminho ? `${pg.titulo} | ${E.nomeCompleto}` : `${E.nomeCompleto} | ${E.cidade}`;
+  const titulo = pg.seo || (pg.caminho ? `${pg.titulo} | ${E.nomeCompleto}` : `${E.nomeCompleto} | ${E.cidade}`);
   return `<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -170,7 +174,14 @@ const topoPagina = (sobre, titulo, texto) => `
 
 const cardsGrupos = (L) => `
       <div class="cards cards-4">
-${C.gruposServicos.map((g) => `        <a class="card card-link" href="${L(`servicos/${g.id}/`)}">
+${C.gruposServicos.map((g) => g.pagina
+  ? `        <article class="card card-duplo">
+          ${icone(g.icone)}
+          <h3>${esc(g.titulo)}</h3>
+          <p>${esc(g.resumo)}</p>
+          <span class="card-acoes"><a class="mais" href="${L(g.pagina)}">Conheça as soluções para MEI →</a><a class="mais" href="${L('proposta/?interesse=' + g.id)}">Solicitar proposta →</a></span>
+        </article>`
+  : `        <a class="card card-link" href="${L(`servicos/${g.id}/`)}">
           ${icone(g.icone)}
           <h3>${esc(g.titulo)}</h3>
           <p>${esc(g.resumo)}</p>
@@ -186,7 +197,7 @@ const blocoApp = (L) => `
           <h2>Seu negócio organizado na palma da mão.</h2>
           <p class="cab-txt">Organize suas finanças, acompanhe seu faturamento e mantenha suas obrigações em dia com o FIDELIS MEI.</p>
           <p class="cab-txt"><b>Incluso nos planos de acompanhamento contábil elegíveis da FIDELIS, sem cobrança adicional.</b> Também poderá ser contratado separadamente.</p>
-          <div class="hero-acoes"><a class="btn btn-ouro" href="${L('fidelis-mei/')}">Conheça o FIDELIS MEI</a></div>
+          <div class="hero-acoes"><a class="btn btn-ouro" href="${L('fidelis-mei/#aplicativo')}">Conheça o FIDELIS MEI</a></div>
         </div>
         <div>
           <ul class="lista-recursos lista-recursos-ic">
@@ -228,9 +239,9 @@ ${C.ferramentas.map((f) => `        <a class="card card-link card-ferr3" id="${f
       </div>
       ${C.ferramentas.some((f) => f.situacao === 'teste') ? '<p class="nota nota-valid">As ferramentas marcadas “Em validação” estão em revisão técnica: os resultados são preliminares e servem como estimativa até a conclusão da validação.</p>' : ''}`;
 
-const blocoDuvidas = () => `
+const blocoDuvidas = (lista = C.duvidas, grupo = 'duvidas') => `
       <div class="faq">
-${C.duvidas.map(([q, r]) => `        <details name="duvidas"><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('\n')}
+${lista.map(([q, r]) => `        <details name="${grupo}"><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('\n')}
       </div>`;
 
 const duvidasChamada = (L) => `
@@ -261,7 +272,7 @@ const chamada = (L, titulo = A.titulo, texto = A.texto) => `
 
 /* ---------- páginas ---------- */
 const paginas = [];
-const pagina = (caminho, area, titulo, descricao, corpo) => paginas.push({ caminho, area, titulo, descricao, corpo });
+const pagina = (caminho, area, titulo, descricao, corpo, seo) => paginas.push({ caminho, area, titulo, descricao, corpo, seo });
 
 // INÍCIO
 pagina('', 'Início', 'Início', 'Contabilidade e consultoria em Brasília para MEI, empresas e pessoas físicas: abertura e regularização, Imposto de Renda, consultoria trabalhista e o aplicativo FIDELIS MEI.', (L) => `
@@ -290,7 +301,7 @@ ${C.necessidades.map((n) => `        <a href="${L(n.href)}">${esc(n.rotulo)}<spa
     <section class="secao secao-creme" id="servicos">
       ${cab('Nossos serviços', 'Soluções contábeis para pessoas e empresas.', 'Oferecemos soluções contábeis, tributárias e trabalhistas para microempreendedores, empresas e pessoas físicas, com segurança, responsabilidade e atendimento personalizado.')}
       <div class="cards cards-4 cards-inicio">
-${C.inicioServicos.map((g) => `        <a class="card card-link" href="${L(`servicos/${g.id}/`)}">
+${C.inicioServicos.map((g) => `        <a class="card card-link" href="${L(g.href || `servicos/${g.id}/`)}">
           ${icone(g.icone)}
           <h3>${esc(g.titulo)}</h3>
           <p>${esc(g.texto)}</p>
@@ -362,7 +373,7 @@ ${cardsGrupos(L)}
 ${chamada(L)}`);
 
 // SERVIÇOS (uma página por grupo)
-for (const g of C.gruposServicos) {
+for (const g of C.gruposServicos.filter((x) => !x.pagina)) {
   pagina(`servicos/${g.id}/`, 'Serviços', g.titulo, `${g.titulo} — ${g.resumo} FIDELIS Contabilidade & Consultoria, ${E.cidade}.`, (L) => `
 ${topoPagina('Nossos serviços', g.titulo, esc(g.resumo))}
     <section class="secao">
@@ -374,63 +385,121 @@ ${g.itens.filter(([, s]) => s !== 'inativo').map(([n, s, ancora]) => `        <l
 ${chamada(L, 'Quer uma proposta para este serviço?', 'Conte a sua situação. Respondemos com o escopo, os prazos e os honorários.')}`);
 }
 
-// ESPAÇO MEI
-pagina('espaco-mei/', 'Espaço MEI', 'Espaço MEI', 'Espaço MEI da FIDELIS: orientação para abrir o MEI, obrigações de quem já é MEI e links para os serviços oficiais do governo.', (L) => `
-${topoPagina('Espaço MEI', 'Tudo para o microempreendedor em um só lugar', 'Orientação para quem quer se formalizar e apoio para quem já é MEI e quer manter tudo em dia.')}
-    <section class="secao" id="abrir">
-      ${cab('Quero abrir um MEI', 'Abra o seu MEI com tranquilidade', 'Você não precisa descobrir tudo sozinho. A FIDELIS trabalha para que tudo dê certo e acompanha você em cada etapa.', 'cab-esq')}
-      <ul class="checklist">
-        <li>A FIDELIS avalia a sua atividade e confirma se ela pode ser exercida como MEI.</li>
-        <li>Verificamos as condições de faturamento e de enquadramento antes da formalização.</li>
-        <li>Cuidamos da abertura junto com você, sem que você precise correr atrás de cada detalhe.</li>
-        <li>Depois da abertura, a FIDELIS e o aplicativo FIDELIS MEI facilitam o entendimento das obrigações: guia mensal, declaração anual e notas fiscais.</li>
-      </ul>
-      <p><a class="btn btn-ouro" href="${L('proposta/?interesse=mei')}">Quero ajuda para abrir meu MEI</a></p>
-    </section>
-    <section class="secao secao-creme" id="ja-sou-mei">
-      ${cab('Já sou MEI', 'Obrigações para manter em dia', '', 'cab-esq')}
-      <div class="cards cards-3">
-        <article class="card"><h3>Guia mensal (DAS)</h3><p>Pagamento mensal que reúne os tributos do MEI. Atrasos geram multa e juros.</p></article>
-        <article class="card"><h3>Declaração anual (DASN-SIMEI)</h3><p>Informa o faturamento do ano anterior. É obrigatória mesmo sem faturamento.</p></article>
-        <article class="card"><h3>Relatório mensal de receitas</h3><p>Registro do que foi faturado no mês, que deve ser guardado junto com as notas.</p></article>
+// FIDELIS MEI — central de soluções para o microempreendedor (une o antigo Espaço MEI, /servicos/mei/ e a página do aplicativo)
+const Lp = (L, assunto) => L('proposta/?interesse=' + assunto);
+pagina('fidelis-mei/', 'FIDELIS MEI', 'FIDELIS MEI', 'Soluções para microempreendedores: abertura e regularização de MEI, acompanhamento contábil, declaração anual, controle de faturamento e aplicativo de gestão FIDELIS MEI.', (L) => `
+    <section class="pg-topo">
+      <div class="pg-topo-in">
+        <p class="sobre-titulo">FIDELIS MEI</p>
+        <h1>Tudo o que seu MEI precisa para crescer com segurança.</h1>
+        <p>Da formalização ao crescimento do seu negócio, a FIDELIS oferece serviços contábeis, orientação especializada e soluções tecnológicas para facilitar sua rotina como microempreendedor.</p>
+        <div class="hero-acoes topo-acoes">
+          <a class="btn btn-ouro" href="#abertura">Quero abrir meu MEI</a>
+          <a class="btn btn-linha" href="#servicos">Já sou MEI</a>
+          <a class="btn btn-linha" href="#aplicativo">Conheça nosso aplicativo</a>
+        </div>
       </div>
-      <p class="nota">Prazos e valores mudam conforme a legislação. Confira sempre nos canais oficiais ou fale com a FIDELIS.</p>
     </section>
-    <section class="secao" id="links-oficiais">
-      ${cab('Serviços oficiais', 'Links do governo', 'Você será direcionado ao site oficial. A FIDELIS não pede a sua senha gov.br.', 'cab-esq')}
-      <ul class="links-oficiais">
-${C.linksOficiais.map(([t, u, d]) => `        <li><a href="${u}" target="_blank" rel="noopener">${icone('link')}<span><b>${esc(t)}</b><small>${esc(d)}</small></span></a></li>`).join('\n')}
-      </ul>
-    </section>
-${chamada(L, 'Precisa regularizar ou acompanhar o seu MEI?', 'Cuidamos das obrigações, acompanhamos o faturamento e orientamos antes de chegar ao limite.')}`);
 
-// FIDELIS MEI
-pagina('fidelis-mei/', 'FIDELIS MEI', 'FIDELIS MEI', 'FIDELIS MEI: aplicativo de gestão para o microempreendedor, com receitas, despesas, controle do limite do MEI, obrigações e relatórios. Em desenvolvimento.', (L) => `
-${topoPagina('Aplicativo FIDELIS MEI', 'Gestão simples para o seu MEI', 'Organize as finanças, acompanhe o limite de faturamento e não perca prazos. Funciona no navegador e pode ser instalado no celular.')}
-    <section class="secao">
-      <p class="aviso-dev">${selo('dev')} O aplicativo ainda não está disponível. Esta página mostra o que está previsto para a primeira versão.</p>
-      <ul class="lista-recursos lista-recursos-claro">
-${C.appRecursos.map(([t, d]) => `        <li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('\n')}
-      </ul>
-    </section>
-    <section class="secao secao-creme" id="planos">
-      ${cab('Formas de acesso', 'Duas maneiras de usar o FIDELIS MEI')}
-      <div class="cards cards-2">
-        <article class="card plano plano-destaque">
-          <h3>FIDELIS MEI Contábil</h3>
-          <p><b>Aplicativo incluso no seu plano de acompanhamento contábil FIDELIS, sem cobrança adicional.</b></p>
-          <ul><li>Acompanhamento contábil conforme o escopo contratado</li><li>Orientações personalizadas</li><li>Acompanhamento de obrigações e do faturamento</li><li>Orientação preventiva de desenquadramento</li><li>Central de documentos e solicitações</li></ul>
-          <p class="preco">Valores em definição</p>
-        </article>
-        <article class="card plano">
-          <h3>FIDELIS MEI Digital</h3>
-          <p>Somente o aplicativo, para quem já tem contador ou quer se organizar sozinho.</p>
-          <ul><li>Receitas, despesas e faturamento</li><li>Clientes e fornecedores</li><li>Orçamentos e recibos</li><li>Calendário de obrigações e relatórios</li><li>Não inclui serviços contábeis</li></ul>
-          <p class="preco">Valores em definição</p>
-        </article>
+    <nav class="nav-interna" aria-label="Seções desta página">
+      <div class="nav-interna-in">
+${[['abertura', 'Abertura'], ['servicos', 'Serviços'], ['aplicativo', 'Aplicativo'], ['planos', 'Planos'], ['obrigacoes', 'Obrigações'], ['ferramentas', 'Ferramentas'], ['servicos-oficiais', 'Links oficiais'], ['perguntas-frequentes', 'Dúvidas']].map(([id, t]) => `        <a href="#${id}">${t}</a>`).join('\n')}
       </div>
+    </nav>
+
+    <section class="secao" id="abertura">
+      ${cab('Quero abrir meu MEI', 'Comece seu negócio com orientação e segurança.', 'A FIDELIS auxilia você desde a análise da sua atividade até a formalização do MEI, orientando sobre as condições de enquadramento e as responsabilidades do microempreendedor.', 'cab-esq')}
+      <ol class="etapas">
+${C.meiEtapas.map(([t, d], i) => `        <li><span class="etapa-n" aria-hidden="true">${i + 1}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('\n')}
+      </ol>
+      <p class="info-transp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01"/></svg><span>A formalização do MEI pode ser realizada gratuitamente pelos canais oficiais do governo. Os honorários da FIDELIS correspondem aos serviços profissionais de orientação, análise e acompanhamento contratados.</span></p>
+      <p><a class="btn btn-ouro" href="${Lp(L, 'mei-abertura')}">Quero ajuda para abrir meu MEI</a></p>
     </section>
-${chamada(L, 'Quer ser avisado do lançamento?', 'Deixe o seu contato e avisamos quando o FIDELIS MEI estiver disponível.')}`);
+
+    <section class="secao secao-creme" id="servicos">
+      ${cab('Já sou MEI', 'Cuide do seu MEI em cada etapa do negócio.', 'Oferecemos soluções para manter seu negócio organizado, regularizar pendências e orientar seu crescimento.', 'cab-esq')}
+      <div class="cards cards-3 cards-mei">
+${C.meiServicos.map(([ic, t, d, a]) => `        <article class="card">
+          ${icone(ic)}
+          <h3>${esc(t)}</h3>
+          <p>${esc(d)}</p>
+          <a class="mais" href="${Lp(L, a)}">Solicitar atendimento →</a>
+        </article>`).join('\n')}
+      </div>
+      <p class="nota nota-mei">Também orientamos sobre a <b>emissão de notas fiscais</b> do MEI. <a href="${Lp(L, 'mei-notas')}">Solicitar orientação →</a></p>
+    </section>
+
+    <section class="secao secao-marinho" id="aplicativo">
+      <div class="app-cab">
+        <img src="${L('assets/simbolo-dourado-160.png')}" alt="Emblema da FIDELIS: letra F com cruz, coluna e arco ascendente" width="73" height="80">
+        <div>
+          <p class="sobre-titulo">Aplicativo FIDELIS MEI ${selo('dev')}</p>
+          <h2>Seu negócio organizado na palma da mão.</h2>
+          <p class="cab-txt">O aplicativo FIDELIS MEI está sendo desenvolvido para facilitar a organização financeira, o acompanhamento do faturamento e o controle das obrigações do microempreendedor, reunindo ferramentas úteis em um único ambiente.</p>
+        </div>
+      </div>
+      <h3 class="app-sub">Funcionalidades previstas</h3>
+      <ul class="app-func">
+${C.meiApp.map(([ic, t, d, sit]) => `        <li><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[ic]}</svg><div><b>${esc(t)}</b><span>${esc(d)}</span><small class="sit sit-${sit}">${sit === 'dev' ? 'Em desenvolvimento' : 'Versão futura'}</small></div></li>`).join('\n')}
+      </ul>
+      <p class="nota-prevista">O aplicativo ainda não foi lançado: nenhuma funcionalidade está disponível ao público. Não há automações fiscais; os pagamentos são registrados pelo próprio usuário.</p>
+      <div class="hero-acoes"><a class="btn btn-ouro" href="${Lp(L, 'app-interesse')}">Tenho interesse no aplicativo</a><a class="btn btn-linha" href="#planos">Ver formas de acesso</a></div>
+    </section>
+
+    <section class="secao" id="planos">
+      ${cab('Planos e formas de acesso', 'Escolha a solução ideal para o seu MEI.', 'O acompanhamento contábil é o principal serviço da FIDELIS. O aplicativo também poderá ser contratado separadamente.')}
+      <div class="planos-mei">
+${C.meiPlanos.map((p) => `        <article class="plano-mei${p.destaque ? ' plano-mei-destaque' : ''}">
+          ${p.destaque ? '<span class="plano-tag">Acompanhamento profissional</span>' : '<span class="plano-tag plano-tag-claro">Somente o aplicativo</span>'}
+          <h3>${esc(p.nome)}</h3>
+          <p class="plano-para">${esc(p.para)}</p>
+          <p class="plano-rot">Benefícios previstos</p>
+          <ul>${p.itens.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+          ${p.aviso ? `<p class="plano-aviso"><b>Importante:</b> ${esc(p.aviso)}</p>` : ''}
+          <p class="plano-preco">${esc(p.preco)}</p>
+          <a class="btn ${p.destaque ? 'btn-ouro' : 'btn-linha-escura'}" href="${Lp(L, p.assunto)}">${esc(p.botao)}</a>
+        </article>`).join('\n')}
+      </div>
+      <p class="nota nota-planos">Os benefícios seguem as condições do plano contratado. Serviços avulsos não incluem acesso permanente ao aplicativo. Nenhuma cobrança é feita por este site.</p>
+    </section>
+
+    <section class="secao secao-creme" id="obrigacoes">
+      ${cab('Principais obrigações do MEI', 'Mantenha suas obrigações em dia.', 'Conheça algumas das principais responsabilidades do microempreendedor individual e organize sua rotina empresarial.', 'cab-esq')}
+      <ul class="obrigacoes">
+${C.meiObrigacoes.map(([ic, t, d]) => `        <li><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[ic]}</svg><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></li>`).join('\n')}
+      </ul>
+      <p class="nota">Valores, limites e prazos mudam conforme a legislação. Confira sempre nos canais oficiais abaixo ou fale com a FIDELIS.</p>
+    </section>
+
+    <section class="secao" id="ferramentas">
+      ${cab('Ferramentas gratuitas para o MEI', 'Planeje seu negócio com nossas ferramentas gratuitas.', '')}
+      <div class="cards cards-ferr3">
+${C.meiFerramentas.map(([slug, t, d]) => { const f = C.ferramentas.find((x) => x.slug === slug); return `        <a class="card card-link card-ferr3" href="${L('ferramentas/' + slug + '/')}">
+          ${icone(f.icone)}
+          <div class="cf-txt">
+            <h3>${esc(t)}</h3>
+            <p>${esc(d)}</p>
+            <span class="cf-rodape"><span class="mais">${f.situacao === 'teste' ? 'Testar agora' : esc(f.acao)} →</span>${f.situacao === 'teste' ? '<small class="cf-valid">Em validação</small>' : ''}</span>
+          </div>
+        </a>`; }).join('\n')}
+      </div>
+      ${C.meiFerramentas.some(([slug]) => C.ferramentas.find((x) => x.slug === slug).situacao === 'teste') ? '<p class="nota nota-valid">As ferramentas marcadas “Em validação” estão em revisão técnica: os resultados são preliminares e servem como estimativa até a conclusão da validação.</p>' : ''}
+      <p class="centro"><a class="btn btn-linha-escura" href="${L('ferramentas/')}">Conheça todas as ferramentas</a></p>
+    </section>
+
+    <section class="secao secao-creme" id="servicos-oficiais">
+      ${cab('Serviços oficiais', 'Acesse os serviços oficiais do MEI.', 'Reunimos os principais canais governamentais para facilitar o acesso às suas obrigações e informações empresariais.', 'cab-esq')}
+      <ul class="links-oficiais links-compactos">
+${C.linksOficiais.map(([t, u, d]) => `        <li><a href="${u}" target="_blank" rel="noopener"><span><b>${esc(t)}</b><small>${esc(d)}</small></span><svg class="ic-externo" viewBox="0 0 24 24" aria-hidden="true">${ICONES.externo}</svg><span class="sr">(abre o site oficial em nova aba)</span></a></li>`).join('\n')}
+      </ul>
+      <p class="info-transp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8 3v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10v-6z"/></svg><span>Os serviços serão acessados diretamente nos canais oficiais do governo. A FIDELIS não solicita nem armazena sua senha gov.br.</span></p>
+    </section>
+
+    <section class="secao" id="perguntas-frequentes">
+      ${cab('Perguntas frequentes sobre MEI', 'Dúvidas do microempreendedor', '')}
+${blocoDuvidas(C.duvidasMei, 'duvidas-mei')}
+    </section>
+${chamada(L, 'Conte com a FIDELIS em cada etapa do seu negócio.', 'Seja para abrir, regularizar, organizar ou expandir seu MEI, estamos à disposição para orientar você e apresentar a solução adequada às suas necessidades.')}`, 'FIDELIS MEI | Abertura, Regularização, Contabilidade e Gestão MEI');
 
 // FERRAMENTAS
 pagina('ferramentas/', 'Ferramentas', 'Ferramentas gratuitas', 'Ferramentas gratuitas da FIDELIS: simulador de limite do MEI, salário líquido, férias, rescisão e custo de contratação. Em validação.', (L) => `
@@ -572,12 +641,15 @@ ${topoPagina('Solicitar proposta', 'Conte um pouco sobre você', 'Leva cerca de 
           <select id="f-servico" name="servico">
             <option value="">Selecione</option>
 ${C.gruposServicos.map((g) => `            <option value="${g.id}">${esc(g.titulo)}</option>`).join('\n')}
-            <option value="fidelis-mei">Aplicativo FIDELIS MEI</option>
+            <optgroup label="Microempreendedor (MEI)">
+${C.meiAssuntos.map(([v, t, perfil]) => `              <option value="${v}" data-perfil="${perfil}">${esc(t)}</option>`).join('\n')}
+            </optgroup>
             <option value="outro">Outro / ainda não sei</option>
           </select>
         </label>
         <label class="larga">Mensagem (opcional)<textarea id="f-msg" name="msg" rows="3" placeholder="Ex.: sou MEI e meu faturamento está perto do limite"></textarea></label>
         <label class="larga consent"><input type="checkbox" id="f-ok"> <span>Concordo que a FIDELIS use estes dados para responder ao meu pedido, conforme a <a href="${L('privacidade/')}">Política de privacidade</a>.</span></label>
+        <p class="aviso-dev larga" id="form-interesse" hidden><b>Registro de interesse, não é contratação.</b> O Aplicativo FIDELIS MEI está em desenvolvimento. Este pedido só informa a FIDELIS do seu interesse; não há envio automático de avisos.</p>
         <p class="form-erro larga" id="form-erro" role="alert"></p>
         <button class="btn btn-ouro larga" id="form-enviar" type="submit">Enviar pedido</button>
         <div class="previa larga" id="form-previa" hidden></div>
@@ -642,7 +714,31 @@ for (const pg of paginas) {
   mkdirSync(dirname(destino), { recursive: true });
   writeFileSync(destino, moldura(pg, pg.corpo));
 }
-writeFileSync(join(RAIZ, 'dados.js'), `/* Gerado por scripts/gerar-site.mjs — não editar à mão */\nwindow.FIDELIS = ${JSON.stringify({ whatsapp: E.whatsapp, paginas: paginas.map((p) => ({ caminho: p.caminho, titulo: p.titulo, area: p.area })), necessidades: C.necessidades, grupos: C.gruposServicos.map((g) => ({ id: g.id, titulo: g.titulo, itens: g.itens.filter(([, s]) => s !== 'inativo').length })), menu: C.menu }, null, 2)};\n`);
+writeFileSync(join(RAIZ, 'dados.js'), `/* Gerado por scripts/gerar-site.mjs — não editar à mão */\nwindow.FIDELIS = ${JSON.stringify({ whatsapp: E.whatsapp, paginas: paginas.map((p) => ({ caminho: p.caminho, titulo: p.titulo, area: p.area })), necessidades: C.necessidades, grupos: C.gruposServicos.filter((g) => !g.pagina).map((g) => ({ id: g.id, titulo: g.titulo, itens: g.itens.filter(([, s]) => s !== 'inativo').length })), menu: C.menu, redirecionamentos: C.redirecionamentos }, null, 2)};\n`);
+// Endereços antigos → página estática que redireciona (o GitHub Pages não faz 301), com canônica e link de reserva
+for (const r of C.redirecionamentos) {
+  const volta = '../'.repeat(r.de.split('/').filter(Boolean).length);
+  const alvo = volta + r.para;
+  const destino = join(RAIZ, r.de, 'index.html');
+  mkdirSync(dirname(destino), { recursive: true });
+  writeFileSync(destino, `<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página movida | ${esc(E.nomeCompleto)}</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="${C.urlBase}${r.para.split('#')[0]}">
+  <meta http-equiv="refresh" content="0; url=${alvo}">
+  <script>(function () { var a = ${JSON.stringify(r.ancoras || {})}, h = location.hash.slice(1), u = '${alvo}'; if (h && a[h]) u = u.split('#')[0] + '#' + a[h]; else if (h && u.indexOf('#') < 0) u += '#' + h; location.replace(u); })();</script>
+  <style>body{font-family:system-ui,sans-serif;background:#081d30;color:#f8f5ef;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:16px}a{color:#d4af75}</style>
+</head>
+<body>
+  <p>Esta página agora faz parte do <b>FIDELIS MEI</b>.<br><a href="${alvo}">Clique aqui se não for direcionado automaticamente.</a></p>
+</body>
+</html>
+`);
+}
 writeFileSync(join(RAIZ, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paginas.map((p) => `  <url><loc>${C.urlBase}${p.caminho}</loc></url>`).join('\n')}\n</urlset>\n`);
 // Protótipo: bloqueia indexação. Na versão final trocar por "Allow: /" + Sitemap, e manter Disallow nas áreas privadas.
 writeFileSync(join(RAIZ, 'robots.txt'), `# Protótipo — não indexar\nUser-agent: *\nDisallow: /\n`);

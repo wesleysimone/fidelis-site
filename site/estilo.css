@@ -361,3 +361,98 @@ main { padding-top: var(--topo-h); } /* o kit já reserva o espaço da barra ama
 /* Página Sobre — valores em cartões informativos (v0.4.2) */
 @media (max-width: 1000px) { .valores { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .valores { grid-template-columns: 1fr; } }
+
+/* ===== Página FIDELIS MEI — central do microempreendedor (v0.5.0) ===== */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.topo-acoes { margin-top: 26px; }
+html:has(.nav-interna) { scroll-padding-top: calc(var(--topo-h) + var(--kit-barra-h, 0px) + 64px); }
+.nav-interna { position: sticky; top: calc(var(--topo-h) + var(--kit-barra-h, 0px)); z-index: 40; background: rgba(255, 255, 255, .96); backdrop-filter: blur(6px); border-bottom: 1px solid #e3e6ea; box-shadow: 0 4px 14px rgba(8, 29, 48, .05); }
+.nav-interna-in { max-width: var(--largura); margin: 0 auto; display: flex; gap: 6px; overflow-x: auto; padding: 9px 16px; scrollbar-width: none; }
+.nav-interna-in::-webkit-scrollbar { display: none; }
+.nav-interna a { flex-shrink: 0; padding: 7px 14px; border-radius: 999px; font-size: .86rem; font-weight: 600; color: var(--marinho); text-decoration: none; border: 1px solid transparent; white-space: nowrap; }
+.nav-interna a:hover, .nav-interna a:focus-visible { border-color: var(--ouro); background: var(--bege); }
+
+/* Abertura: etapas */
+.etapas { list-style: none; padding: 0; margin: 0 auto 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.etapas li { position: relative; padding-right: 6px; }
+.etapa-n { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--marinho); color: var(--ouro); font-family: var(--titulo); font-weight: 700; font-size: 1.15rem; margin-bottom: 12px; }
+.etapas li:not(:last-child)::after { content: ""; position: absolute; top: 22px; left: 56px; right: 4px; border-top: 2px dashed rgba(161, 124, 64, .45); }
+.etapas h3 { font-size: 1rem; margin: 0 0 6px; }
+.etapas p { margin: 0; color: var(--texto-suave); font-size: .93rem; }
+.info-transp { display: flex; gap: 12px; align-items: flex-start; max-width: var(--largura); background: var(--bege); border-left: 4px solid var(--ouro); border-radius: 10px; padding: 14px 18px; color: var(--texto); font-size: .93rem; margin: 0 auto 22px; }
+.secao-creme .info-transp { background: var(--branco); }
+.info-transp svg { width: 22px; height: 22px; flex-shrink: 0; fill: none; stroke: var(--ouro-escuro); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; margin-top: 1px; }
+
+/* Já sou MEI: cartões de serviço */
+.cards-mei .card { display: flex; flex-direction: column; gap: 6px; }
+.cards-mei .card p { color: var(--texto); }
+.cards-mei .mais { margin-top: auto; padding-top: 12px; font-weight: 600; color: var(--marinho-2); font-size: .9rem; text-decoration: none; }
+.cards-mei .mais:hover { color: var(--ouro-escuro); }
+.nota-mei { margin-top: 22px; }
+
+/* Aplicativo */
+.app-cab { display: flex; gap: 26px; align-items: center; margin-bottom: 30px; }
+.app-cab img { width: 73px; height: 80px; flex-shrink: 0; filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .35)); }
+.app-cab .cab-txt { max-width: 780px; }
+.app-sub { color: var(--ouro) !important; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; font-family: var(--corpo); margin: 0 0 14px; }
+.app-func { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.app-func li:last-child { grid-column: 1 / -1; }
+.app-func li { display: flex; gap: 12px; align-items: flex-start; background: rgba(255, 255, 255, .04); border: 1px solid rgba(212, 175, 117, .28); border-radius: 12px; padding: 16px; }
+.app-func svg { width: 26px; height: 26px; flex-shrink: 0; fill: none; stroke: var(--ouro); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.app-func b { display: block; color: var(--branco); }
+.app-func span { display: block; font-size: .88rem; color: rgba(248, 245, 239, .8); }
+.sit { display: inline-block; margin-top: 8px; font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; }
+.sit-dev { background: rgba(212, 175, 117, .16); color: var(--ouro-claro); }
+.sit-futuro { color: rgba(248, 245, 239, .75); border: 1px dashed rgba(248, 245, 239, .35); }
+#aplicativo .hero-acoes { margin-top: 24px; }
+
+/* Planos: comparativo */
+.planos-mei { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; max-width: 980px; align-items: stretch; }
+.plano-mei { display: flex; flex-direction: column; background: var(--branco); border: 1px solid #d9dee4; border-radius: var(--raio); padding: 26px 24px; box-shadow: var(--sombra); }
+.plano-mei-destaque { border: 2px solid var(--ouro); box-shadow: 0 16px 36px rgba(8, 29, 48, .12); }
+.plano-tag { align-self: flex-start; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--marinho); color: var(--ouro); margin-bottom: 12px; }
+.plano-tag-claro { background: #e7edf3; color: var(--marinho-2); }
+.plano-mei h3 { font-size: 1.25rem; margin: 0 0 6px; }
+.plano-para { color: var(--texto-suave); margin: 0 0 14px; font-size: .94rem; }
+.plano-rot { font-weight: 700; color: var(--marinho); font-size: .86rem; margin: 0 0 6px; }
+.plano-mei ul { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 7px; font-size: .92rem; color: var(--texto); }
+.plano-mei li { padding-left: 24px; position: relative; }
+.plano-mei li::before { content: "✓"; position: absolute; left: 0; color: var(--ouro-escuro); font-weight: 700; }
+.plano-aviso { background: #fff8ea; border: 1px solid #ecd6a8; border-radius: 10px; padding: 10px 12px; font-size: .86rem; color: #5c4515; margin: 0 0 14px; }
+.plano-preco { margin: auto 0 14px; padding-top: 12px; border-top: 1px solid #e3e6ea; font-weight: 700; color: var(--marinho); }
+.nota-planos { text-align: center; max-width: 760px; margin: 22px auto 0; }
+
+/* Obrigações: lista organizada */
+.obrigacoes { list-style: none; padding: 0; margin: 0 auto 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
+.obrigacoes li { display: flex; gap: 14px; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid rgba(161, 124, 64, .25); }
+.obrigacoes svg { width: 24px; height: 24px; flex-shrink: 0; fill: none; stroke: var(--ouro-escuro); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-top: 2px; }
+.obrigacoes h3 { font-size: 1rem; margin: 0 0 4px; }
+.obrigacoes p { margin: 0; color: var(--texto-suave); font-size: .93rem; }
+
+/* Links oficiais compactos */
+.links-compactos { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin-bottom: 20px; }
+.links-compactos a { justify-content: space-between; padding: 12px 16px; background: var(--branco); }
+.links-compactos b { font-size: .93rem; }
+.ic-externo { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: var(--ouro-escuro); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Página Serviços: cartão do MEI com dois direcionamentos */
+.card-duplo { display: flex; flex-direction: column; gap: 6px; }
+.card-acoes { margin-top: auto; padding-top: 10px; display: grid; gap: 4px; }
+.card-acoes .mais { font-weight: 600; color: var(--marinho-2); font-size: .9rem; text-decoration: none; }
+.card-acoes .mais:hover { color: var(--ouro-escuro); }
+
+@media (max-width: 1000px) {
+  .etapas { grid-template-columns: 1fr 1fr; }
+  .etapas li::after { display: none; }
+  .app-func { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 860px) {
+  .planos-mei, .obrigacoes { grid-template-columns: 1fr; }
+  .app-cab { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .app-cab img { width: 55px; height: 60px; }
+}
+@media (max-width: 560px) {
+  .etapas { grid-template-columns: 1fr; }
+  .app-func { grid-template-columns: 1fr; }
+  .topo-acoes .btn, #aplicativo .hero-acoes .btn { width: 100%; }
+}

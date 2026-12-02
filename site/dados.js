@@ -18,11 +18,6 @@ window.FIDELIS = {
       "area": "Serviços"
     },
     {
-      "caminho": "servicos/mei/",
-      "titulo": "Serviços para o MEI",
-      "area": "Serviços"
-    },
-    {
       "caminho": "servicos/empresas/",
       "titulo": "Serviços empresariais",
       "area": "Serviços"
@@ -36,11 +31,6 @@ window.FIDELIS = {
       "caminho": "servicos/trabalhista/",
       "titulo": "Departamento pessoal e área trabalhista",
       "area": "Serviços"
-    },
-    {
-      "caminho": "espaco-mei/",
-      "titulo": "Espaço MEI",
-      "area": "Espaço MEI"
     },
     {
       "caminho": "fidelis-mei/",
@@ -116,11 +106,11 @@ window.FIDELIS = {
   "necessidades": [
     {
       "rotulo": "Quero abrir um MEI",
-      "href": "espaco-mei/#abrir"
+      "href": "fidelis-mei/#abertura"
     },
     {
       "rotulo": "Já sou MEI",
-      "href": "espaco-mei/#ja-sou-mei"
+      "href": "fidelis-mei/#servicos"
     },
     {
       "rotulo": "Quero regularizar minha empresa",
@@ -140,7 +130,7 @@ window.FIDELIS = {
     },
     {
       "rotulo": "Preciso organizar as finanças do meu negócio",
-      "href": "fidelis-mei/"
+      "href": "fidelis-mei/#aplicativo"
     },
     {
       "rotulo": "Quero conhecer as ferramentas gratuitas",
@@ -148,11 +138,6 @@ window.FIDELIS = {
     }
   ],
   "grupos": [
-    {
-      "id": "mei",
-      "titulo": "Serviços para o MEI",
-      "itens": 12
-    },
     {
       "id": "empresas",
       "titulo": "Serviços empresariais",
@@ -183,10 +168,6 @@ window.FIDELIS = {
       "href": "servicos/"
     },
     {
-      "rotulo": "Espaço MEI",
-      "href": "espaco-mei/"
-    },
-    {
       "rotulo": "FIDELIS MEI",
       "href": "fidelis-mei/"
     },
@@ -211,6 +192,21 @@ window.FIDELIS = {
       "rotulo": "Solicitar proposta",
       "href": "proposta/",
       "botao": "ouro"
+    }
+  ],
+  "redirecionamentos": [
+    {
+      "de": "espaco-mei/",
+      "para": "fidelis-mei/",
+      "ancoras": {
+        "abrir": "abertura",
+        "ja-sou-mei": "servicos",
+        "links-oficiais": "servicos-oficiais"
+      }
+    },
+    {
+      "de": "servicos/mei/",
+      "para": "fidelis-mei/#servicos"
     }
   ]
 };

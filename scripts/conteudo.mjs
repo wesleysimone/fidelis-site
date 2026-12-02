@@ -30,7 +30,6 @@ export const menu = [
   { rotulo: 'Início', href: '' },
   { rotulo: 'Sobre', href: 'sobre/' },
   { rotulo: 'Serviços', href: 'servicos/' },
-  { rotulo: 'Espaço MEI', href: 'espaco-mei/' },
   { rotulo: 'FIDELIS MEI', href: 'fidelis-mei/' },
   { rotulo: 'Ferramentas', href: 'ferramentas/' },
   { rotulo: 'Conteúdos', href: 'conteudos/' },
@@ -41,13 +40,13 @@ export const menu = [
 
 // Área "Do que você precisa?" (prompt 6.2)
 export const necessidades = [
-  { rotulo: 'Quero abrir um MEI', href: 'espaco-mei/#abrir' },
-  { rotulo: 'Já sou MEI', href: 'espaco-mei/#ja-sou-mei' },
+  { rotulo: 'Quero abrir um MEI', href: 'fidelis-mei/#abertura' },
+  { rotulo: 'Já sou MEI', href: 'fidelis-mei/#servicos' },
   { rotulo: 'Quero regularizar minha empresa', href: 'servicos/empresas/#regularizacao' },
   { rotulo: 'Quero abrir uma empresa', href: 'servicos/empresas/' },
   { rotulo: 'Preciso declarar meu Imposto de Renda', href: 'servicos/imposto-de-renda/' },
   { rotulo: 'Preciso de consultoria trabalhista', href: 'servicos/trabalhista/' },
-  { rotulo: 'Preciso organizar as finanças do meu negócio', href: 'fidelis-mei/' },
+  { rotulo: 'Preciso organizar as finanças do meu negócio', href: 'fidelis-mei/#aplicativo' },
   { rotulo: 'Quero conhecer as ferramentas gratuitas', href: 'ferramentas/' }
 ];
 
@@ -56,7 +55,9 @@ export const necessidades = [
 export const gruposServicos = [
   {
     id: 'mei', titulo: 'Serviços para o MEI', icone: 'mei',
-    resumo: 'Da formalização ao acompanhamento mensal, com atenção ao limite de faturamento.',
+    resumo: 'Abertura, regularização, declaração anual, acompanhamento contábil e orientação sobre crescimento empresarial.',
+    // detalhes na página FIDELIS MEI (/servicos/mei/ redireciona para lá)
+    pagina: 'fidelis-mei/#servicos',
     itens: [
       ['Orientação para formalização', 'ativo'], ['Abertura de MEI', 'ativo'], ['Alteração cadastral', 'ativo'],
       ['Baixa de MEI', 'ativo'], ['Regularização de débitos', 'ativo'], ['Parcelamento', 'ativo'],
@@ -130,8 +131,13 @@ export const linksOficiais = [
   ['PGMEI – emitir o DAS', 'https://www8.receita.fazenda.gov.br/SimplesNacional/Aplicacoes/ATSPO/pgmei.app/Identificacao', 'Guia mensal do MEI'],
   ['DASN-SIMEI – declaração anual', 'https://www8.receita.fazenda.gov.br/SimplesNacional/Aplicacoes/ATSPO/dasnsimei.app/Identificacao', 'Declaração anual de faturamento'],
   ['Emissor Nacional de NFS-e', 'https://www.nfse.gov.br/EmissorNacional', 'Nota fiscal de serviço'],
-  ['Consulta de CNPJ (Receita Federal)', 'https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp', 'Situação cadastral da empresa']
-];
+  ['Consulta de CNPJ (Receita Federal)', 'https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp', 'Situação cadastral da empresa'],
+  ['Consulta optantes (Simples Nacional e SIMEI)', 'https://consopt.www8.receita.fazenda.gov.br/consultaoptantes', 'Confirme o enquadramento no Simples e no SIMEI'],
+  ['Comprovante do MEI (CCMEI)', 'https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/servicos-para-mei/emissao-de-comprovante-ccmei', 'Certificado da condição de MEI'],
+  ['Atualização cadastral', 'https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/servicos-para-mei/atualizacao-cadastral-de-mei', 'Alterar dados e atividades do MEI'],
+  ['Baixa do MEI', 'https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/servicos-para-mei/baixa-de-mei', 'Encerramento do MEI'],
+  ['Pagamento e parcelamentos', 'https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/servicos-para-mei/pagamento-de-contribuicao-mensal', 'DAS em atraso e parcelamento de débitos']
+]; // links conferidos em 02/12/2026 — conferir de novo antes de publicar
 
 /* Perguntas frequentes (prompt 6.2) — sem promessas nem números que dependam de validação */
 export const duvidas = [
@@ -140,12 +146,9 @@ export const duvidas = [
   ['Quero abrir uma empresa. Por onde devo começar?', 'A FIDELIS auxilia na análise da atividade empresarial, escolha da natureza jurídica, enquadramento tributário e procedimentos necessários à formalização do seu negócio.'],
   ['Como funciona a troca de contador?', 'Orientamos você durante a transição, auxiliando na transferência dos documentos e informações necessárias e na organização das responsabilidades contábeis.'],
   ['Minha empresa possui débitos ou pendências. Vocês podem ajudar?', 'Sim. Realizamos a análise da situação fiscal e orientamos sobre as alternativas disponíveis para regularização, parcelamento e cumprimento das obrigações pendentes.'],
-  ['Sou MEI. Preciso contratar um contador?', 'Embora o MEI geralmente não seja obrigado a contratar um contador, o acompanhamento profissional pode auxiliar no controle do faturamento, cumprimento das obrigações, regularização e planejamento do crescimento empresarial.'],
-  ['Meu faturamento está crescendo. Posso continuar como MEI?', 'A permanência como MEI depende do faturamento e das demais condições legais de enquadramento. A FIDELIS pode auxiliar na análise preventiva e no planejamento de uma eventual migração para microempresa.'],
   ['A FIDELIS realiza declaração de Imposto de Renda Pessoa Física?', 'Sim. Realizamos a elaboração e retificação de declarações, análise de rendimentos, orientação tributária e regularização de pendências relacionadas ao Imposto de Renda.'],
   ['Como a FIDELIS pode ajudar a reduzir riscos trabalhistas?', 'Por meio de consultoria trabalhista, auditoria de folha de pagamento, conferência de rescisões, revisão de encargos e identificação de possíveis irregularidades nas rotinas de departamento pessoal.'],
   ['Posso contratar apenas um serviço específico, sem mensalidade?', 'Sim. Além do acompanhamento mensal, disponibilizamos serviços avulsos conforme a necessidade de cada cliente.'],
-  ['Como funciona o aplicativo FIDELIS MEI?', 'O aplicativo está em desenvolvimento e tem como objetivo facilitar o controle financeiro, o acompanhamento do faturamento e a organização das obrigações do microempreendedor. Será incluso nos planos contábeis elegíveis e poderá ser contratado separadamente.'],
   ['Quanto custam os serviços da FIDELIS?', 'Os honorários são definidos conforme o serviço solicitado, a complexidade das atividades e as necessidades do cliente. Após uma análise inicial, apresentamos uma proposta detalhada e transparente.']
 ];
 export const duvidasAntigas = [ // substituídas pela sugestão #007 (guardadas para consulta)
@@ -157,7 +160,7 @@ export const duvidasAntigas = [ // substituídas pela sugestão #007 (guardadas 
 ];
 /* PÁGINA INICIAL — textos aprovados pelo Wesley nas sugestões #003, #004 e #006 (28/11/2026). */
 export const inicioServicos = [
-  { id: 'mei', titulo: 'Serviços para o MEI', icone: 'mei', botao: 'Conheça as soluções para MEI',
+  { id: 'mei', href: 'fidelis-mei/#servicos', titulo: 'Serviços para o MEI', icone: 'mei', botao: 'Conheça as soluções para MEI',
     texto: 'Abertura, regularização, declaração anual, controle de faturamento e acompanhamento mensal do seu negócio.' },
   { id: 'empresas', titulo: 'Contabilidade Empresarial', icone: 'empresa', botao: 'Soluções para sua empresa',
     texto: 'Abertura e alteração de empresas, regularização, assessoria contábil, fiscal e planejamento tributário.' },
@@ -208,3 +211,92 @@ export const blocoAtendimento = {
   mensagemWhats: 'Olá! Quero falar com um contador da FIDELIS.',
   selos: ['Atendimento personalizado', 'Propostas transparentes', 'Atendimento online']
 };
+
+/* ===== PÁGINA FIDELIS MEI — central do microempreendedor (reestruturação de 02/12/2026) =====
+ * "FIDELIS MEI" = o conjunto de soluções; "Aplicativo FIDELIS MEI" = o software. */
+export const meiEtapas = [
+  ['Análise da atividade', 'Verificação das atividades permitidas e das condições para enquadramento como MEI.'],
+  ['Orientação e enquadramento', 'Análise das características do negócio, previsão de faturamento e demais requisitos aplicáveis.'],
+  ['Formalização', 'Auxílio nos procedimentos necessários à abertura do MEI.'],
+  ['Orientações após a abertura', 'Informações sobre pagamento do DAS, declaração anual, emissão de notas fiscais e organização do faturamento.']
+];
+
+// [ícone, título, texto, assunto do formulário de proposta]
+export const meiServicos = [
+  ['alerta', 'Regularização e débitos', 'Análise de pendências, regularização de obrigações e orientação sobre parcelamentos.', 'mei-regularizacao'],
+  ['relatorio', 'Declaração anual', 'Elaboração, transmissão ou retificação da DASN-SIMEI, conforme o serviço contratado.', 'mei-declaracao'],
+  ['agenda', 'Acompanhamento mensal', 'Orientação profissional sobre obrigações, faturamento e organização empresarial.', 'mei-acompanhamento'],
+  ['editar', 'Alterações e baixa', 'Auxílio na atualização cadastral, alteração de atividades e encerramento do MEI.', 'mei-alteracao'],
+  ['limite', 'Controle de faturamento', 'Acompanhamento do limite aplicável e orientação preventiva sobre possíveis excessos.', 'mei-faturamento'],
+  ['crescimento', 'Desenquadramento e migração', 'Análise das condições de permanência como MEI e orientação para migração a outro enquadramento empresarial.', 'mei-migracao']
+];
+
+// Assuntos de MEI no formulário de proposta (valor, rótulo, perfil sugerido)
+export const meiAssuntos = [
+  ['mei-abertura', 'MEI · Abertura de MEI', 'sem-empresa'],
+  ['mei-regularizacao', 'MEI · Regularização e débitos', 'mei'],
+  ['mei-declaracao', 'MEI · Declaração anual (DASN-SIMEI)', 'mei'],
+  ['mei-acompanhamento', 'MEI · Acompanhamento mensal', 'mei'],
+  ['mei-alteracao', 'MEI · Alterações e baixa', 'mei'],
+  ['mei-faturamento', 'MEI · Controle de faturamento', 'mei'],
+  ['mei-migracao', 'MEI · Desenquadramento e migração para ME', 'mei'],
+  ['mei-notas', 'MEI · Orientação sobre notas fiscais', 'mei'],
+  ['app-interesse', 'Interesse no Aplicativo FIDELIS MEI (não é contratação)', 'mei']
+];
+
+// [ícone, título, texto, situação] — 'dev' (em desenvolvimento) | 'futuro' (versão futura). Nada está disponível ao público ainda.
+export const meiApp = [
+  ['financeiro', 'Controle financeiro', 'Registro de receitas, despesas e acompanhamento dos resultados do negócio.', 'dev'],
+  ['limite', 'Controle de faturamento', 'Acompanhamento do faturamento acumulado e do limite aplicável ao MEI.', 'dev'],
+  ['crescimento', 'Planejamento empresarial', 'Projeções de faturamento e alertas preventivos sobre possíveis riscos de desenquadramento.', 'dev'],
+  ['agenda', 'Obrigações e DAS', 'Calendário de vencimentos e controle dos pagamentos registrados pelo usuário.', 'dev'],
+  ['relatorio', 'Relatórios', 'Organização das receitas mensais e geração de relatórios em PDF.', 'dev'],
+  ['recibo', 'Gestão comercial', 'Cadastro de clientes e fornecedores, geração de orçamentos e recibos, conforme a etapa de desenvolvimento.', 'futuro'],
+  ['celular', 'Acesso pelo computador e celular', 'Utilização pelo navegador e possibilidade de instalação como aplicativo (PWA) em dispositivos compatíveis.', 'dev']
+];
+
+export const meiPlanos = [
+  { nome: 'FIDELIS MEI Digital', para: 'Para microempreendedores que desejam utilizar o aplicativo de gestão de forma independente, mesmo que já possuam outro contador.',
+    itens: ['Controle de receitas e despesas.', 'Acompanhamento do faturamento.', 'Calendário de obrigações.', 'Relatórios financeiros.', 'Cadastro de clientes e fornecedores.', 'Orçamentos e recibos, conforme disponibilidade.'],
+    aviso: 'Esta modalidade não inclui a execução de serviços contábeis nem consultoria profissional personalizada.',
+    preco: 'Valores em definição', botao: 'Tenho interesse no aplicativo', assunto: 'app-interesse' },
+  { nome: 'FIDELIS MEI Contábil', destaque: true, para: 'Para microempreendedores que desejam acompanhamento profissional da FIDELIS.',
+    itens: ['Acompanhamento contábil conforme o escopo contratado.', 'Orientações personalizadas.', 'Acompanhamento das obrigações contratadas.', 'Controle e orientação sobre faturamento.', 'Planejamento preventivo de desenquadramento.', 'Central de documentos e solicitações, quando disponível.', 'Aplicativo FIDELIS MEI incluso nos planos elegíveis, sem cobrança adicional, após seu lançamento.'],
+    preco: 'Valores conforme proposta comercial', botao: 'Solicitar proposta de acompanhamento', assunto: 'mei-acompanhamento' }
+];
+
+// Finalidade educativa: sem valores, limites ou prazos fixos (mudam com a legislação)
+export const meiObrigacoes = [
+  ['agenda', 'DAS mensal', 'Guia de pagamento que reúne os tributos aplicáveis ao MEI. O acompanhamento dos vencimentos ajuda a evitar atrasos, multas e juros.'],
+  ['relatorio', 'Declaração anual DASN-SIMEI', 'Declaração utilizada para informar o faturamento do ano anterior, inclusive quando não houve receita no período.'],
+  ['financeiro', 'Relatório mensal de receitas', 'Organização das receitas brutas mensais e dos documentos relacionados às operações do negócio.'],
+  ['ir', 'Emissão de notas fiscais', 'Orientação sobre as situações em que a emissão de documentos fiscais é obrigatória, considerando a atividade e as regras aplicáveis.'],
+  ['limite', 'Controle do faturamento', 'Acompanhamento do limite legal aplicável e das demais condições necessárias para permanecer enquadrado como MEI.']
+];
+
+// [slug da ferramenta, título, texto] — os cartões só levam às calculadoras que já existem em /ferramentas/
+export const meiFerramentas = [
+  ['limite-mei', 'Simulador de Faturamento MEI', 'Acompanhe o limite do seu MEI e projete o faturamento anual.'],
+  ['mei-x-me', 'Simulador MEI x ME', 'Compare cenários tributários e avalie uma possível migração para microempresa.'],
+  ['custo-contratacao', 'Calculadora de Custo de Empregado', 'Estime os custos envolvidos na contratação de um funcionário.']
+];
+
+// Respostas para revisão técnica do contador antes da publicação final
+export const duvidasMei = [
+  ['O que é o MEI?', 'O Microempreendedor Individual é uma forma simplificada de formalização empresarial, destinada às pessoas que exercem atividades permitidas e atendem às condições legais de enquadramento.'],
+  ['Quanto custa abrir um MEI?', 'A formalização pelos canais oficiais do governo é gratuita. A FIDELIS oferece serviços profissionais de análise, orientação e acompanhamento, com honorários definidos previamente.'],
+  ['Sou MEI. Preciso contratar um contador?', 'A contratação de contador geralmente não é obrigatória para o MEI. Entretanto, o acompanhamento profissional pode contribuir para a organização, o cumprimento das obrigações e a prevenção de problemas fiscais.'],
+  ['Preciso pagar o DAS mesmo sem faturamento?', 'Em regra, a obrigação mensal permanece enquanto o MEI estiver ativo, ainda que não tenha ocorrido faturamento.'],
+  ['Preciso entregar a declaração anual se não tive receitas?', 'Sim. A declaração anual deve ser apresentada mesmo quando não houver faturamento no ano de referência.'],
+  ['Meu MEI possui débitos. Posso regularizar?', 'A FIDELIS pode analisar a situação e orientar sobre os procedimentos de regularização e as possibilidades de parcelamento disponíveis.'],
+  ['Meu faturamento está crescendo. Posso continuar como MEI?', 'A permanência depende do faturamento e das demais condições legais de enquadramento. Uma análise preventiva pode auxiliar no planejamento de uma eventual migração.'],
+  ['O aplicativo FIDELIS MEI já está disponível?', 'O aplicativo encontra-se em desenvolvimento. As funcionalidades e condições de acesso serão divulgadas conforme sua disponibilização.'],
+  ['Posso utilizar o aplicativo sem contratar os serviços contábeis da FIDELIS?', 'Está prevista uma modalidade de assinatura independente, destinada aos microempreendedores que desejam utilizar exclusivamente o aplicativo.'],
+  ['O aplicativo substitui o contador?', 'Não. O aplicativo é uma ferramenta de organização e gestão empresarial. A orientação profissional e a execução dos serviços contábeis dependem da contratação correspondente.']
+];
+
+// Endereços antigos que viraram redirecionamento (o GitHub Pages não faz 301: página estática com refresh + canônica + link)
+export const redirecionamentos = [
+  { de: 'espaco-mei/', para: 'fidelis-mei/', ancoras: { abrir: 'abertura', 'ja-sou-mei': 'servicos', 'links-oficiais': 'servicos-oficiais' } },
+  { de: 'servicos/mei/', para: 'fidelis-mei/#servicos' }
+];

@@ -40,10 +40,20 @@
     const erro = $('#form-erro'), previa = $('#form-previa');
     const so = (v) => v.replace(/\D/g, '');
     const interesse = new URLSearchParams(location.search).get('interesse');
+    const servicoSel = $('#f-servico'), avisoInteresse = $('#form-interesse');
+    const ajustar = () => {
+      const op = servicoSel.selectedOptions[0];
+      if (op && op.dataset.perfil && !$('#f-tipo').value) $('#f-tipo').value = op.dataset.perfil;
+      const soInteresse = servicoSel.value === 'app-interesse';
+      if (avisoInteresse) avisoInteresse.hidden = !soInteresse;
+      $('#form-enviar').textContent = soInteresse ? 'Registrar meu interesse' : 'Enviar pedido';
+    };
     if (interesse) {
-      if ($(`#f-servico option[value="${CSS.escape(interesse)}"]`)) $('#f-servico').value = interesse;
-      if (interesse === 'mei') { $('#f-tipo').value = 'sem-empresa'; $('#f-servico').value = 'mei'; }
+      if ($(`#f-servico option[value="${CSS.escape(interesse)}"]`)) servicoSel.value = interesse;
+      if (interesse === 'mei') $('#f-tipo').value = 'mei';
     }
+    servicoSel.addEventListener('change', ajustar);
+    ajustar();
     $('#f-tel').addEventListener('input', (e) => {
       const d = so(e.target.value).slice(0, 11);
       e.target.value = d.length > 10 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`
@@ -68,7 +78,7 @@
         return;
       }
       const texto = [
-        'Olá, FIDELIS! Gostaria de uma proposta.',
+        servico.value === 'app-interesse' ? 'Olá, FIDELIS! Tenho interesse no Aplicativo FIDELIS MEI (ainda não é contratação).' : 'Olá, FIDELIS! Gostaria de uma proposta.',
         `*Nome:* ${nome}`,
         `*WhatsApp:* ${$('#f-tel').value}`,
         tipo.value && `*Perfil:* ${tipo.selectedOptions[0].text}`,
