@@ -39,17 +39,17 @@ window.FIDELIS = {
     },
     {
       "caminho": "ferramentas/",
-      "titulo": "Ferramentas gratuitas",
-      "area": "Ferramentas"
-    },
-    {
-      "caminho": "ferramentas/limite-mei/",
-      "titulo": "Simulador de limite e faturamento do MEI",
+      "titulo": "Ferramentas",
       "area": "Ferramentas"
     },
     {
       "caminho": "ferramentas/salario-liquido/",
       "titulo": "Calculadora de salário líquido",
+      "area": "Ferramentas"
+    },
+    {
+      "caminho": "ferramentas/limite-mei/",
+      "titulo": "Simulador de limite e faturamento do MEI",
       "area": "Ferramentas"
     },
     {

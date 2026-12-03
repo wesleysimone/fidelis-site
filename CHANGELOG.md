@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.1 — 03/12/2026 · ferramentas gratuitas × exclusivas (sugestões #006 a #010)
+- FIDELIS MEI: cabeçalho do aplicativo centralizado (#006). Na seção Ferramentas da página, só o simulador de faturamento tem link; MEI x ME e custo de contratação aparecem com cadeado.
+- Ferramentas: novo topo "Tecnologia FIDELIS" (#007); 2 ferramentas gratuitas com "Experimentar ferramenta" e 4 exclusivas para clientes, com cadeado e sem link (#008); chamada "Seja cliente FIDELIS"; seção "Exclusividade FIDELIS" com 4 categorias de recursos planejados e a chamada "Quero ser cliente FIDELIS" (#009).
+- Início: a seção de ferramentas mostra só as 2 gratuitas, com o título "Conheça nossas ferramentas e soluções digitais" (#010).
+- As páginas das ferramentas exclusivas continuam geradas para conferência, fora dos links e do sitemap (isso não é proteção de acesso). Nenhum cálculo foi alterado.
+- Barra de testes: caso novo que confere que nenhuma página pública leva às ferramentas exclusivas.
+
 ## 0.3.1 — 25/11/2026 · simulação MEI x ME
 - Nova ferramenta em validação: **Simulação MEI x ME** (`/ferramentas/mei-x-me/`), que compara o custo anual do MEI (DAS de 2026) com o de uma microempresa no Simples Nacional (Anexos I, II e III), mais o INSS do pró-labore.
 - Cálculo no navegador conferido contra o da plataforma em 3.000 casos aleatórios, sem diferença.

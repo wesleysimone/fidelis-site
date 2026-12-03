@@ -36,6 +36,8 @@ const ICONES = {
   maleta: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12.5h18M11 12.5v2h2v-2"/>',
   custo: '<circle cx="9" cy="7" r="3.5"/><path d="M2 21c0-3.9 3.1-7 7-7 1.4 0 2.7.4 3.8 1.1"/><circle cx="18" cy="17" r="4"/><path d="M18 15v4"/>',
   balanca: '<path d="M12 3v18M8 21h8M5 7h14M5 7l-3 7c0 1.7 1.3 2.5 3 2.5s3-.8 3-2.5zM19 7l-3 7c0 1.7 1.3 2.5 3 2.5s3-.8 3-2.5z"/>',
+  cadeado: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/>',
+  percentual: '<path d="M19 5L5 19M7 9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM17 19.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/>',
   alerta: '<path d="M12 3l9.5 17H2.5zM12 10v4.5M12 17.5v.01"/>',
   editar: '<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>',
   recibo: '<path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6M9 15h4"/>',
@@ -208,36 +210,35 @@ ${C.inicioApp.map(([ic, t, d]) => `            <li><svg viewBox="0 0 24 24" aria
       </div>
     </section>`;
 
-const blocoFerramentas = (L, titulo = true) => `
-      ${titulo ? cab('Ferramentas gratuitas', 'Calculadoras e simuladores para o seu dia a dia', 'Sem cadastro. Cada cálculo vai mostrar a data de referência, as premissas e os limites da simulação.') : ''}
-      <div class="cards cards-ferr">
-${C.ferramentas.map((f) => f.situacao === 'teste'
-  ? `        <a class="card card-ferr card-link" id="${f.slug}" href="${L('ferramentas/' + f.slug + '/')}">
-          ${icone('calc')}
-          <h3>${esc(f.nome)} ${selo(f.situacao)}</h3>
-          <p>${esc(f.desc)}</p>
-          <span class="mais">Testar agora →</span>
-        </a>`
-  : `        <article class="card card-ferr" id="${f.slug}">
-          ${icone('calc')}
-          <h3>${esc(f.nome)} ${selo(f.situacao)}</h3>
-          <p>${esc(f.desc)}</p>
-        </article>`).join('\n')}
-      </div>`;
-
-const ferramentasInicio = (L) => `
-      ${cab('Ferramentas gratuitas', 'Calculadoras e simuladores gratuitos', 'Simule valores trabalhistas, tributários e empresariais de forma simples, prática e sem necessidade de cadastro.')}
-      <div class="cards cards-ferr3">
-${C.ferramentas.map((f) => `        <a class="card card-link card-ferr3" id="${f.slug}" href="${L('ferramentas/' + f.slug + '/')}">
+// Ferramentas: gratuitas (demonstração, com link) e exclusivas para clientes (sem link: em preparação para a área do cliente)
+const FERR_PUB = C.ferramentas.filter((f) => f.acesso === 'publico');
+const FERR_CLI = C.ferramentas.filter((f) => f.acesso === 'cliente');
+const cardGratis = (L, f, t = f.card[0], d = f.card[1]) => `        <a class="card card-link card-ferr3 card-gratis" id="${f.slug}" href="${L('ferramentas/' + f.slug + '/')}">
           ${icone(f.icone)}
           <div class="cf-txt">
-            <h3>${esc(f.card[0])}</h3>
-            <p>${esc(f.card[1])}</p>
-            <span class="cf-rodape"><span class="mais">${f.situacao === 'teste' ? 'Testar agora' : esc(f.acao)} →</span>${f.situacao === 'teste' ? '<small class="cf-valid">Em validação</small>' : ''}</span>
+            <span class="tag-acesso tag-gratis">Gratuita</span>
+            <h3>${esc(t)}</h3>
+            <p>${esc(d)}</p>
+            <span class="cf-rodape"><span class="btn btn-ouro btn-peq">Experimentar ferramenta</span>${f.situacao === 'teste' ? '<small class="cf-valid">Em validação</small>' : ''}</span>
           </div>
-        </a>`).join('\n')}
+        </a>`;
+const cardExclusiva = (f, t = f.card[0], d = f.card[1]) => `        <article class="card card-ferr3 card-excl" id="${f.slug}">
+          ${icone(f.icone)}
+          <div class="cf-txt">
+            <span class="tag-acesso tag-excl"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES.cadeado}</svg>Exclusiva para clientes</span>
+            <h3>${esc(t)}</h3>
+            <p>${esc(d)}</p>
+            <span class="cf-rodape"><small class="cf-valid">Em preparação</small></span>
+          </div>
+        </article>`;
+const avisoValidacao = (extra = '') => FERR_PUB.some((f) => f.situacao === 'teste') ? `<p class="nota nota-valid">As ferramentas marcadas “Em validação” estão em revisão técnica: os resultados são preliminares e servem como estimativa.${extra}</p>` : '';
+
+const ferramentasInicio = (L) => `
+      ${cab('Tecnologia FIDELIS', 'Conheça nossas ferramentas e soluções digitais', 'Experimente gratuitamente algumas de nossas ferramentas. A FIDELIS também está desenvolvendo ferramentas exclusivas para seus clientes.')}
+      <div class="cards cards-ferr2">
+${FERR_PUB.map((f) => cardGratis(L, f)).join('\n')}
       </div>
-      ${C.ferramentas.some((f) => f.situacao === 'teste') ? '<p class="nota nota-valid">As ferramentas marcadas “Em validação” estão em revisão técnica: os resultados são preliminares e servem como estimativa até a conclusão da validação.</p>' : ''}`;
+      ${avisoValidacao()}`;
 
 const blocoDuvidas = (lista = C.duvidas, grupo = 'duvidas') => `
       <div class="faq">
@@ -313,7 +314,7 @@ ${blocoApp(L)}
 
     <section class="secao" id="ferramentas">
 ${ferramentasInicio(L)}
-      <p class="centro"><a class="btn btn-linha-escura" href="${L('ferramentas/')}">Ver todas as ferramentas</a></p>
+      <p class="centro"><a class="btn btn-linha-escura" href="${L('ferramentas/')}">Conheça nossas soluções tecnológicas</a></p>
     </section>
 
     <section class="secao secao-creme" id="institucional">
@@ -472,18 +473,11 @@ ${C.meiObrigacoes.map(([ic, t, d]) => `        <li><svg viewBox="0 0 24 24" aria
     </section>
 
     <section class="secao" id="ferramentas">
-      ${cab('Ferramentas gratuitas para o MEI', 'Planeje seu negócio com nossas ferramentas gratuitas.', '')}
+      ${cab('Ferramentas para o MEI', 'Planeje seu negócio com as ferramentas da FIDELIS.', '')}
       <div class="cards cards-ferr3">
-${C.meiFerramentas.map(([slug, t, d]) => { const f = C.ferramentas.find((x) => x.slug === slug); return `        <a class="card card-link card-ferr3" href="${L('ferramentas/' + slug + '/')}">
-          ${icone(f.icone)}
-          <div class="cf-txt">
-            <h3>${esc(t)}</h3>
-            <p>${esc(d)}</p>
-            <span class="cf-rodape"><span class="mais">${f.situacao === 'teste' ? 'Testar agora' : esc(f.acao)} →</span>${f.situacao === 'teste' ? '<small class="cf-valid">Em validação</small>' : ''}</span>
-          </div>
-        </a>`; }).join('\n')}
+${C.meiFerramentas.map(([slug, t, d]) => { const f = C.ferramentas.find((x) => x.slug === slug); return f.acesso === 'publico' ? cardGratis(L, f, t, d) : cardExclusiva(f, t, d); }).join('\n')}
       </div>
-      ${C.meiFerramentas.some(([slug]) => C.ferramentas.find((x) => x.slug === slug).situacao === 'teste') ? '<p class="nota nota-valid">As ferramentas marcadas “Em validação” estão em revisão técnica: os resultados são preliminares e servem como estimativa até a conclusão da validação.</p>' : ''}
+      ${avisoValidacao(' As ferramentas com cadeado estão sendo preparadas para os clientes FIDELIS.')}
       <p class="centro"><a class="btn btn-linha-escura" href="${L('ferramentas/')}">Conheça todas as ferramentas</a></p>
     </section>
 
@@ -501,18 +495,54 @@ ${blocoDuvidas(C.duvidasMei, 'duvidas-mei')}
     </section>
 ${chamada(L, 'Conte com a FIDELIS em cada etapa do seu negócio.', 'Seja para abrir, regularizar, organizar ou expandir seu MEI, estamos à disposição para orientar você e apresentar a solução adequada às suas necessidades.')}`, 'FIDELIS MEI | Abertura, Regularização, Contabilidade e Gestão MEI');
 
-// FERRAMENTAS
-pagina('ferramentas/', 'Ferramentas', 'Ferramentas gratuitas', 'Ferramentas gratuitas da FIDELIS: simulador de limite do MEI, salário líquido, férias, rescisão e custo de contratação. Em validação.', (L) => `
-${topoPagina('Ferramentas gratuitas', 'Calculadoras e simuladores', 'Ferramentas sem cadastro, com regras oficiais, data de referência e explicação das premissas. Estão em validação: as tabelas ainda passam pela revisão do contador.')}
-    <section class="secao">
-${blocoFerramentas(L, false)}
+// FERRAMENTAS (sugestões #007 a #009 de 03/12/2026)
+pagina('ferramentas/', 'Ferramentas', 'Ferramentas', 'Tecnologia FIDELIS: experimente gratuitamente a calculadora de salário líquido e o simulador de faturamento MEI, e conheça as ferramentas exclusivas em preparação para clientes.', (L) => `
+${topoPagina('Tecnologia FIDELIS', 'Ferramentas inteligentes para facilitar o seu dia a dia', 'Conheça nossas ferramentas contábeis, trabalhistas, tributárias e empresariais. Experimente gratuitamente algumas de nossas soluções e descubra os recursos exclusivos que a FIDELIS está desenvolvendo para seus clientes.')}
+    <section class="secao" id="gratuitas">
+      ${cab('Ferramentas gratuitas', 'Experimente nossas ferramentas gratuitas', '')}
+      <div class="cards cards-ferr2">
+${FERR_PUB.map((f) => cardGratis(L, f)).join('\n')}
+      </div>
+      ${avisoValidacao(' Após a validação técnica, essas ferramentas poderão ser utilizadas gratuitamente, sem cadastro obrigatório. Simulações não substituem a análise profissional.')}
     </section>
-    <section class="secao secao-creme">
-      ${cab('Próximas ferramentas', 'Também estão no planejamento')}
-      <ul class="valores">
-${C.ferramentasFuturas.map((f) => `        <li>${esc(f)}</li>`).join('\n')}
-      </ul>
-      <p class="nota centro">Simulações não substituem a análise profissional. Para decisões importantes, fale com a FIDELIS.</p>
+
+    <section class="secao secao-creme" id="exclusivas">
+      ${cab('Exclusividade para clientes', 'Soluções exclusivas para clientes FIDELIS', 'Ferramentas que apoiam o planejamento da sua empresa, reservadas aos clientes da FIDELIS.')}
+      <div class="cards cards-ferr2">
+${FERR_CLI.map((f) => cardExclusiva(f)).join('\n')}
+      </div>
+      <p class="info-transp info-excl"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES.cadeado}</svg><span>Estes recursos estão sendo preparados para disponibilização aos clientes FIDELIS, na área do cliente. Ainda não estão disponíveis.</span></p>
+      <p class="centro"><a class="btn btn-linha-escura" href="#beneficios">Conheça os benefícios</a></p>
+    </section>
+
+    <section class="secao chamada">
+      <div class="chamada-in">
+        <h2>Seja cliente FIDELIS e tenha acesso a mais soluções.</h2>
+        <p>Além do acompanhamento profissional, nossos clientes poderão contar com ferramentas que facilitam a organização, o planejamento e a tomada de decisões.</p>
+        <div class="chamada-botoes">
+          <a class="btn btn-ouro" href="${L('servicos/')}">Conheça nossos serviços</a>
+          <a class="btn btn-contador" href="${L('proposta/')}">Solicitar proposta</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao secao-creme" id="beneficios">
+      ${cab('Exclusividade FIDELIS', 'Mais tecnologia. Mais benefícios para nossos clientes.', 'Estamos desenvolvendo soluções contábeis, tributárias, trabalhistas e empresariais para facilitar a rotina dos nossos clientes, auxiliar no planejamento e contribuir para decisões mais seguras.')}
+      <div class="categorias">
+${C.ferramentasCategorias.map(([ic, t, itens]) => `        <article class="categoria">
+          ${icone(ic)}
+          <h3>${esc(t)}</h3>
+          <ul>${itens.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+        </article>`).join('\n')}
+      </div>
+      <p class="nota nota-valid">Recursos planejados, sujeitos à validação técnica e disponibilização conforme os planos e serviços contratados.</p>
+      <div class="cta-tec">
+        <div>
+          <h3>Tecnologia a serviço da contabilidade.</h3>
+          <p>Conhecimento profissional e ferramentas digitais trabalhando juntos para facilitar sua rotina.</p>
+        </div>
+        <a class="btn btn-ouro" href="${L('proposta/')}">Quero ser cliente FIDELIS</a>
+      </div>
     </section>`);
 
 // FERRAMENTAS: uma página por ferramenta (o cálculo roda no navegador, igual ao da plataforma)
@@ -597,9 +627,11 @@ const TEXTOS_FERR = {
 };
 for (const f of C.ferramentas.filter((x) => x.situacao === 'teste')) {
   const [sub, interesse, chT, chX] = TEXTOS_FERR[f.slug];
-  pagina(`ferramentas/${f.slug}/`, 'Ferramentas', f.nome, `${f.nome}: ${f.desc} Ferramenta gratuita da FIDELIS (em validação).`, (L) => `
-${topoPagina('Ferramenta gratuita', f.nome, esc(sub))}
-    <section class="secao">
+  const cli = f.acesso === 'cliente';
+  pagina(`ferramentas/${f.slug}/`, 'Ferramentas', f.nome, `${f.nome}: ${f.desc} ${cli ? 'Recurso em preparação para clientes FIDELIS.' : 'Ferramenta gratuita da FIDELIS (em validação).'}`, (L) => `
+${topoPagina(cli ? 'Exclusiva para clientes · em preparação' : 'Ferramenta gratuita', f.nome, esc(cli ? sub.replace(' Sem cadastro.', '') : sub))}
+    <section class="secao">${cli ? `
+      <p class="info-transp info-excl"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES.cadeado}</svg><span>Página de conferência interna. Esta ferramenta está sendo preparada como recurso exclusivo para clientes FIDELIS e não aparece na navegação do site. O acesso restrito será feito na área do cliente.</span></p>` : ''}
       <form class="form" id="form-ferr" data-ferramenta="${f.slug}" data-proposta="${L('proposta/?interesse=' + interesse)}" novalidate>${FORMS[f.slug]}
         <p class="form-erro larga" id="t-erro" role="alert"></p>
         <button class="btn btn-ouro larga" type="submit" id="t-calcular">Calcular</button>
@@ -608,6 +640,7 @@ ${topoPagina('Ferramenta gratuita', f.nome, esc(sub))}
     </section>
 ${chamada(L, chT || 'Tem funcionários ou vai contratar?', chX || 'A FIDELIS cuida do departamento pessoal da sua empresa, com folha, férias e rescisões calculadas e conferidas.')}`);
   paginas[paginas.length - 1].scripts = ['calculos.js', 'ferramentas.js'];
+  if (cli) paginas[paginas.length - 1].oculta = true;
 }
 
 // CONTEÚDOS
@@ -739,7 +772,7 @@ for (const r of C.redirecionamentos) {
 </html>
 `);
 }
-writeFileSync(join(RAIZ, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paginas.map((p) => `  <url><loc>${C.urlBase}${p.caminho}</loc></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(join(RAIZ, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paginas.filter((p) => !p.oculta).map((p) => `  <url><loc>${C.urlBase}${p.caminho}</loc></url>`).join('\n')}\n</urlset>\n`);
 // Protótipo: bloqueia indexação. Na versão final trocar por "Allow: /" + Sitemap, e manter Disallow nas áreas privadas.
 writeFileSync(join(RAIZ, 'robots.txt'), `# Protótipo — não indexar\nUser-agent: *\nDisallow: /\n`);
 // App instalável (PWA): manifesto + service worker "rede primeiro".

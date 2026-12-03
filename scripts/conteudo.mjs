@@ -95,22 +95,33 @@ export const gruposServicos = [
   }
 ];
 
-/* Ferramentas (prompt 7). Situação 'teste': funcionam no protótipo para conferência, com tabelas pendentes de revisão do contador. */
+/* Ferramentas (prompt 7; reestruturadas pelas sugestões #007 a #010 de 03/12/2026).
+ * situacao 'teste': funcionam no protótipo para conferência, com tabelas pendentes de revisão do contador.
+ * acesso 'publico': demonstração gratuita, aparece no site. acesso 'cliente': recurso exclusivo para clientes FIDELIS,
+ * fora da navegação pública até a área do cliente existir (a proteção real será feita no backend, por permissão).
+ * Futuro: o administrador vai escolher em cada ferramenta se é pública, exclusiva, em validação ou indisponível. */
 export const ferramentas = [
-  { nome: 'Simulador de limite e faturamento do MEI', slug: 'limite-mei', situacao: 'teste', desc: 'Veja quanto do limite anual você já usou e a projeção até dezembro.',
-    card: ['Simulador de Faturamento MEI', 'Acompanhe o limite anual do seu MEI e simule seu faturamento até o final do ano.'], icone: 'limite', acao: 'Simular agora' },
-  { nome: 'Calculadora de salário líquido', slug: 'salario-liquido', situacao: 'teste', desc: 'Descontos de INSS e IRRF com a tabela vigente e a data de referência.',
-    card: ['Calculadora de Salário Líquido', 'Descubra quanto você receberá após os descontos de INSS, IRRF e demais valores informados.'], icone: 'dinheiro', acao: 'Calcular agora' },
-  { nome: 'Calculadora de férias', slug: 'calculadora-ferias', situacao: 'teste', desc: 'Valor das férias com o terço constitucional e os descontos.',
-    card: ['Calculadora de Férias', 'Simule o valor das suas férias, incluindo o adicional de um terço constitucional e os descontos aplicáveis.'], icone: 'sol', acao: 'Calcular agora' },
-  { nome: 'Calculadora de rescisão trabalhista', slug: 'calculadora-rescisao', situacao: 'teste', desc: 'Estimativa das verbas rescisórias conforme o tipo de desligamento.',
-    card: ['Calculadora de Rescisão Trabalhista', 'Estime suas verbas rescisórias conforme o salário, período trabalhado e motivo do desligamento.'], icone: 'maleta', acao: 'Calcular agora' },
-  { nome: 'Custo de contratação de empregado', slug: 'custo-contratacao', situacao: 'teste', desc: 'Quanto um funcionário custa por mês, além do salário.',
-    card: ['Calculadora de Custo de Empregado', 'Descubra quanto custa contratar e manter um funcionário, considerando salários, encargos e provisões.'], icone: 'custo', acao: 'Calcular agora' },
-  { nome: 'Simulação MEI x ME', slug: 'mei-x-me', situacao: 'teste', desc: 'Compare o custo de continuar MEI com o de virar ME no Simples Nacional.',
-    card: ['Simulador MEI x ME', 'Compare os custos tributários de permanecer como MEI ou migrar para uma microempresa no Simples Nacional.'], icone: 'balanca', acao: 'Simular agora' }
+  { nome: 'Calculadora de salário líquido', slug: 'salario-liquido', situacao: 'teste', acesso: 'publico', desc: 'Descontos de INSS e IRRF com a tabela vigente e a data de referência.',
+    card: ['Calculadora de Salário Líquido', 'Simule quanto você poderá receber após os descontos de INSS, IRRF e demais valores informados.'], icone: 'dinheiro', acao: 'Calcular agora' },
+  { nome: 'Simulador de limite e faturamento do MEI', slug: 'limite-mei', situacao: 'teste', acesso: 'publico', desc: 'Veja quanto do limite anual você já usou e a projeção até dezembro.',
+    card: ['Simulador de Faturamento MEI', 'Acompanhe seu limite anual e simule o faturamento do seu negócio até o final do ano.'], icone: 'limite', acao: 'Simular agora' },
+  { nome: 'Calculadora de férias', slug: 'calculadora-ferias', situacao: 'teste', acesso: 'cliente', desc: 'Valor das férias com o terço constitucional e os descontos.',
+    card: ['Calculadora de Férias', 'Planeje as férias da equipe sabendo com antecedência o valor, com o terço constitucional, o abono e os descontos.'], icone: 'sol', acao: 'Calcular agora' },
+  { nome: 'Calculadora de rescisão trabalhista', slug: 'calculadora-rescisao', situacao: 'teste', acesso: 'cliente', desc: 'Estimativa das verbas rescisórias conforme o tipo de desligamento.',
+    card: ['Calculadora de Rescisão Trabalhista', 'Estime as verbas rescisórias antes de um desligamento, conforme o salário, o tempo de serviço e o motivo.'], icone: 'maleta', acao: 'Calcular agora' },
+  { nome: 'Custo de contratação de empregado', slug: 'custo-contratacao', situacao: 'teste', acesso: 'cliente', desc: 'Quanto um funcionário custa por mês, além do salário.',
+    card: ['Calculadora de Custo de Contratação', 'Saiba quanto um novo funcionário vai custar por mês, com encargos e provisões, antes de contratar.'], icone: 'custo', acao: 'Calcular agora' },
+  { nome: 'Simulação MEI x ME', slug: 'mei-x-me', situacao: 'teste', acesso: 'cliente', desc: 'Compare o custo de continuar MEI com o de virar ME no Simples Nacional.',
+    card: ['Simulador MEI x ME', 'Compare os custos de continuar MEI ou migrar para microempresa e planeje a mudança no momento certo.'], icone: 'balanca', acao: 'Simular agora' }
 ];
-export const ferramentasFuturas = ['13º salário', 'Horas extras', 'Adicional noturno', 'IRRF', 'INSS', 'Pró-labore', 'CLT x PJ', 'Simples Nacional', 'Fator R', 'Desenquadramento do MEI', 'IR do titular de MEI', 'Margem de lucro', 'Preço de venda', 'Ponto de equilíbrio'];
+
+/* Diferenciais tecnológicos planejados (#009). O planejamento completo fica em plataforma/docs/FERRAMENTAS.md. */
+export const ferramentasCategorias = [
+  ['pessoas', 'Soluções trabalhistas', ['Décimo terceiro salário', 'Horas extras', 'Adicional noturno', 'INSS', 'IRRF']],
+  ['percentual', 'Planejamento tributário', ['Simples Nacional', 'Fator R', 'Pró-labore', 'Comparativo CLT x PJ']],
+  ['crescimento', 'Gestão e crescimento do MEI', ['Desenquadramento do MEI', 'Imposto de Renda do titular', 'Planejamento do crescimento empresarial']],
+  ['grafico', 'Gestão empresarial', ['Margem de lucro', 'Formação do preço de venda', 'Ponto de equilíbrio']]
+];
 
 /* FIDELIS MEI (prompt 5, 9, 10). Situação geral: em desenvolvimento. Preços NÃO aparecem (são estudo). */
 export const appRecursos = [
@@ -278,7 +289,7 @@ export const meiObrigacoes = [
 export const meiFerramentas = [
   ['limite-mei', 'Simulador de Faturamento MEI', 'Acompanhe o limite do seu MEI e projete o faturamento anual.'],
   ['mei-x-me', 'Simulador MEI x ME', 'Compare cenários tributários e avalie uma possível migração para microempresa.'],
-  ['custo-contratacao', 'Calculadora de Custo de Empregado', 'Estime os custos envolvidos na contratação de um funcionário.']
+  ['custo-contratacao', 'Calculadora de Custo de Contratação', 'Estime os custos envolvidos na contratação de um funcionário.']
 ];
 
 // Respostas para revisão técnica do contador antes da publicação final

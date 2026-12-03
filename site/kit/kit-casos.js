@@ -165,6 +165,22 @@
       h.ok(out.dataset.liquido === esperado, `Esperava ${esperado} no resultado (deu ${out.dataset.liquido})`);
       h.ok(/Premissas/.test(out.textContent) && /Data de referência/.test(out.textContent), 'O resultado deve mostrar premissas e data de referência'); } },
 
+    { modulo: 'Ferramentas', nome: 'Só as gratuitas têm link; as exclusivas ficam fora da navegação', async fn(h) {
+      const EXCL = ['calculadora-ferias', 'calculadora-rescisao', 'custo-contratacao', 'mei-x-me'];
+      for (const cam of ['', 'ferramentas/', 'fidelis-mei/', 'servicos/', 'servicos/trabalhista/', 'servicos/empresas/']) {
+        const r = await buscar(cam);
+        const links = [...r.doc.querySelectorAll('body a[href*="ferramentas/"]')].map((a) => a.getAttribute('href'));
+        h.ok(!links.some((u) => EXCL.some((e) => u.includes(e + '/'))), `/${cam} ainda tem link para ferramenta exclusiva`);
+      }
+      const f = await buscar('ferramentas/');
+      h.ok(f.doc.querySelectorAll('#gratuitas a.card-gratis').length === 2, 'Esperava 2 ferramentas gratuitas');
+      h.ok(f.doc.querySelectorAll('#exclusivas .card-excl').length === 4 && !f.doc.querySelector('#exclusivas .card-excl a'), 'Esperava 4 exclusivas, sem link');
+      h.ok(!!f.doc.getElementById('beneficios') && f.doc.querySelectorAll('#beneficios .categoria').length === 4, 'Esperava as 4 categorias de Exclusividade FIDELIS');
+      const ini = await buscar('');
+      h.ok(ini.doc.querySelectorAll('#ferramentas a.card-gratis').length === 2, 'O início deve mostrar só as 2 ferramentas gratuitas');
+      const mapa = await (await fetch(new URL('sitemap.xml', raiz()))).text();
+      h.ok(!EXCL.some((e) => mapa.includes('ferramentas/' + e + '/')), 'As páginas exclusivas não devem estar no sitemap'); } },
+
     { modulo: 'Proposta', nome: 'Formulário avisa o que falta', async fn(h) {
       if (!document.getElementById('form-orc')) { h.passo('Abra /proposta/ para testar o formulário com cliques (este caso só roda lá)'); return; }
       const t = semAbrir();
