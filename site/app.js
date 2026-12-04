@@ -34,68 +34,122 @@
     registrar('Abriu dúvida: ' + $('summary', d).textContent);
   }));
 
-  // Formulário de proposta
+  // Formulário de solicitação (proposta, dúvida, suporte, interesse). Áreas e serviços vêm do cadastro único (dados.js).
   const form = $('#form-orc');
   if (form) {
-    const erro = $('#form-erro'), previa = $('#form-previa');
+    const F = D.formulario || { perfis: [], finalidades: [], areas: [] };
+    const erro = $('#form-erro'), previa = $('#form-previa'), avisoInteresse = $('#form-interesse');
     const so = (v) => v.replace(/\D/g, '');
-    const interesse = new URLSearchParams(location.search).get('interesse');
-    const servicoSel = $('#f-servico'), avisoInteresse = $('#form-interesse');
-    const ajustar = () => {
-      const op = servicoSel.selectedOptions[0];
-      if (op && op.dataset.perfil && !$('#f-tipo').value) $('#f-tipo').value = op.dataset.perfil;
-      const soInteresse = servicoSel.value === 'app-interesse';
-      if (avisoInteresse) avisoInteresse.hidden = !soInteresse;
-      $('#form-enviar').textContent = soInteresse ? 'Registrar meu interesse' : /^atendimento-/.test(servicoSel.value) ? 'Enviar solicitação' : 'Enviar pedido';
+    const selPerfil = $('#f-perfil'), selFin = $('#f-finalidade'), selArea = $('#f-area'), selServ = $('#f-servico');
+    const h1 = $('.pg-topo h1'), tituloPadrao = h1 ? h1.textContent : '';
+    const areaDe = (id) => F.areas.find((a) => a.id === id);
+    const servicoDe = (id) => { for (const a of F.areas) { const s = a.servicos.find((x) => x[0] === id); if (s) return { area: a, s }; } return null; };
+    const fin = (id) => F.finalidades.find((f) => f[0] === id);
+
+    // Áreas: as mais indicadas para o perfil aparecem primeiro, sem esconder as outras
+    const montarAreas = () => {
+      const atual = selArea.value, p = selPerfil.value;
+      const opt = (a) => `<option value="${a.id}">${esc(a.titulo)}</option>`;
+      const ind = p ? F.areas.filter((a) => a.perfis.includes(p)) : [];
+      const outras = F.areas.filter((a) => !ind.includes(a));
+      selArea.innerHTML = '<option value="">Selecione</option>' + (ind.length
+        ? `<optgroup label="Mais indicadas para o seu perfil">${ind.map(opt).join('')}</optgroup><optgroup label="Outras áreas">${outras.map(opt).join('')}</optgroup>`
+        : outras.map(opt).join(''));
+      selArea.value = atual;
     };
-    if (interesse) {
-      if ($(`#f-servico option[value="${CSS.escape(interesse)}"]`)) servicoSel.value = interesse;
-      if (interesse === 'mei') $('#f-tipo').value = 'mei';
+    // Serviços da área escolhida (os outros campos não são apagados)
+    const montarServicos = (manter) => {
+      const a = areaDe(selArea.value);
+      if (!a) { selServ.innerHTML = '<option value="">Escolha antes a área de interesse</option>'; selServ.disabled = true; return; }
+      selServ.innerHTML = '<option value="">Selecione</option>' + a.servicos.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join('');
+      selServ.disabled = false;
+      if (manter && a.servicos.some((s) => s[0] === manter)) selServ.value = manter;
+    };
+    // Título da página, botão e aviso conforme a finalidade
+    const ajustar = () => {
+      const f = fin(selFin.value);
+      $('#form-enviar').textContent = f ? f[2] : 'Solicitar proposta';
+      if (h1) h1.textContent = f ? f[3] : tituloPadrao;
+      if (avisoInteresse) avisoInteresse.hidden = selFin.value !== 'app';
+    };
+
+    // Chegou por um botão do site (?interesse=<área ou serviço>): preenche o que der, e a pessoa pode trocar tudo
+    const interesse = new URLSearchParams(location.search).get('interesse');
+    const achado = interesse && (areaDe(interesse) ? { area: areaDe(interesse), s: null } : servicoDe(interesse));
+    if (achado) {
+      const extra = (achado.s && achado.s[2]) || {};
+      selPerfil.value = extra.perfil || achado.area.perfil || '';
+      selFin.value = extra.finalidade || 'proposta';
     }
-    servicoSel.addEventListener('change', ajustar);
+    montarAreas();
+    if (achado) selArea.value = achado.area.id;
+    montarServicos(achado && achado.s && achado.s[0]);
     ajustar();
+
+    selPerfil.addEventListener('change', montarAreas);
+    selArea.addEventListener('change', () => montarServicos(selServ.value));
+    selFin.addEventListener('change', ajustar);
+    selServ.addEventListener('change', () => {
+      const r = servicoDe(selServ.value), extra = (r && r.s[2]) || {};
+      if (extra.finalidade && !selFin.value) { selFin.value = extra.finalidade; ajustar(); }
+    });
     $('#f-tel').addEventListener('input', (e) => {
       const d = so(e.target.value).slice(0, 11);
       e.target.value = d.length > 10 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`
         : d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`
         : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d;
     });
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('reset', () => setTimeout(() => { montarAreas(); montarServicos(); ajustar(); }));
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const nome = $('#f-nome').value.trim(), tel = so($('#f-tel').value);
-      const tipo = $('#f-tipo'), servico = $('#f-servico'), msg = $('#f-msg').value.trim();
+      const nome = $('#f-nome').value.trim(), email = $('#f-email').value.trim(), tel = so($('#f-tel').value), msg = $('#f-msg').value.trim();
       $$('.invalido', form).forEach((el) => el.classList.remove('invalido'));
       erro.classList.remove('ok'); previa.hidden = true;
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email), telOk = tel.length >= 10 && tel.length <= 11;
       const faltas = [];
-      if (nome.length < 2) faltas.push(['#f-nome', 'seu nome']);
-      if (tel.length < 10) faltas.push(['#f-tel', 'um WhatsApp com DDD']);
-      if (!servico.value) faltas.push(['#f-servico', 'o assunto']);
-      if (!$('#f-ok').checked) faltas.push(['#f-ok', 'a sua concordância com o uso dos dados']);
+      if (nome.length < 2) faltas.push(['#f-nome', 'seu nome completo']);
+      if (email && !emailOk) faltas.push(['#f-email', 'um e-mail válido']);
+      if (tel && !telOk) faltas.push(['#f-tel', 'um telefone/WhatsApp com DDD']);
+      if (!emailOk && !telOk && !(email || tel)) faltas.push(['#f-email', 'um meio de contato (e-mail ou telefone/WhatsApp)']);
+      if (!selFin.value) faltas.push(['#f-finalidade', 'a finalidade']);
+      if (!selArea.value) faltas.push(['#f-area', 'a área de interesse']);
+      if (!selServ.value) faltas.push(['#f-servico', 'o serviço desejado']);
+      if (!$('#f-ok').checked) faltas.push(['#f-ok', 'a sua ciência da política de privacidade']);
       if (faltas.length) {
         faltas.forEach(([s]) => $(s).classList.add('invalido'));
         erro.textContent = 'Falta informar ' + faltas.map((f) => f[1]).join(', ') + '.';
         $(faltas[0][0]).focus();
         return;
       }
-      const texto = [
-        { 'app-interesse': 'Olá, FIDELIS! Tenho interesse no Aplicativo FIDELIS MEI (ainda não é contratação).', 'atendimento-duvida': 'Olá, FIDELIS! Tenho uma dúvida.', 'atendimento-suporte': 'Olá, FIDELIS! Preciso de suporte com as ferramentas do site.' }[servico.value] || 'Olá, FIDELIS! Gostaria de uma proposta.',
-        `*Nome:* ${nome}`,
-        `*WhatsApp:* ${$('#f-tel').value}`,
-        tipo.value && `*Perfil:* ${tipo.selectedOptions[0].text}`,
-        `*Assunto:* ${servico.selectedOptions[0].text}`,
-        msg && `*Mensagem:* ${msg}`
-      ].filter(Boolean).join('\n');
-      if (D.whatsapp) {
+      const txt = (sel) => sel.value ? sel.selectedOptions[0].text : '';
+      // Mesmo formato que a Central de Atendimento (FIDELIS ADMIN) vai receber no banco
+      const pedido = { finalidade: selFin.value, area: selArea.value, servico: selServ.value, perfil: selPerfil.value, nome,
+        email: emailOk ? email : '', telefone: telOk ? tel : '', mensagem: msg, consentimento: true, origem: location.pathname + location.search };
+      const abertura = { proposta: 'Olá, FIDELIS! Gostaria de uma proposta.', duvida: 'Olá, FIDELIS! Tenho uma dúvida.', suporte: 'Olá, FIDELIS! Preciso de suporte com as ferramentas.',
+        app: 'Olá, FIDELIS! Tenho interesse no Aplicativo FIDELIS MEI (ainda não é contratação).', outros: 'Olá, FIDELIS!' }[pedido.finalidade];
+      const texto = [abertura, `*Nome:* ${nome}`, pedido.email && `*E-mail:* ${pedido.email}`, pedido.telefone && `*Telefone/WhatsApp:* ${$('#f-tel').value}`,
+        pedido.perfil && `*Perfil:* ${txt(selPerfil)}`, `*Finalidade:* ${txt(selFin)}`, `*Área:* ${txt(selArea)}`, `*Serviço:* ${txt(selServ)}`, msg && `*Informações:* ${msg}`].filter(Boolean).join('\n');
+      const api = form.dataset.api || D.atendimentoApi;
+      if (api) {
+        // Futuro: Central de Atendimento. O protocolo só aparece se o servidor confirmar o registro.
+        try {
+          const r = await fetch(api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(pedido) });
+          const d = r.ok ? await r.json() : null;
+          if (!d || !d.protocolo) throw new Error('sem protocolo');
+          erro.textContent = `Solicitação registrada. Protocolo ${d.protocolo}.`;
+        } catch (falha) { erro.textContent = 'Não foi possível registrar a solicitação agora. Tente novamente em instantes.'; return; }
+      } else if (D.whatsapp) {
         window.open(`https://wa.me/${D.whatsapp}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
-        erro.textContent = 'Pronto! Abrimos o WhatsApp com o seu pedido. É só tocar em enviar.';
+        erro.textContent = 'Pronto! Abrimos o WhatsApp com a sua solicitação. É só tocar em enviar.';
       } else {
-        // Protótipo: ainda não há número oficial. Mostra como a mensagem chegaria.
-        previa.innerHTML = '<b>Protótipo:</b> o número oficial do WhatsApp ainda não foi definido. O pedido chegaria assim:<pre>' + esc(texto) + '</pre>';
+        // Demonstrativo: nada é registrado nem enviado. Mostra como a mensagem chegaria.
+        previa.innerHTML = '<b>Demonstração:</b> esta solicitação não foi registrada nem enviada. Ela chegaria assim:<pre>' + esc(texto) + '</pre>';
         previa.hidden = false;
-        erro.textContent = 'Pedido montado (prévia abaixo).';
+        erro.textContent = 'Prévia montada (abaixo). Nenhuma solicitação foi enviada.';
       }
       erro.classList.add('ok');
-      registrar('Pedido de proposta enviado (' + servico.selectedOptions[0].text + ')');
+      registrar('Formulário enviado (' + txt(selFin) + ' · ' + txt(selServ) + ')');
     });
   }
 })();

@@ -8,6 +8,8 @@
     const r = await fetch(new URL(caminho, raiz()).href, { cache: 'no-store' });
     return { ok: r.ok, status: r.status, doc: new DOMParser().parseFromString(await r.text(), 'text/html') };
   };
+  // ?interesse=<id> precisa ser uma área ou um serviço do cadastro único do formulário
+  const assuntoExiste = (v) => !!(D().formulario && D().formulario.areas.some((a) => a.id === v || a.servicos.some((x) => x[0] === v)));
   const semAbrir = () => { const o = window.open, abertos = []; window.open = (u) => { abertos.push(String(u)); return null; }; return { abertos, voltar() { window.open = o; } }; };
   // carrega o cálculo das ferramentas mesmo fora das páginas delas
   const calc = () => window.FidelisCalc ? Promise.resolve(window.FidelisCalc) : new Promise((ok, falha) => {
@@ -102,7 +104,7 @@
       const prop = await buscar('proposta/');
       for (const a of r.doc.querySelectorAll('#conteudo a[href*="proposta/?interesse="]')) {
         const v = a.getAttribute('href').split('interesse=')[1];
-        h.ok(!!prop.doc.querySelector(`#f-servico option[value="${v}"]`), `Assunto "${v}" não existe no formulário de proposta`);
+        h.ok(assuntoExiste(v), `Assunto "${v}" não existe no cadastro do formulário`);
       }
       for (const a of r.doc.querySelectorAll('#conteudo a[href*="ferramentas/"]')) {
         const alvo = await buscar('ferramentas/' + a.getAttribute('href').split('ferramentas/')[1]);
@@ -191,7 +193,7 @@
         const alvo = await buscar(href.replace(/^(\.\.\/)+/, '').split('?')[0]);
         h.ok(alvo.ok, `Destino não abre: ${href}`);
         const v = href.split('interesse=')[1];
-        if (v) h.ok(!!prop.doc.querySelector(`#f-servico option[value="${v}"]`), `Assunto "${v}" não existe no formulário`);
+        if (v) h.ok(assuntoExiste(v), `Assunto "${v}" não existe no cadastro do formulário`);
       }
       h.ok(/Atendimento online/.test(r.doc.querySelector('#canais').textContent), 'Esperava "Atendimento online" nos canais'); } },
 
@@ -209,26 +211,43 @@
       if (!document.getElementById('form-orc')) { h.passo('Abra /proposta/ para testar o formulário com cliques (este caso só roda lá)'); return; }
       const t = semAbrir();
       try {
-        document.getElementById('form-orc').reset();
-        await h.clicar('#form-enviar', 'Enviar pedido');
+        document.getElementById('form-orc').reset(); await h.esperar(50);
+        await h.clicar('#form-enviar', 'Enviar');
         const msg = h.texto('#form-erro');
-        h.ok(/nome/.test(msg) && /WhatsApp/.test(msg) && /concordância/.test(msg), 'Esperava aviso de nome, WhatsApp e concordância');
-        h.ok(!t.abertos.length, 'Não deveria abrir nada com o formulário vazio');
+        h.ok(/nome/.test(msg) && /meio de contato/.test(msg) && /área/.test(msg) && /privacidade/.test(msg), `Esperava aviso de nome, contato, área e privacidade (veio: ${msg})`);
+        h.ok(!t.abertos.length && document.getElementById('form-previa').hidden, 'Não deveria abrir nem montar nada com o formulário vazio');
       } finally { t.voltar(); document.getElementById('form-orc').reset(); document.getElementById('form-erro').textContent = ''; } } },
 
-    { modulo: 'Proposta', nome: 'Formulário completo monta o pedido', async fn(h) {
+    { modulo: 'Proposta', nome: 'Área muda os serviços sem apagar o resto', async fn(h) {
+      if (!document.getElementById('form-orc')) return;
+      const f = document.getElementById('form-orc'), area = document.getElementById('f-area'), serv = document.getElementById('f-servico');
+      f.reset(); await h.esperar(50);
+      await h.digitar('#f-nome', 'Maria Teste');
+      for (const a of D().formulario.areas) {
+        area.value = a.id; area.dispatchEvent(new Event('change'));
+        const ops = [...serv.options].map((o) => o.value).filter(Boolean);
+        h.ok(ops.length === a.servicos.length && ops.every((v, i) => v === a.servicos[i][0]), `Serviços errados na área ${a.titulo}`);
+        h.ok(/orientação|não sei/i.test(serv.options[serv.options.length - 1].text) || a.id === 'outros', `A área ${a.titulo} deveria terminar com uma opção de orientação`);
+      }
+      h.ok(document.getElementById('f-nome').value === 'Maria Teste', 'Trocar a área apagou o nome digitado');
+      f.reset(); } },
+
+    { modulo: 'Proposta', nome: 'Formulário completo monta só a prévia (nada é enviado)', async fn(h) {
       if (!document.getElementById('form-orc')) return;
       const t = semAbrir();
       try {
-        const f = document.getElementById('form-orc'); f.reset();
+        const f = document.getElementById('form-orc'); f.reset(); await h.esperar(50);
         await h.digitar('#f-nome', 'Maria Teste');
-        await h.digitar('#f-tel', '61999998888');
-        document.getElementById('f-servico').value = 'mei';
+        await h.digitar('#f-email', 'maria@exemplo.com.br');
+        for (const [id, v] of [['f-finalidade', 'proposta'], ['f-area', 'mei']]) { const el = document.getElementById(id); el.value = v; el.dispatchEvent(new Event('change')); }
+        const serv = document.getElementById('f-servico'); serv.value = 'mei-declaracao'; serv.dispatchEvent(new Event('change'));
         document.getElementById('f-ok').checked = true;
-        await h.clicar('#form-enviar', 'Enviar pedido');
+        h.ok(h.texto('#form-enviar') === 'Solicitar proposta', 'O botão deveria dizer "Solicitar proposta"');
+        await h.clicar('#form-enviar', 'Solicitar proposta');
         const prev = document.getElementById('form-previa');
         const texto = D().whatsapp ? decodeURIComponent(t.abertos[0] || '') : prev.textContent;
-        h.ok(texto.includes('Maria Teste') && texto.includes('(61) 99999-8888') && texto.includes('Serviços para o MEI'), 'Esperava nome, telefone formatado e assunto no pedido');
+        h.ok(texto.includes('Maria Teste') && texto.includes('maria@exemplo.com.br') && texto.includes('Declaração anual DASN-SIMEI'), 'Esperava nome, e-mail e serviço no pedido');
+        if (!D().whatsapp) h.ok(/não foi registrada nem enviada/.test(prev.textContent) && !/protocolo/i.test(h.texto('#form-erro')), 'A prévia deve dizer que nada foi enviado, sem protocolo');
       } finally { t.voltar(); document.getElementById('form-orc').reset(); document.getElementById('form-previa').hidden = true; document.getElementById('form-erro').textContent = ''; } } }
   ];
 })();

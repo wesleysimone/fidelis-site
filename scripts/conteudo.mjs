@@ -245,19 +245,6 @@ export const meiServicos = [
   ['crescimento', 'Desenquadramento e migração', 'Análise das condições de permanência como MEI e orientação para migração a outro enquadramento empresarial.', 'mei-migracao']
 ];
 
-// Assuntos de MEI no formulário de proposta (valor, rótulo, perfil sugerido)
-export const meiAssuntos = [
-  ['mei-abertura', 'MEI · Abertura de MEI', 'sem-empresa'],
-  ['mei-regularizacao', 'MEI · Regularização e débitos', 'mei'],
-  ['mei-declaracao', 'MEI · Declaração anual (DASN-SIMEI)', 'mei'],
-  ['mei-acompanhamento', 'MEI · Acompanhamento mensal', 'mei'],
-  ['mei-alteracao', 'MEI · Alterações e baixa', 'mei'],
-  ['mei-faturamento', 'MEI · Controle de faturamento', 'mei'],
-  ['mei-migracao', 'MEI · Desenquadramento e migração para ME', 'mei'],
-  ['mei-notas', 'MEI · Orientação sobre notas fiscais', 'mei'],
-  ['app-interesse', 'Interesse no Aplicativo FIDELIS MEI (não é contratação)', 'mei']
-];
-
 // [ícone, título, texto, situação] — 'dev' (em desenvolvimento) | 'futuro' (versão futura). Nada está disponível ao público ainda.
 export const meiApp = [
   ['financeiro', 'Controle financeiro', 'Registro de receitas, despesas e acompanhamento dos resultados do negócio.', 'dev'],
@@ -317,11 +304,6 @@ export const atendimentoOpcoes = [
   ['usuario', 'Já sou cliente FIDELIS', 'Acompanhe suas solicitações, documentos e serviços contratados.', 'Acessar área do cliente', 'area-do-cliente/', 'Em desenvolvimento'],
   ['suporte', 'Suporte às ferramentas', 'Solicite auxílio relacionado às ferramentas e soluções digitais da FIDELIS.', 'Solicitar suporte', 'proposta/?interesse=atendimento-suporte', 'Atendimento em preparação']
 ];
-// assuntos do formulário usados pela Central de Atendimento (até existir o formulário próprio de atendimento)
-export const atendimentoAssuntos = [
-  ['atendimento-duvida', 'Atendimento · Dúvida sobre serviços ou atendimento'],
-  ['atendimento-suporte', 'Atendimento · Suporte às ferramentas digitais']
-];
 
 // Rodapé: coluna "Nossos serviços"
 export const rodapeServicos = [
@@ -329,6 +311,106 @@ export const rodapeServicos = [
   ['Serviços para o MEI', 'fidelis-mei/#servicos'],
   ['Imposto de Renda', 'servicos/imposto-de-renda/'],
   ['Departamento Pessoal e Consultoria Trabalhista', 'servicos/trabalhista/']
+];
+
+/* ===== FORMULÁRIO DE SOLICITAÇÃO (proposta, dúvida, suporte, interesse) — 04/12/2026 =====
+ * Cadastro ÚNICO de perfis, finalidades, áreas e serviços do formulário. O site lê daqui (vai para dados.js),
+ * e no futuro estes cadastros virão do FIDELIS ADMIN (criar, editar, ativar e desativar), sem mexer no código.
+ * ativo: false = some do formulário. Os ids são gravados no pedido e usados nos links ?interesse=<id>:
+ * NÃO mudar um id que já existe (os botões do site e os links antigos dependem deles). */
+export const formPerfis = [
+  ['pf', 'Pessoa física'],
+  ['autonomo', 'Profissional autônomo'],
+  ['abrir-empresa', 'Pretendo abrir uma empresa'],
+  ['mei', 'Microempreendedor Individual (MEI)'],
+  ['empresa', 'Empresário ou representante de empresa'],
+  ['outros', 'Outros']
+];
+
+// [id, rótulo, botão de envio, título da página]
+export const formFinalidades = [
+  ['proposta', 'Solicitar proposta comercial', 'Solicitar proposta', 'Como podemos ajudar você?'],
+  ['duvida', 'Esclarecer uma dúvida', 'Enviar solicitação', 'Envie sua dúvida'],
+  ['suporte', 'Solicitar suporte às ferramentas', 'Enviar solicitação', 'Suporte às ferramentas'],
+  ['app', 'Manifestar interesse no aplicativo FIDELIS MEI', 'Registrar meu interesse', 'Interesse no aplicativo FIDELIS MEI'],
+  ['outros', 'Outros assuntos', 'Enviar solicitação', 'Como podemos ajudar você?']
+];
+
+/* Áreas de interesse e serviços.
+ * perfis: perfis para os quais a área aparece primeiro (as outras continuam disponíveis).
+ * perfil: perfil sugerido quando a pessoa chega por um link desta área (ela pode trocar).
+ * servicos: [id, nome, { perfil, finalidade } opcionais]. A última opção de cada área é para quem precisa de orientação. */
+export const formAreas = [
+  { id: 'mei', titulo: 'Serviços para o MEI', ativo: true, perfis: ['mei', 'abrir-empresa', 'autonomo'], perfil: 'mei', servicos: [
+    ['mei-abertura', 'Abertura de MEI', { perfil: 'abrir-empresa' }],
+    ['mei-regularizacao', 'Regularização e débitos'],
+    ['mei-declaracao', 'Declaração anual DASN-SIMEI'],
+    ['mei-acompanhamento', 'Acompanhamento mensal'],
+    ['mei-alteracao', 'Alterações cadastrais'],
+    ['mei-baixa', 'Baixa de MEI'],
+    ['mei-faturamento', 'Controle de faturamento'],
+    ['mei-migracao', 'Desenquadramento e migração'],
+    ['mei-notas', 'Orientação sobre notas fiscais'],
+    ['mei-orientacao', 'Ainda não sei, preciso de orientação']
+  ] },
+  { id: 'empresas', titulo: 'Contabilidade Empresarial', ativo: true, perfis: ['empresa', 'abrir-empresa'], perfil: 'empresa', servicos: [
+    ['empresa-abertura', 'Abertura de empresa', { perfil: 'abrir-empresa' }],
+    ['empresa-alteracao', 'Alteração contratual'],
+    ['empresa-encerramento', 'Encerramento de empresa'],
+    ['empresa-regularizacao', 'Regularização empresarial'],
+    ['empresa-assessoria', 'Assessoria contábil e fiscal'],
+    ['empresa-acompanhamento', 'Acompanhamento mensal'],
+    ['empresa-orientacao', 'Ainda não sei, preciso de orientação']
+  ] },
+  { id: 'tributaria', titulo: 'Consultoria Tributária', ativo: true, perfis: ['empresa', 'mei', 'autonomo'], perfil: 'empresa', servicos: [
+    ['trib-planejamento', 'Planejamento tributário'],
+    ['trib-simples', 'Simples Nacional'],
+    ['trib-enquadramento', 'Análise de enquadramento tributário'],
+    ['trib-regularizacao', 'Regularização fiscal'],
+    ['trib-parcelamento', 'Parcelamento de débitos'],
+    ['trib-analise', 'Análise de tributos'],
+    ['trib-orientacao', 'Ainda não sei, preciso de orientação']
+  ] },
+  { id: 'imposto-de-renda', titulo: 'Imposto de Renda Pessoa Física', ativo: true, perfis: ['pf', 'autonomo', 'mei'], perfil: 'pf', servicos: [
+    ['ir-declaracao', 'Declaração anual'],
+    ['ir-retificacao', 'Retificação de declaração'],
+    ['ir-pendencias', 'Regularização de pendências'],
+    ['ir-rendimentos', 'Análise de rendimentos'],
+    ['ir-titular-mei', 'Imposto de Renda do titular de MEI', { perfil: 'mei' }],
+    ['ir-orientacao', 'Ainda não sei, preciso de orientação']
+  ] },
+  { id: 'trabalhista', titulo: 'Departamento Pessoal e Consultoria Trabalhista', ativo: true, perfis: ['empresa', 'mei'], perfil: 'empresa', servicos: [
+    ['trab-auditoria', 'Auditoria de folha de pagamento'],
+    ['trab-rescisao', 'Conferência de rescisão'],
+    ['trab-encargos', 'Revisão de encargos trabalhistas'],
+    ['trab-riscos', 'Diagnóstico de riscos e passivos'],
+    ['trab-orientacoes', 'Orientações sobre admissões, férias e desligamentos'],
+    ['trab-custos', 'Simulação de custos de contratação'],
+    ['trab-consultoria', 'Consultoria em departamento pessoal'],
+    ['trab-orientacao', 'Ainda não sei, preciso de orientação']
+  ] },
+  { id: 'digital', titulo: 'Ferramentas e soluções digitais', ativo: true, perfis: ['mei', 'empresa', 'autonomo', 'pf'], servicos: [
+    ['app-interesse', 'Interesse no aplicativo FIDELIS MEI', { perfil: 'mei', finalidade: 'app' }],
+    ['ferr-exclusivas', 'Ferramentas exclusivas para clientes'],
+    ['atendimento-suporte', 'Suporte técnico', { finalidade: 'suporte' }],
+    ['digital-orientacao', 'Ainda não sei, preciso de orientação']
+  ] },
+  { id: 'outros', titulo: 'Outros assuntos', ativo: true, perfis: ['pf', 'autonomo', 'abrir-empresa', 'mei', 'empresa', 'outros'], servicos: [
+    ['atendimento-duvida', 'Dúvidas sobre atendimento', { finalidade: 'duvida' }],
+    ['nao-sei', 'Ainda não sei qual serviço preciso'],
+    ['outro', 'Outro assunto', { finalidade: 'outros' }]
+  ] }
+];
+
+/* Área do Cliente (04/12/2026). [ícone, título, texto]. Tudo em desenvolvimento: nada disto está disponível ainda.
+ * Quando o login existir, a página mostra primeiro o acesso e deixa estes benefícios como informação complementar. */
+export const portalBeneficios = [
+  ['ir', 'Documentos e contratos', 'Envio, recebimento e consulta de documentos, contratos e relatórios disponibilizados pela FIDELIS.'],
+  ['agenda', 'Obrigações e vencimentos', 'Acompanhamento das obrigações, prazos, pagamentos e pendências, conforme os serviços contratados.'],
+  ['chat', 'Central de atendimento', 'Abertura de solicitações, acompanhamento de protocolos e comunicação com a FIDELIS.'],
+  ['calc', 'Ferramentas exclusivas', 'Acesso a calculadoras, simuladores e recursos personalizados, conforme o plano contratado.'],
+  ['maleta', 'Serviços contratados', 'Acompanhamento dos serviços em andamento, orientações, honorários e histórico de atendimento.'],
+  ['celular', 'Aplicativo FIDELIS MEI', 'Acesso às funcionalidades de gestão empresarial para microempreendedores com planos elegíveis.']
 ];
 
 export const redirecionamentos = [

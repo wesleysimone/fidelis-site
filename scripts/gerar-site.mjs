@@ -660,55 +660,56 @@ ${chamada(L, chT || 'Tem funcionários ou vai contratar?', chX || 'A FIDELIS cui
 }
 
 // PROPOSTA
-pagina('proposta/', 'Proposta', 'Solicitar proposta', 'Solicite uma proposta à FIDELIS – Contabilidade & Consultoria. Conte a sua necessidade e receba escopo e honorários por escrito.', (L) => `
-${topoPagina('Solicitar proposta', 'Conte um pouco sobre você', 'Leva cerca de 1 minuto. Usamos estes dados somente para responder ao seu pedido.')}
+pagina('proposta/', 'Proposta', 'Solicitar proposta', 'Solicite uma proposta à FIDELIS – Contabilidade & Consultoria, tire dúvidas ou peça suporte. Informe seus dados e conte sua necessidade.', (L) => `
+${topoPagina('Solicitar proposta', 'Como podemos ajudar você?', 'Informe seus dados e conte um pouco sobre sua necessidade. A FIDELIS analisará sua solicitação para apresentar a solução adequada.')}
     <section class="secao">
-      <form class="form" id="form-orc" novalidate>
-        <label>Seu nome<input id="f-nome" name="nome" autocomplete="name" placeholder="Como podemos te chamar?"></label>
-        <label>WhatsApp<input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(61) 90000-0000"></label>
-        <label>Você é
-          <select id="f-tipo" name="tipo">
+      <form class="form" id="form-orc" data-api="" novalidate>
+        ${E.whatsapp ? '' : '<p class="aviso-dev larga" id="form-demo"><b>Formulário demonstrativo.</b> Enquanto a Central de Atendimento da FIDELIS não estiver ativa, nenhuma solicitação é registrada ou recebida por este site: ao enviar, você verá só uma prévia da mensagem. Nos testes, use apenas dados fictícios.</p>'}
+        <label class="larga">Nome completo<input id="f-nome" name="nome" autocomplete="name" placeholder="Como podemos te chamar?"></label>
+        <label>E-mail<input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@exemplo.com.br"></label>
+        <label>Telefone ou WhatsApp com DDD<input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(61) 90000-0000"></label>
+        <p class="form-dica larga">Informe pelo menos um meio de contato: e-mail ou telefone/WhatsApp.</p>
+        <label>Qual é o seu perfil?
+          <select id="f-perfil" name="perfil">
             <option value="">Selecione</option>
-            <option value="sem-empresa">Ainda não tenho empresa</option>
-            <option value="mei">MEI</option>
-            <option value="empresa">Microempresa ou empresa de pequeno porte</option>
-            <option value="pf">Pessoa física</option>
+${C.formPerfis.map(([v, t]) => `            <option value="${v}">${esc(t)}</option>`).join('\n')}
           </select>
         </label>
-        <label>Assunto
-          <select id="f-servico" name="servico">
+        <label>Finalidade da solicitação
+          <select id="f-finalidade" name="finalidade">
             <option value="">Selecione</option>
-${C.gruposServicos.map((g) => `            <option value="${g.id}">${esc(g.titulo)}</option>`).join('\n')}
-            <optgroup label="Microempreendedor (MEI)">
-${C.meiAssuntos.map(([v, t, perfil]) => `              <option value="${v}" data-perfil="${perfil}">${esc(t)}</option>`).join('\n')}
-            </optgroup>
-            <optgroup label="Atendimento">
-${C.atendimentoAssuntos.map(([v, t]) => `              <option value="${v}">${esc(t)}</option>`).join('\n')}
-            </optgroup>
-            <option value="outro">Outro / ainda não sei</option>
+${C.formFinalidades.map(([v, t]) => `            <option value="${v}">${esc(t)}</option>`).join('\n')}
           </select>
         </label>
-        <label class="larga">Mensagem (opcional)<textarea id="f-msg" name="msg" rows="3" placeholder="Ex.: sou MEI e meu faturamento está perto do limite"></textarea></label>
-        <label class="larga consent"><input type="checkbox" id="f-ok"> <span>Concordo que a FIDELIS use estes dados para responder ao meu pedido, conforme a <a href="${L('privacidade/')}">Política de privacidade</a>.</span></label>
+        <label>Área de interesse
+          <select id="f-area" name="area">
+            <option value="">Selecione</option>
+${C.formAreas.filter((a) => a.ativo).map((a) => `            <option value="${a.id}">${esc(a.titulo)}</option>`).join('\n')}
+          </select>
+        </label>
+        <label>Serviço desejado
+          <select id="f-servico" name="servico" disabled>
+            <option value="">Escolha antes a área de interesse</option>
+          </select>
+        </label>
+        <label class="larga">Informações adicionais<textarea id="f-msg" name="mensagem" rows="4" placeholder="Descreva brevemente sua necessidade para que possamos orientar você."></textarea></label>
+        <label class="larga consent"><input type="checkbox" id="f-ok" name="consentimento"> <span>Li e estou ciente da <a href="${L('privacidade/')}">Política de privacidade</a> e concordo que a FIDELIS use estes dados para responder à minha solicitação.</span></label>
         <p class="aviso-dev larga" id="form-interesse" hidden><b>Registro de interesse, não é contratação.</b> O Aplicativo FIDELIS MEI está em desenvolvimento. Este pedido só informa a FIDELIS do seu interesse; não há envio automático de avisos.</p>
         <p class="form-erro larga" id="form-erro" role="alert"></p>
-        <button class="btn btn-ouro larga" id="form-enviar" type="submit">Enviar pedido</button>
+        <button class="btn btn-ouro larga" id="form-enviar" type="submit">Solicitar proposta</button>
         <div class="previa larga" id="form-previa" hidden></div>
       </form>
     </section>`);
 
-// ÁREA DO CLIENTE
-pagina('area-do-cliente/', 'Área do cliente', 'Área do cliente', 'Portal do Cliente FIDELIS: documentos, obrigações, solicitações e acompanhamento de serviços. Em desenvolvimento.', (L) => `
-${topoPagina('Área do cliente', 'Portal do Cliente FIDELIS', 'Documentos, obrigações, solicitações e acompanhamento dos serviços contratados em um só lugar.')}
-    <section class="secao">
-      <p class="aviso-dev">${selo('dev')} O Portal do Cliente ainda não está disponível. O acesso será liberado aos clientes com login seguro.</p>
-      <ul class="lista-recursos lista-recursos-claro">
-        <li><b>Documentos</b><span>Envio e download organizados por competência.</span></li>
-        <li><b>Obrigações</b><span>O que vence, o que foi pago e o que está pendente.</span></li>
-        <li><b>Solicitações</b><span>Peça serviços e acompanhe cada etapa.</span></li>
-        <li><b>Orientações</b><span>Instruções da FIDELIS para a sua empresa.</span></li>
+// ÁREA DO CLIENTE (04/12/2026). Sem login fictício: quando a área autenticada existir, o acesso vem primeiro e os benefícios ficam como complemento.
+pagina('area-do-cliente/', 'Área do cliente', 'Área do cliente', 'Portal do Cliente FIDELIS: documentos e contratos, obrigações, atendimento, ferramentas exclusivas, serviços contratados e aplicativo FIDELIS MEI. Em desenvolvimento.', (L) => `
+${topoPagina('Área do cliente', 'Portal do Cliente FIDELIS', 'Seu relacionamento com a FIDELIS em um único lugar. Acompanhe seus serviços, organize documentos, consulte suas obrigações e tenha acesso às ferramentas disponíveis no seu plano.')}
+    <section class="secao secao-portal">
+      <p class="aviso-dev">${selo('dev')} O Portal do Cliente ainda não está disponível. O acesso será liberado aos clientes com login seguro; os recursos abaixo estão em desenvolvimento.</p>
+      <ul class="valores portal">
+${C.portalBeneficios.map(([ic, t, d]) => `        <li><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[ic]}</svg><div><b>${esc(t)}</b><span>${esc(d)}</span></div></li>`).join('\n')}
       </ul>
-      <p><a class="btn btn-linha-escura" href="${L('contato/')}">Falar com a FIDELIS</a></p>
+      <p class="centro"><a class="btn btn-linha-escura" href="${L('contato/')}">Falar com a FIDELIS</a></p>
     </section>`);
 
 // CONTATO
@@ -761,7 +762,7 @@ for (const pg of paginas) {
   mkdirSync(dirname(destino), { recursive: true });
   writeFileSync(destino, moldura(pg, pg.corpo));
 }
-writeFileSync(join(RAIZ, 'dados.js'), `/* Gerado por scripts/gerar-site.mjs — não editar à mão */\nwindow.FIDELIS = ${JSON.stringify({ whatsapp: E.whatsapp, paginas: paginas.map((p) => ({ caminho: p.caminho, titulo: p.titulo, area: p.area })), necessidades: C.necessidades, grupos: C.gruposServicos.filter((g) => !g.pagina).map((g) => ({ id: g.id, titulo: g.titulo, itens: g.itens.filter(([, s]) => s !== 'inativo').length })), menu: C.menu, redirecionamentos: C.redirecionamentos }, null, 2)};\n`);
+writeFileSync(join(RAIZ, 'dados.js'), `/* Gerado por scripts/gerar-site.mjs — não editar à mão */\nwindow.FIDELIS = ${JSON.stringify({ whatsapp: E.whatsapp, paginas: paginas.map((p) => ({ caminho: p.caminho, titulo: p.titulo, area: p.area })), necessidades: C.necessidades, grupos: C.gruposServicos.filter((g) => !g.pagina).map((g) => ({ id: g.id, titulo: g.titulo, itens: g.itens.filter(([, s]) => s !== 'inativo').length })), menu: C.menu, redirecionamentos: C.redirecionamentos, formulario: { perfis: C.formPerfis, finalidades: C.formFinalidades, areas: C.formAreas.filter((a) => a.ativo).map((a) => ({ ...a, servicos: a.servicos.filter((x) => !x[2] || x[2].ativo !== false) })) } }, null, 2)};\n`);
 // Endereços antigos → página estática que redireciona (o GitHub Pages não faz 301), com canônica e link de reserva
 for (const r of C.redirecionamentos) {
   const volta = '../'.repeat(r.de.split('/').filter(Boolean).length);

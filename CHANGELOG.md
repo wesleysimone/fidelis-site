@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1 — 04/12/2026 · formulário de solicitação e Área do Cliente
+- **Formulário** (`/proposta/`): título "Como podemos ajudar você?", e-mail novo e pelo menos um contato obrigatório (e-mail ou telefone). Perfil com 6 opções, finalidade (proposta, dúvida, suporte, interesse no aplicativo, outros) e **área → serviço** dependentes, com 7 áreas e uma opção de orientação em cada uma. Título e botão mudam conforme a finalidade, e os links antigos (`?interesse=`) continuam preenchendo tudo.
+- Cadastro único de perfis, finalidades, áreas e serviços em `conteudo.mjs` (vai para `dados.js`), pronto para o FIDELIS ADMIN. Saíram as listas duplicadas `meiAssuntos` e `atendimentoAssuntos`.
+- O formulário é marcado como **demonstrativo**: sem WhatsApp nem API, mostra só a prévia, sem protocolo. Já monta o pedido no formato da futura Central de Atendimento.
+- **Área do Cliente**: descrição nova e 6 benefícios em 2 linhas de 3, com ícones azul-marinho e dourado, ainda marcados como em desenvolvimento.
+- Barra de testes: 3 casos do formulário (avisos, troca de área sem perder dados, prévia sem envio) e verificação dos assuntos pelo cadastro único.
+
 ## 0.6.0 — 04/12/2026 · Central de Atendimento e rodapé em 4 colunas
 - **Contato** virou **Central de Atendimento**: novo cabeçalho e 4 opções (contratar, dúvida, já sou cliente, suporte às ferramentas), cada uma com a sua situação ("Atendimento em preparação" / "Em desenvolvimento"). Abaixo, "Nossos canais de atendimento", que só mostra o que está cadastrado.
 - Formulário: novo grupo "Atendimento" (dúvida e suporte às ferramentas), com o botão "Enviar solicitação". Continua mostrando só a prévia enquanto não houver WhatsApp oficial.

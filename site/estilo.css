@@ -534,3 +534,13 @@ html:has(.nav-interna) { scroll-padding-top: calc(var(--topo-h) + var(--kit-barr
   .rodape-in { grid-template-columns: 1fr; }
   .card-atd { flex-direction: column; }
 }
+
+/* ===== v0.6.1 — formulário de solicitação e Área do Cliente (04/12/2026) ===== */
+.form-dica { margin: -6px 0 0; font-size: .82rem; color: var(--texto-suave); }
+.form select:disabled { background: #f3f4f6; color: var(--cinza); }
+.secao-portal > .aviso-dev { max-width: 1000px; margin-bottom: 24px; }
+.valores.portal { max-width: 1000px; }
+.valores.portal li { background: var(--bege); }
+.valores.portal li div { display: block; }
+.secao-portal .centro { margin-top: 26px; }
+.valores.portal svg { width: 42px; height: 42px; padding: 10px; background: var(--marinho); border-radius: 10px; stroke: var(--ouro); box-sizing: border-box; }

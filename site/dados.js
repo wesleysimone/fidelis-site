@@ -204,5 +204,360 @@ window.FIDELIS = {
       "para": "",
       "aviso": "A página Conteúdos foi retirada do site."
     }
-  ]
+  ],
+  "formulario": {
+    "perfis": [
+      [
+        "pf",
+        "Pessoa física"
+      ],
+      [
+        "autonomo",
+        "Profissional autônomo"
+      ],
+      [
+        "abrir-empresa",
+        "Pretendo abrir uma empresa"
+      ],
+      [
+        "mei",
+        "Microempreendedor Individual (MEI)"
+      ],
+      [
+        "empresa",
+        "Empresário ou representante de empresa"
+      ],
+      [
+        "outros",
+        "Outros"
+      ]
+    ],
+    "finalidades": [
+      [
+        "proposta",
+        "Solicitar proposta comercial",
+        "Solicitar proposta",
+        "Como podemos ajudar você?"
+      ],
+      [
+        "duvida",
+        "Esclarecer uma dúvida",
+        "Enviar solicitação",
+        "Envie sua dúvida"
+      ],
+      [
+        "suporte",
+        "Solicitar suporte às ferramentas",
+        "Enviar solicitação",
+        "Suporte às ferramentas"
+      ],
+      [
+        "app",
+        "Manifestar interesse no aplicativo FIDELIS MEI",
+        "Registrar meu interesse",
+        "Interesse no aplicativo FIDELIS MEI"
+      ],
+      [
+        "outros",
+        "Outros assuntos",
+        "Enviar solicitação",
+        "Como podemos ajudar você?"
+      ]
+    ],
+    "areas": [
+      {
+        "id": "mei",
+        "titulo": "Serviços para o MEI",
+        "ativo": true,
+        "perfis": [
+          "mei",
+          "abrir-empresa",
+          "autonomo"
+        ],
+        "perfil": "mei",
+        "servicos": [
+          [
+            "mei-abertura",
+            "Abertura de MEI",
+            {
+              "perfil": "abrir-empresa"
+            }
+          ],
+          [
+            "mei-regularizacao",
+            "Regularização e débitos"
+          ],
+          [
+            "mei-declaracao",
+            "Declaração anual DASN-SIMEI"
+          ],
+          [
+            "mei-acompanhamento",
+            "Acompanhamento mensal"
+          ],
+          [
+            "mei-alteracao",
+            "Alterações cadastrais"
+          ],
+          [
+            "mei-baixa",
+            "Baixa de MEI"
+          ],
+          [
+            "mei-faturamento",
+            "Controle de faturamento"
+          ],
+          [
+            "mei-migracao",
+            "Desenquadramento e migração"
+          ],
+          [
+            "mei-notas",
+            "Orientação sobre notas fiscais"
+          ],
+          [
+            "mei-orientacao",
+            "Ainda não sei, preciso de orientação"
+          ]
+        ]
+      },
+      {
+        "id": "empresas",
+        "titulo": "Contabilidade Empresarial",
+        "ativo": true,
+        "perfis": [
+          "empresa",
+          "abrir-empresa"
+        ],
+        "perfil": "empresa",
+        "servicos": [
+          [
+            "empresa-abertura",
+            "Abertura de empresa",
+            {
+              "perfil": "abrir-empresa"
+            }
+          ],
+          [
+            "empresa-alteracao",
+            "Alteração contratual"
+          ],
+          [
+            "empresa-encerramento",
+            "Encerramento de empresa"
+          ],
+          [
+            "empresa-regularizacao",
+            "Regularização empresarial"
+          ],
+          [
+            "empresa-assessoria",
+            "Assessoria contábil e fiscal"
+          ],
+          [
+            "empresa-acompanhamento",
+            "Acompanhamento mensal"
+          ],
+          [
+            "empresa-orientacao",
+            "Ainda não sei, preciso de orientação"
+          ]
+        ]
+      },
+      {
+        "id": "tributaria",
+        "titulo": "Consultoria Tributária",
+        "ativo": true,
+        "perfis": [
+          "empresa",
+          "mei",
+          "autonomo"
+        ],
+        "perfil": "empresa",
+        "servicos": [
+          [
+            "trib-planejamento",
+            "Planejamento tributário"
+          ],
+          [
+            "trib-simples",
+            "Simples Nacional"
+          ],
+          [
+            "trib-enquadramento",
+            "Análise de enquadramento tributário"
+          ],
+          [
+            "trib-regularizacao",
+            "Regularização fiscal"
+          ],
+          [
+            "trib-parcelamento",
+            "Parcelamento de débitos"
+          ],
+          [
+            "trib-analise",
+            "Análise de tributos"
+          ],
+          [
+            "trib-orientacao",
+            "Ainda não sei, preciso de orientação"
+          ]
+        ]
+      },
+      {
+        "id": "imposto-de-renda",
+        "titulo": "Imposto de Renda Pessoa Física",
+        "ativo": true,
+        "perfis": [
+          "pf",
+          "autonomo",
+          "mei"
+        ],
+        "perfil": "pf",
+        "servicos": [
+          [
+            "ir-declaracao",
+            "Declaração anual"
+          ],
+          [
+            "ir-retificacao",
+            "Retificação de declaração"
+          ],
+          [
+            "ir-pendencias",
+            "Regularização de pendências"
+          ],
+          [
+            "ir-rendimentos",
+            "Análise de rendimentos"
+          ],
+          [
+            "ir-titular-mei",
+            "Imposto de Renda do titular de MEI",
+            {
+              "perfil": "mei"
+            }
+          ],
+          [
+            "ir-orientacao",
+            "Ainda não sei, preciso de orientação"
+          ]
+        ]
+      },
+      {
+        "id": "trabalhista",
+        "titulo": "Departamento Pessoal e Consultoria Trabalhista",
+        "ativo": true,
+        "perfis": [
+          "empresa",
+          "mei"
+        ],
+        "perfil": "empresa",
+        "servicos": [
+          [
+            "trab-auditoria",
+            "Auditoria de folha de pagamento"
+          ],
+          [
+            "trab-rescisao",
+            "Conferência de rescisão"
+          ],
+          [
+            "trab-encargos",
+            "Revisão de encargos trabalhistas"
+          ],
+          [
+            "trab-riscos",
+            "Diagnóstico de riscos e passivos"
+          ],
+          [
+            "trab-orientacoes",
+            "Orientações sobre admissões, férias e desligamentos"
+          ],
+          [
+            "trab-custos",
+            "Simulação de custos de contratação"
+          ],
+          [
+            "trab-consultoria",
+            "Consultoria em departamento pessoal"
+          ],
+          [
+            "trab-orientacao",
+            "Ainda não sei, preciso de orientação"
+          ]
+        ]
+      },
+      {
+        "id": "digital",
+        "titulo": "Ferramentas e soluções digitais",
+        "ativo": true,
+        "perfis": [
+          "mei",
+          "empresa",
+          "autonomo",
+          "pf"
+        ],
+        "servicos": [
+          [
+            "app-interesse",
+            "Interesse no aplicativo FIDELIS MEI",
+            {
+              "perfil": "mei",
+              "finalidade": "app"
+            }
+          ],
+          [
+            "ferr-exclusivas",
+            "Ferramentas exclusivas para clientes"
+          ],
+          [
+            "atendimento-suporte",
+            "Suporte técnico",
+            {
+              "finalidade": "suporte"
+            }
+          ],
+          [
+            "digital-orientacao",
+            "Ainda não sei, preciso de orientação"
+          ]
+        ]
+      },
+      {
+        "id": "outros",
+        "titulo": "Outros assuntos",
+        "ativo": true,
+        "perfis": [
+          "pf",
+          "autonomo",
+          "abrir-empresa",
+          "mei",
+          "empresa",
+          "outros"
+        ],
+        "servicos": [
+          [
+            "atendimento-duvida",
+            "Dúvidas sobre atendimento",
+            {
+              "finalidade": "duvida"
+            }
+          ],
+          [
+            "nao-sei",
+            "Ainda não sei qual serviço preciso"
+          ],
+          [
+            "outro",
+            "Outro assunto",
+            {
+              "finalidade": "outros"
+            }
+          ]
+        ]
+      }
+    ]
+  }
 };

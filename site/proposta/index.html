@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Solicitar proposta | FIDELIS – Contabilidade &amp; Consultoria</title>
-  <meta name="description" content="Solicite uma proposta à FIDELIS – Contabilidade &amp; Consultoria. Conte a sua necessidade e receba escopo e honorários por escrito.">
+  <meta name="description" content="Solicite uma proposta à FIDELIS – Contabilidade &amp; Consultoria, tire dúvidas ou peça suporte. Informe seus dados e conte sua necessidade.">
   <meta name="robots" content="noindex">
   <link rel="canonical" href="https://wesleysimone.github.io/fidelis-site/proposta/">
   <meta name="theme-color" content="#081d30">
@@ -18,13 +18,13 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Solicitar proposta | FIDELIS – Contabilidade &amp; Consultoria">
-  <meta property="og:description" content="Solicite uma proposta à FIDELIS – Contabilidade &amp; Consultoria. Conte a sua necessidade e receba escopo e honorários por escrito.">
+  <meta property="og:description" content="Solicite uma proposta à FIDELIS – Contabilidade &amp; Consultoria, tire dúvidas ou peça suporte. Informe seus dados e conte sua necessidade.">
   <meta property="og:image" content="https://wesleysimone.github.io/fidelis-site/assets/og-fidelis.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../estilo.css?v=0.6.0.mx8qhhvz">
-  <link rel="stylesheet" href="../kit/kit.css?v=0.6.0.mx8qhhvz">
+  <link rel="stylesheet" href="../estilo.css?v=0.6.1.mx8r0m3n">
+  <link rel="stylesheet" href="../kit/kit.css?v=0.6.1.mx8r0m3n">
 </head>
 <body data-pagina="Proposta">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -55,53 +55,60 @@
     <section class="pg-topo">
       <div class="pg-topo-in">
         <p class="sobre-titulo">Solicitar proposta</p>
-        <h1>Conte um pouco sobre você</h1>
-        <p>Leva cerca de 1 minuto. Usamos estes dados somente para responder ao seu pedido.</p>
+        <h1>Como podemos ajudar você?</h1>
+        <p>Informe seus dados e conte um pouco sobre sua necessidade. A FIDELIS analisará sua solicitação para apresentar a solução adequada.</p>
       </div>
     </section>
     <section class="secao">
-      <form class="form" id="form-orc" novalidate>
-        <label>Seu nome<input id="f-nome" name="nome" autocomplete="name" placeholder="Como podemos te chamar?"></label>
-        <label>WhatsApp<input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(61) 90000-0000"></label>
-        <label>Você é
-          <select id="f-tipo" name="tipo">
+      <form class="form" id="form-orc" data-api="" novalidate>
+        <p class="aviso-dev larga" id="form-demo"><b>Formulário demonstrativo.</b> Enquanto a Central de Atendimento da FIDELIS não estiver ativa, nenhuma solicitação é registrada ou recebida por este site: ao enviar, você verá só uma prévia da mensagem. Nos testes, use apenas dados fictícios.</p>
+        <label class="larga">Nome completo<input id="f-nome" name="nome" autocomplete="name" placeholder="Como podemos te chamar?"></label>
+        <label>E-mail<input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@exemplo.com.br"></label>
+        <label>Telefone ou WhatsApp com DDD<input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(61) 90000-0000"></label>
+        <p class="form-dica larga">Informe pelo menos um meio de contato: e-mail ou telefone/WhatsApp.</p>
+        <label>Qual é o seu perfil?
+          <select id="f-perfil" name="perfil">
             <option value="">Selecione</option>
-            <option value="sem-empresa">Ainda não tenho empresa</option>
-            <option value="mei">MEI</option>
-            <option value="empresa">Microempresa ou empresa de pequeno porte</option>
             <option value="pf">Pessoa física</option>
+            <option value="autonomo">Profissional autônomo</option>
+            <option value="abrir-empresa">Pretendo abrir uma empresa</option>
+            <option value="mei">Microempreendedor Individual (MEI)</option>
+            <option value="empresa">Empresário ou representante de empresa</option>
+            <option value="outros">Outros</option>
           </select>
         </label>
-        <label>Assunto
-          <select id="f-servico" name="servico">
+        <label>Finalidade da solicitação
+          <select id="f-finalidade" name="finalidade">
+            <option value="">Selecione</option>
+            <option value="proposta">Solicitar proposta comercial</option>
+            <option value="duvida">Esclarecer uma dúvida</option>
+            <option value="suporte">Solicitar suporte às ferramentas</option>
+            <option value="app">Manifestar interesse no aplicativo FIDELIS MEI</option>
+            <option value="outros">Outros assuntos</option>
+          </select>
+        </label>
+        <label>Área de interesse
+          <select id="f-area" name="area">
             <option value="">Selecione</option>
             <option value="mei">Serviços para o MEI</option>
-            <option value="empresas">Serviços empresariais</option>
-            <option value="imposto-de-renda">Imposto de Renda</option>
-            <option value="trabalhista">Departamento pessoal e área trabalhista</option>
-            <optgroup label="Microempreendedor (MEI)">
-              <option value="mei-abertura" data-perfil="sem-empresa">MEI · Abertura de MEI</option>
-              <option value="mei-regularizacao" data-perfil="mei">MEI · Regularização e débitos</option>
-              <option value="mei-declaracao" data-perfil="mei">MEI · Declaração anual (DASN-SIMEI)</option>
-              <option value="mei-acompanhamento" data-perfil="mei">MEI · Acompanhamento mensal</option>
-              <option value="mei-alteracao" data-perfil="mei">MEI · Alterações e baixa</option>
-              <option value="mei-faturamento" data-perfil="mei">MEI · Controle de faturamento</option>
-              <option value="mei-migracao" data-perfil="mei">MEI · Desenquadramento e migração para ME</option>
-              <option value="mei-notas" data-perfil="mei">MEI · Orientação sobre notas fiscais</option>
-              <option value="app-interesse" data-perfil="mei">Interesse no Aplicativo FIDELIS MEI (não é contratação)</option>
-            </optgroup>
-            <optgroup label="Atendimento">
-              <option value="atendimento-duvida">Atendimento · Dúvida sobre serviços ou atendimento</option>
-              <option value="atendimento-suporte">Atendimento · Suporte às ferramentas digitais</option>
-            </optgroup>
-            <option value="outro">Outro / ainda não sei</option>
+            <option value="empresas">Contabilidade Empresarial</option>
+            <option value="tributaria">Consultoria Tributária</option>
+            <option value="imposto-de-renda">Imposto de Renda Pessoa Física</option>
+            <option value="trabalhista">Departamento Pessoal e Consultoria Trabalhista</option>
+            <option value="digital">Ferramentas e soluções digitais</option>
+            <option value="outros">Outros assuntos</option>
           </select>
         </label>
-        <label class="larga">Mensagem (opcional)<textarea id="f-msg" name="msg" rows="3" placeholder="Ex.: sou MEI e meu faturamento está perto do limite"></textarea></label>
-        <label class="larga consent"><input type="checkbox" id="f-ok"> <span>Concordo que a FIDELIS use estes dados para responder ao meu pedido, conforme a <a href="../privacidade/">Política de privacidade</a>.</span></label>
+        <label>Serviço desejado
+          <select id="f-servico" name="servico" disabled>
+            <option value="">Escolha antes a área de interesse</option>
+          </select>
+        </label>
+        <label class="larga">Informações adicionais<textarea id="f-msg" name="mensagem" rows="4" placeholder="Descreva brevemente sua necessidade para que possamos orientar você."></textarea></label>
+        <label class="larga consent"><input type="checkbox" id="f-ok" name="consentimento"> <span>Li e estou ciente da <a href="../privacidade/">Política de privacidade</a> e concordo que a FIDELIS use estes dados para responder à minha solicitação.</span></label>
         <p class="aviso-dev larga" id="form-interesse" hidden><b>Registro de interesse, não é contratação.</b> O Aplicativo FIDELIS MEI está em desenvolvimento. Este pedido só informa a FIDELIS do seu interesse; não há envio automático de avisos.</p>
         <p class="form-erro larga" id="form-erro" role="alert"></p>
-        <button class="btn btn-ouro larga" id="form-enviar" type="submit">Enviar pedido</button>
+        <button class="btn btn-ouro larga" id="form-enviar" type="submit">Solicitar proposta</button>
         <div class="previa larga" id="form-previa" hidden></div>
       </form>
     </section>
@@ -143,21 +150,21 @@
         <p>FIDELIS – Contabilidade &amp; Consultoria</p>
         
         
-        <p class="aviso-prot">Protótipo para aprovação · conteúdo em revisão · v0.6.0</p>
+        <p class="aviso-prot">Protótipo para aprovação · conteúdo em revisão · v0.6.1</p>
       </div>
     </div>
   </footer>
 
-  <script src="../dados.js?v=0.6.0.mx8qhhvz"></script>
-  <script src="../app.js?v=0.6.0.mx8qhhvz"></script>
-  <script src="../kit/pwa.js?v=0.6.0.mx8qhhvz"></script>
+  <script src="../dados.js?v=0.6.1.mx8r0m3n"></script>
+  <script src="../app.js?v=0.6.1.mx8r0m3n"></script>
+  <script src="../kit/pwa.js?v=0.6.1.mx8r0m3n"></script>
 
   <!-- KIT PROTÓTIPO (remover na versão final) -->
-  <script src="../kit/kit-config.js?v=0.6.0.mx8qhhvz"></script>
-  <script src="../kit/kit-core.js?v=0.6.0.mx8qhhvz"></script>
-  <script src="../kit/kit-equipe.js?v=0.6.0.mx8qhhvz"></script>
-  <script src="../kit/kit-sugestoes.js?v=0.6.0.mx8qhhvz"></script>
-  <script src="../kit/kit-testes.js?v=0.6.0.mx8qhhvz"></script>
-  <script src="../kit/kit-casos.js?v=0.6.0.mx8qhhvz"></script>
+  <script src="../kit/kit-config.js?v=0.6.1.mx8r0m3n"></script>
+  <script src="../kit/kit-core.js?v=0.6.1.mx8r0m3n"></script>
+  <script src="../kit/kit-equipe.js?v=0.6.1.mx8r0m3n"></script>
+  <script src="../kit/kit-sugestoes.js?v=0.6.1.mx8r0m3n"></script>
+  <script src="../kit/kit-testes.js?v=0.6.1.mx8r0m3n"></script>
+  <script src="../kit/kit-casos.js?v=0.6.1.mx8r0m3n"></script>
 </body>
 </html>
