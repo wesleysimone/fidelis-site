@@ -73,11 +73,6 @@ window.FIDELIS = {
       "area": "Ferramentas"
     },
     {
-      "caminho": "conteudos/",
-      "titulo": "Conteúdos e orientações",
-      "area": "Conteúdos"
-    },
-    {
       "caminho": "proposta/",
       "titulo": "Solicitar proposta",
       "area": "Proposta"
@@ -176,10 +171,6 @@ window.FIDELIS = {
       "href": "ferramentas/"
     },
     {
-      "rotulo": "Conteúdos",
-      "href": "conteudos/"
-    },
-    {
       "rotulo": "Contato",
       "href": "contato/"
     },
@@ -207,6 +198,11 @@ window.FIDELIS = {
     {
       "de": "servicos/mei/",
       "para": "fidelis-mei/#servicos"
+    },
+    {
+      "de": "conteudos/",
+      "para": "",
+      "aviso": "A página Conteúdos foi retirada do site."
     }
   ]
 };

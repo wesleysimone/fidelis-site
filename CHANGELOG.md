@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.4 — 04/12/2026 · topos centralizados e aba Conteúdos retirada
+- O topo azul-marinho de todas as páginas (selo, título, texto e botões) agora fica centralizado, igual ao de Ferramentas.
+- A aba **Conteúdos** saiu do menu e do sitemap, a pedido do Wesley (não vai trabalhar com isso). O endereço antigo `/conteudos/` leva ao início, com um link de reserva.
+
 ## 0.5.3 — 04/12/2026 · topo da página Ferramentas centralizado (sugestão #011)
 - O selo "Tecnologia FIDELIS", o título e o texto do topo de Ferramentas agora ficam centrados. Os topos das outras páginas não mudaram.
 

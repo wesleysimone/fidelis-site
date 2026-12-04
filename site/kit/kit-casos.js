@@ -31,7 +31,7 @@
       h.ok(ps.length >= 15, `Esperava 15 páginas ou mais (achei ${ps.length})`);
       for (const p of ps) { h.passo('Abrindo /' + p.caminho); const r = await buscar(p.caminho); h.ok(r.ok, `Esperava /${p.caminho} abrindo (status ${r.status})`); } } },
 
-    { modulo: 'Topo / menu', nome: 'Menu tem os 10 itens do prompt e todos funcionam', async fn(h) {
+    { modulo: 'Topo / menu', nome: 'Menu tem os itens definidos e todos funcionam', async fn(h) {
       const links = [...document.querySelectorAll('#menu a')];
       for (const m of D().menu) h.ok(links.some((a) => a.textContent.trim() === m.rotulo), `Esperava "${m.rotulo}" no menu`);
       h.ok(links.some((a) => /WhatsApp/.test(a.textContent)), 'Esperava o botão do WhatsApp no topo'); } },
@@ -98,7 +98,7 @@
       h.ok(r.doc.querySelectorAll('h1').length === 1, 'Esperava um único H1');
       for (const id of ['abertura', 'servicos', 'aplicativo', 'planos', 'obrigacoes', 'ferramentas', 'servicos-oficiais', 'perguntas-frequentes']) h.ok(!!r.doc.getElementById(id), `Esperava a seção #${id}`);
       [...r.doc.querySelectorAll('#conteudo a[href^="#"]')].forEach((a) => h.ok(!!r.doc.getElementById(a.getAttribute('href').slice(1)), `Atalho sem destino: ${a.getAttribute('href')}`));
-      h.ok(!D().menu.some((m) => /Espaço MEI/.test(m.rotulo)), 'O menu não deve ter mais "Espaço MEI"');
+      h.ok(!D().menu.some((m) => /Espaço MEI|Conteúdos/.test(m.rotulo)), 'O menu não deve ter "Espaço MEI" nem "Conteúdos"');
       const prop = await buscar('proposta/');
       for (const a of r.doc.querySelectorAll('#conteudo a[href*="proposta/?interesse="]')) {
         const v = a.getAttribute('href').split('interesse=')[1];

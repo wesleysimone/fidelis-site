@@ -497,7 +497,7 @@ ${chamada(L, 'Conte com a FIDELIS em cada etapa do seu negócio.', 'Seja para ab
 
 // FERRAMENTAS (sugestões #007 a #009 de 03/12/2026)
 pagina('ferramentas/', 'Ferramentas', 'Ferramentas', 'Tecnologia FIDELIS: experimente gratuitamente a calculadora de salário líquido e o simulador de faturamento MEI, e conheça as ferramentas exclusivas em preparação para clientes.', (L) => `
-${topoPagina('Tecnologia FIDELIS', 'Ferramentas inteligentes para facilitar o seu dia a dia', 'Conheça nossas ferramentas contábeis, trabalhistas, tributárias e empresariais. Experimente gratuitamente algumas de nossas soluções e descubra os recursos exclusivos que a FIDELIS está desenvolvendo para seus clientes.', 'pg-topo-centro')}
+${topoPagina('Tecnologia FIDELIS', 'Ferramentas inteligentes para facilitar o seu dia a dia', 'Conheça nossas ferramentas contábeis, trabalhistas, tributárias e empresariais. Experimente gratuitamente algumas de nossas soluções e descubra os recursos exclusivos que a FIDELIS está desenvolvendo para seus clientes.')}
     <section class="secao" id="gratuitas">
       ${cab('Ferramentas gratuitas', 'Experimente nossas ferramentas gratuitas', '')}
       <div class="cards cards-ferr2">
@@ -643,17 +643,6 @@ ${chamada(L, chT || 'Tem funcionários ou vai contratar?', chX || 'A FIDELIS cui
   if (cli) paginas[paginas.length - 1].oculta = true;
 }
 
-// CONTEÚDOS
-pagina('conteudos/', 'Conteúdos', 'Conteúdos e orientações', 'Conteúdos e orientações da FIDELIS sobre MEI, abertura de empresas, obrigações fiscais, Imposto de Renda e departamento pessoal. Em preparação.', (L) => `
-${topoPagina('Conteúdos e orientações', 'Orientações claras, revisadas por contador', 'Estamos preparando artigos e guias práticos. Cada conteúdo vai trazer a data da última revisão e a fonte normativa.')}
-    <section class="secao">
-      ${cab('Em preparação', 'Assuntos que vamos abordar')}
-      <ul class="valores">
-${C.categoriasConteudo.map((c) => `        <li>${esc(c)}</li>`).join('\n')}
-      </ul>
-    </section>
-${chamada(L)}`);
-
 // PROPOSTA
 pagina('proposta/', 'Proposta', 'Solicitar proposta', 'Solicite uma proposta à FIDELIS – Contabilidade & Consultoria. Conte a sua necessidade e receba escopo e honorários por escrito.', (L) => `
 ${topoPagina('Solicitar proposta', 'Conte um pouco sobre você', 'Leva cerca de 1 minuto. Usamos estes dados somente para responder ao seu pedido.')}
@@ -767,7 +756,7 @@ for (const r of C.redirecionamentos) {
   <style>body{font-family:system-ui,sans-serif;background:#081d30;color:#f8f5ef;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:16px}a{color:#d4af75}</style>
 </head>
 <body>
-  <p>Esta página agora faz parte do <b>FIDELIS MEI</b>.<br><a href="${alvo}">Clique aqui se não for direcionado automaticamente.</a></p>
+  <p>${r.aviso ? esc(r.aviso) : 'Esta página agora faz parte do <b>FIDELIS MEI</b>.'}<br><a href="${alvo}">Clique aqui se não for direcionado automaticamente.</a></p>
 </body>
 </html>
 `);

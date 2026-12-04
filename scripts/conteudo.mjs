@@ -32,7 +32,6 @@ export const menu = [
   { rotulo: 'Serviços', href: 'servicos/' },
   { rotulo: 'FIDELIS MEI', href: 'fidelis-mei/' },
   { rotulo: 'Ferramentas', href: 'ferramentas/' },
-  { rotulo: 'Conteúdos', href: 'conteudos/' },
   { rotulo: 'Contato', href: 'contato/' },
   { rotulo: 'Área do cliente', href: 'area-do-cliente/', botao: 'linha' },
   { rotulo: 'Solicitar proposta', href: 'proposta/', botao: 'ouro' }
@@ -133,7 +132,7 @@ export const appRecursos = [
   ['No computador e no celular', 'Instala como aplicativo, sem loja e sem baixar atualização.']
 ];
 
-/* Calendário de categorias de conteúdo (prompt 22.1) */
+/* Calendário de categorias de conteúdo (prompt 22.1). Sem uso desde 04/12/2026: o Wesley tirou a aba Conteúdos (não vai trabalhar com isso). Mantido só como registro. */
 export const categoriasConteudo = ['MEI', 'Abertura de empresas', 'Obrigações fiscais', 'Imposto de Renda', 'Simples Nacional', 'Departamento pessoal', 'Notas fiscais', 'Desenquadramento', 'Orientações financeiras'];
 
 /* Links oficiais (prompt 14). Conferir periodicamente: os portais do governo mudam de endereço. */
@@ -309,5 +308,7 @@ export const duvidasMei = [
 // Endereços antigos que viraram redirecionamento (o GitHub Pages não faz 301: página estática com refresh + canônica + link)
 export const redirecionamentos = [
   { de: 'espaco-mei/', para: 'fidelis-mei/', ancoras: { abrir: 'abertura', 'ja-sou-mei': 'servicos', 'links-oficiais': 'servicos-oficiais' } },
-  { de: 'servicos/mei/', para: 'fidelis-mei/#servicos' }
+  { de: 'servicos/mei/', para: 'fidelis-mei/#servicos' },
+  // aba Conteúdos retirada em 04/12/2026: quem tiver o endereço antigo vai para o início
+  { de: 'conteudos/', para: '', aviso: 'A página Conteúdos foi retirada do site.' }
 ];
