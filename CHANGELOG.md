@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.3 — 04/12/2026 · topo da página Ferramentas centralizado (sugestão #011)
+- O selo "Tecnologia FIDELIS", o título e o texto do topo de Ferramentas agora ficam centrados. Os topos das outras páginas não mudaram.
+
 ## 0.5.2 — 04/12/2026 · funcionalidades do aplicativo centralizadas (sugestão #010 de 04/12)
 - FIDELIS MEI: o título "Funcionalidades previstas" e a nota do aplicativo estavam presos à esquerda em telas largas; agora ficam centrados.
 - Os 7 cartões passam a se distribuir a partir do centro (3 + 3 + 1 no computador, 2 + 2 + 2 + 1 no tablet). O último cartão fica no meio, em vez de ocupar a linha inteira.

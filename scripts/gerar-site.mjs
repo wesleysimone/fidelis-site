@@ -165,8 +165,8 @@ const cab = (sobre, titulo, texto, extra = '') => `
       <h2>${esc(titulo)}</h2>${texto ? `\n      <p class="cab-txt">${texto}</p>` : ''}
     </div>`;
 
-const topoPagina = (sobre, titulo, texto) => `
-    <section class="pg-topo">
+const topoPagina = (sobre, titulo, texto, extra = '') => `
+    <section class="pg-topo${extra ? ' ' + extra : ''}">
       <div class="pg-topo-in">
         <p class="sobre-titulo">${esc(sobre)}</p>
         <h1>${esc(titulo)}</h1>
@@ -497,7 +497,7 @@ ${chamada(L, 'Conte com a FIDELIS em cada etapa do seu negócio.', 'Seja para ab
 
 // FERRAMENTAS (sugestões #007 a #009 de 03/12/2026)
 pagina('ferramentas/', 'Ferramentas', 'Ferramentas', 'Tecnologia FIDELIS: experimente gratuitamente a calculadora de salário líquido e o simulador de faturamento MEI, e conheça as ferramentas exclusivas em preparação para clientes.', (L) => `
-${topoPagina('Tecnologia FIDELIS', 'Ferramentas inteligentes para facilitar o seu dia a dia', 'Conheça nossas ferramentas contábeis, trabalhistas, tributárias e empresariais. Experimente gratuitamente algumas de nossas soluções e descubra os recursos exclusivos que a FIDELIS está desenvolvendo para seus clientes.')}
+${topoPagina('Tecnologia FIDELIS', 'Ferramentas inteligentes para facilitar o seu dia a dia', 'Conheça nossas ferramentas contábeis, trabalhistas, tributárias e empresariais. Experimente gratuitamente algumas de nossas soluções e descubra os recursos exclusivos que a FIDELIS está desenvolvendo para seus clientes.', 'pg-topo-centro')}
     <section class="secao" id="gratuitas">
       ${cab('Ferramentas gratuitas', 'Experimente nossas ferramentas gratuitas', '')}
       <div class="cards cards-ferr2">
