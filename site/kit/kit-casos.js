@@ -53,15 +53,18 @@
         h.ok(r.doc.querySelectorAll('.chamada-selos span').length === 3, `Esperava os 3 selos de atendimento em /${cam}`);
       } } },
 
-    { modulo: 'Início', nome: '"Do que você precisa?" leva a páginas que existem', async fn(h) {
+    { modulo: 'Início', nome: 'Destinos dos antigos atalhos continuam acessíveis', async fn(h) {
       const r = await buscar('');
-      const links = [...r.doc.querySelectorAll('.necessidades a')];
-      h.ok(links.length === 8, `Esperava 8 opções (achei ${links.length})`);
+      h.ok(!r.doc.querySelector('.necessidades, #necessidades'), 'A seção "Do que você precisa?" não deve mais aparecer');
+      const sec = [...r.doc.querySelectorAll('#conteudo > section')].map((x) => x.id || x.className);
+      h.ok(sec[1] === 'servicos', `"Nossos serviços" deveria vir logo após a apresentação (veio ${sec[1]})`);
+      const caminhos = [...r.doc.querySelectorAll('body a[href]')].map((a) => new URL(a.getAttribute('href'), raiz()).pathname);
       for (const n of D().necessidades) {
         const [cam, ancora] = n.href.split('#');
         const alvo = await buscar(cam);
         h.ok(alvo.ok, `Esperava a página de "${n.rotulo}"`);
         if (ancora) h.ok(!!alvo.doc.getElementById(ancora), `Esperava a seção #${ancora} em /${cam}`);
+        h.ok(caminhos.includes(new URL(cam, raiz()).pathname), `"${n.rotulo}" (/${cam}) não tem mais caminho a partir da página inicial`);
       } } },
 
     { modulo: 'Serviços', nome: 'Cada área de serviço tem sua página e lista', async fn(h) {

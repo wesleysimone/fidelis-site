@@ -42,6 +42,8 @@ export const menu = [
 ];
 
 // Área "Do que você precisa?" (prompt 6.2)
+/* Antigos atalhos "Do que você precisa?". A seção saiu da página inicial em 04/12/2026 (repetia os cartões de serviços,
+ * o FIDELIS MEI e as ferramentas). A lista fica só para o teste que confere se esses destinos continuam acessíveis. */
 export const necessidades = [
   { rotulo: 'Quero abrir um MEI', href: 'fidelis-mei/#abertura' },
   { rotulo: 'Já sou MEI', href: 'fidelis-mei/#servicos' },
@@ -185,12 +187,9 @@ export const inicioServicos = [
 ];
 
 export const inicioApp = [
-  ['financeiro', 'Controle financeiro', 'Registre suas receitas e despesas e acompanhe os resultados do seu negócio.'],
-  ['limite', 'Controle do limite do MEI', 'Acompanhe seu faturamento anual e receba alertas ao se aproximar do limite permitido.'],
-  ['crescimento', 'Planejamento e crescimento', 'Projete seu faturamento e antecipe a necessidade de migrar para outro enquadramento empresarial.'],
-  ['agenda', 'Obrigações e DAS', 'Organize seus vencimentos, pagamentos e obrigações fiscais em um só lugar.'],
-  ['relatorio', 'Relatórios financeiros', 'Acompanhe suas receitas mensais e gere relatórios em PDF para facilitar sua organização.'],
-  ['celular', 'Acesse de onde estiver', 'Utilize pelo computador ou instale o aplicativo diretamente no celular, em dispositivos compatíveis.']
+  ['financeiro', 'Organização financeira', 'Controle suas receitas e despesas em um único lugar.'],
+  ['limite', 'Controle de faturamento', 'Acompanhe o crescimento do seu negócio e o limite aplicável ao MEI.'],
+  ['agenda', 'Obrigações e vencimentos', 'Organize seus pagamentos, prazos e responsabilidades.']
 ];
 
 export const inicioSimbolos = [

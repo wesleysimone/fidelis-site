@@ -213,8 +213,8 @@ const blocoApp = (L) => `
         <div>
           <p class="sobre-titulo app-marca"><img src="${L('assets/simbolo-dourado-160.png')}" alt="" width="31" height="34">FIDELIS MEI ${selo('dev')}</p>
           <h2>Seu negócio organizado na palma da mão.</h2>
-          <p class="cab-txt">Organize suas finanças, acompanhe seu faturamento e mantenha suas obrigações em dia com o FIDELIS MEI.</p>
-          <p class="cab-txt"><b>Incluso nos planos de acompanhamento contábil elegíveis da FIDELIS, sem cobrança adicional.</b> Também poderá ser contratado separadamente.</p>
+          <p class="cab-txt">Uma solução desenvolvida para facilitar a gestão do microempreendedor, reunindo organização financeira, controle de faturamento e acompanhamento das obrigações.</p>
+          <p class="cab-txt"><b>O aplicativo será incluso nos planos contábeis elegíveis da FIDELIS, sem cobrança adicional, após seu lançamento.</b></p>
           <div class="hero-acoes"><a class="btn btn-ouro" href="${L('fidelis-mei/#aplicativo')}">Conheça o FIDELIS MEI</a></div>
         </div>
         <div>
@@ -298,20 +298,13 @@ pagina('', 'Início', 'Início', 'Contabilidade e consultoria em Brasília para 
         <div class="hero-txt">
           <p class="sobre-titulo">${esc(E.nomeCompleto)}</p>
           <h1>Segurança para o seu negócio. <em>Confiança para o seu futuro.</em></h1>
-          <p class="hero-sub">Soluções contábeis, tributárias e trabalhistas para quem deseja empreender com tranquilidade, organização e segurança.</p>
+          <p class="hero-sub">Soluções contábeis, tributárias e trabalhistas para pessoas e empresas, unindo conhecimento técnico, tecnologia e atendimento personalizado para oferecer segurança, organização e confiança.</p>
           <div class="hero-acoes">
             <a class="btn btn-ouro" href="${L('servicos/')}" id="hero-servicos">Conheça nossos serviços</a>
             <a class="btn btn-linha" href="${L('proposta/')}">Solicitar proposta</a>
           </div>
         </div>
         <div class="hero-simbolo"><img src="${L('assets/simbolo-dourado.png')}" alt="Símbolo da FIDELIS: letra F dourada com cruz, coluna e arco ascendente" width="550" height="600"></div>
-      </div>
-    </section>
-
-    <section class="secao" id="necessidades">
-      ${cab('Como podemos ajudar', 'Do que você precisa?')}
-      <div class="necessidades">
-${C.necessidades.map((n) => `        <a href="${L(n.href)}">${esc(n.rotulo)}<span aria-hidden="true">→</span></a>`).join('\n')}
       </div>
     </section>
 
@@ -337,14 +330,17 @@ ${ferramentasInicio(L)}
       <div class="prop-in">
         <div class="prop-txt">
           <p class="sobre-titulo">Quem somos</p>
-          <h2>FIDELIS: contabilidade com propósito e compromisso.</h2>
-          <p>FIDELIS vem do latim e significa fiel, leal e digno de confiança.</p>
-          <p>Nascemos com o propósito de oferecer soluções contábeis, tributárias e trabalhistas, unindo conhecimento técnico, tecnologia e atendimento personalizado.</p>
-          <p>Nossa atuação é fundamentada em princípios cristãos, que se refletem na honestidade, na responsabilidade, na ética e no compromisso com cada cliente.</p>
-          <p>Acreditamos que a contabilidade vai além dos números: é uma ferramenta de segurança, organização e crescimento.</p>
-          <p><a class="link-seta" href="${L('sobre/')}">Conheça a FIDELIS →</a></p>
+          <h2>Contabilidade com propósito e compromisso.</h2>
+          <p>FIDELIS significa fiel, leal e digno de confiança.</p>
+          <p>Inspirados em princípios cristãos, unimos conhecimento técnico, ética e tecnologia para servir pessoas e empresas com responsabilidade e dedicação.</p>
+          <p><a class="link-seta" href="${L('sobre/')}">Conheça nossa história e nossos valores →</a></p>
         </div>
-${simbolosIcones(C.inicioSimbolos)}
+        <div class="marca-card">
+          <img src="${L('assets/simbolo-dourado.png')}" alt="Emblema oficial da FIDELIS" width="550" height="600" loading="lazy">
+          <p class="marca-card-nome">FIDELIS</p>
+          <p class="marca-card-sub">Contabilidade &amp; Consultoria</p>
+          <p class="marca-card-slogan">${esc(E.slogan)}.</p>
+        </div>
       </div>
     </section>
 

@@ -544,3 +544,14 @@ html:has(.nav-interna) { scroll-padding-top: calc(var(--topo-h) + var(--kit-barr
 .valores.portal li div { display: block; }
 .secao-portal .centro { margin-top: 26px; }
 .valores.portal svg { width: 42px; height: 42px; padding: 10px; background: var(--marinho); border-radius: 10px; stroke: var(--ouro); box-sizing: border-box; }
+
+/* ===== v0.6.2 — página inicial mais objetiva (04/12/2026) ===== */
+.marca-card { background: linear-gradient(160deg, var(--marinho-2), var(--marinho)); border: 1px solid rgba(212, 175, 117, .45); border-radius: var(--raio); padding: 40px 28px 34px; text-align: center; box-shadow: 0 18px 40px rgba(8, 29, 48, .18); position: relative; }
+.marca-card::before { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(212, 175, 117, .22); border-radius: calc(var(--raio) - 4px); pointer-events: none; }
+.marca-card img { width: 128px; height: auto; filter: drop-shadow(0 10px 22px rgba(0, 0, 0, .35)); }
+.marca-card-nome { font-family: var(--titulo); font-size: 2rem; letter-spacing: .2em; color: var(--ouro); margin: 16px 0 0 !important; line-height: 1; }
+.marca-card-sub { font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: var(--bege) !important; margin: 8px 0 0 !important; }
+.marca-card-slogan { font-family: var(--titulo); color: var(--ouro-claro) !important; font-size: 1.1rem; margin: 18px auto 0 !important; padding-top: 16px; border-top: 1px solid rgba(212, 175, 117, .4); max-width: 260px; }
+.marca-card img { display: block; margin: 0 auto; }
+.marca-card-slogan { max-width: 320px; white-space: nowrap; }
+#fidelis-mei .lista-recursos { grid-template-columns: 1fr; max-width: 440px; }

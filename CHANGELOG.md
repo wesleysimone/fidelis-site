@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.2 — 04/12/2026 · página inicial mais objetiva
+- Abertura: só a descrição mudou. O título e os 2 botões continuam iguais.
+- Saiu a seção "Do que você precisa?" (8 atalhos). "Nossos serviços" vem logo após a abertura. Um teste confere que todos os antigos destinos continuam acessíveis a partir da página inicial.
+- FIDELIS MEI: descrição nova, a frase "incluso nos planos contábeis elegíveis, sem cobrança adicional, após seu lançamento" e 3 destaques em vez de 6. A contratação separada fica só na página FIDELIS MEI.
+- Quem somos: texto curto, link "Conheça nossa história e nossos valores" e, à direita, o emblema oficial em um cartão azul-marinho com o slogan, no lugar dos 3 cartões dos símbolos (que continuam na página Sobre).
+
 ## 0.6.1 — 04/12/2026 · formulário de solicitação e Área do Cliente
 - **Formulário** (`/proposta/`): título "Como podemos ajudar você?", e-mail novo e pelo menos um contato obrigatório (e-mail ou telefone). Perfil com 6 opções, finalidade (proposta, dúvida, suporte, interesse no aplicativo, outros) e **área → serviço** dependentes, com 7 áreas e uma opção de orientação em cada uma. Título e botão mudam conforme a finalidade, e os links antigos (`?interesse=`) continuam preenchendo tudo.
 - Cadastro único de perfis, finalidades, áreas e serviços em `conteudo.mjs` (vai para `dados.js`), pronto para o FIDELIS ADMIN. Saíram as listas duplicadas `meiAssuntos` e `atendimentoAssuntos`.
