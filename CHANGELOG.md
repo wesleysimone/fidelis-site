@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.2 — 04/12/2026 · funcionalidades do aplicativo centralizadas (sugestão #010 de 04/12)
+- FIDELIS MEI: o título "Funcionalidades previstas" e a nota do aplicativo estavam presos à esquerda em telas largas; agora ficam centrados.
+- Os 7 cartões passam a se distribuir a partir do centro (3 + 3 + 1 no computador, 2 + 2 + 2 + 1 no tablet). O último cartão fica no meio, em vez de ocupar a linha inteira.
+
 ## 0.5.1 — 03/12/2026 · ferramentas gratuitas × exclusivas (sugestões #006 a #010)
 - FIDELIS MEI: cabeçalho do aplicativo centralizado (#006). Na seção Ferramentas da página, só o simulador de faturamento tem link; MEI x ME e custo de contratação aparecem com cadeado.
 - Ferramentas: novo topo "Tecnologia FIDELIS" (#007); 2 ferramentas gratuitas com "Experimentar ferramenta" e 4 exclusivas para clientes, com cadeado e sem link (#008); chamada "Seja cliente FIDELIS"; seção "Exclusividade FIDELIS" com 4 categorias de recursos planejados e a chamada "Quero ser cliente FIDELIS" (#009).
