@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 — 04/12/2026 · Central de Atendimento e rodapé em 4 colunas
+- **Contato** virou **Central de Atendimento**: novo cabeçalho e 4 opções (contratar, dúvida, já sou cliente, suporte às ferramentas), cada uma com a sua situação ("Atendimento em preparação" / "Em desenvolvimento"). Abaixo, "Nossos canais de atendimento", que só mostra o que está cadastrado.
+- Formulário: novo grupo "Atendimento" (dúvida e suporte às ferramentas), com o botão "Enviar solicitação". Continua mostrando só a prévia enquanto não houver WhatsApp oficial.
+- **Rodapé global** em 4 colunas: FIDELIS, Nossos serviços, Atendimento e Institucional. "Instalar o app no celular" virou "Adicionar o site FIDELIS à tela inicial". Espaço preparado para CNPJ, CRC, responsável e endereço, que só aparecem quando cadastrados.
+- Dados da empresa centralizados em `empresa` (`conteudo.mjs`), com `redes` e `horario`, prontos para virem do FIDELIS ADMIN.
+- Barra de testes: casos novos da Central de Atendimento e do rodapé.
+
 ## 0.5.4 — 04/12/2026 · topos centralizados e aba Conteúdos retirada
 - O topo azul-marinho de todas as páginas (selo, título, texto e botões) agora fica centralizado, igual ao de Ferramentas.
 - A aba **Conteúdos** saiu do menu e do sitemap, a pedido do Wesley (não vai trabalhar com isso). O endereço antigo `/conteudos/` leva ao início, com um link de reserva.

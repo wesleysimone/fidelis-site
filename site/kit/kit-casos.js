@@ -181,6 +181,30 @@
       const mapa = await (await fetch(new URL('sitemap.xml', raiz()))).text();
       h.ok(!EXCL.some((e) => mapa.includes('ferramentas/' + e + '/')), 'As páginas exclusivas não devem estar no sitemap'); } },
 
+    { modulo: 'Atendimento', nome: 'Central de Atendimento: 4 opções que levam a destinos existentes', async fn(h) {
+      const r = await buscar('contato/');
+      const cards = [...r.doc.querySelectorAll('.card-atd')];
+      h.ok(cards.length === 4, `Esperava 4 cartões de atendimento (achei ${cards.length})`);
+      const prop = await buscar('proposta/');
+      for (const c of cards) {
+        const href = c.querySelector('a.btn').getAttribute('href');
+        const alvo = await buscar(href.replace(/^(\.\.\/)+/, '').split('?')[0]);
+        h.ok(alvo.ok, `Destino não abre: ${href}`);
+        const v = href.split('interesse=')[1];
+        if (v) h.ok(!!prop.doc.querySelector(`#f-servico option[value="${v}"]`), `Assunto "${v}" não existe no formulário`);
+      }
+      h.ok(/Atendimento online/.test(r.doc.querySelector('#canais').textContent), 'Esperava "Atendimento online" nos canais'); } },
+
+    { modulo: 'Rodapé', nome: 'Rodapé igual em todas as páginas, com 4 colunas', async fn(h) {
+      for (const cam of ['', 'sobre/', 'contato/', 'ferramentas/', 'fidelis-mei/']) {
+        const r = await buscar(cam), rod = r.doc.querySelector('.rodape');
+        const tits = [...rod.querySelectorAll('.rod-col h2')].map((x) => x.textContent.trim()).join(' | ');
+        h.ok(tits === 'Nossos serviços | Atendimento | Institucional', `/${cam}: colunas do rodapé fora do padrão (${tits})`);
+        h.ok(!/Instalar o app/.test(rod.textContent), `/${cam}: ainda diz "Instalar o app"`);
+        h.ok(/Adicionar o site FIDELIS à tela inicial/.test(rod.textContent), `/${cam}: falta "Adicionar o site FIDELIS à tela inicial"`);
+        if (!D().whatsapp) h.ok(!rod.querySelector('a[href*="wa.me"], a[href^="mailto:"]'), `/${cam}: rodapé mostra contato não cadastrado`);
+      } } },
+
     { modulo: 'Proposta', nome: 'Formulário avisa o que falta', async fn(h) {
       if (!document.getElementById('form-orc')) { h.passo('Abra /proposta/ para testar o formulário com cliques (este caso só roda lá)'); return; }
       const t = semAbrir();

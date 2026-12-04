@@ -46,7 +46,7 @@
       if (op && op.dataset.perfil && !$('#f-tipo').value) $('#f-tipo').value = op.dataset.perfil;
       const soInteresse = servicoSel.value === 'app-interesse';
       if (avisoInteresse) avisoInteresse.hidden = !soInteresse;
-      $('#form-enviar').textContent = soInteresse ? 'Registrar meu interesse' : 'Enviar pedido';
+      $('#form-enviar').textContent = soInteresse ? 'Registrar meu interesse' : /^atendimento-/.test(servicoSel.value) ? 'Enviar solicitação' : 'Enviar pedido';
     };
     if (interesse) {
       if ($(`#f-servico option[value="${CSS.escape(interesse)}"]`)) servicoSel.value = interesse;
@@ -78,7 +78,7 @@
         return;
       }
       const texto = [
-        servico.value === 'app-interesse' ? 'Olá, FIDELIS! Tenho interesse no Aplicativo FIDELIS MEI (ainda não é contratação).' : 'Olá, FIDELIS! Gostaria de uma proposta.',
+        { 'app-interesse': 'Olá, FIDELIS! Tenho interesse no Aplicativo FIDELIS MEI (ainda não é contratação).', 'atendimento-duvida': 'Olá, FIDELIS! Tenho uma dúvida.', 'atendimento-suporte': 'Olá, FIDELIS! Preciso de suporte com as ferramentas do site.' }[servico.value] || 'Olá, FIDELIS! Gostaria de uma proposta.',
         `*Nome:* ${nome}`,
         `*WhatsApp:* ${$('#f-tel').value}`,
         tipo.value && `*Perfil:* ${tipo.selectedOptions[0].text}`,

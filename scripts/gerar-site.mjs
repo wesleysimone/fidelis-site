@@ -36,6 +36,13 @@ const ICONES = {
   maleta: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12.5h18M11 12.5v2h2v-2"/>',
   custo: '<circle cx="9" cy="7" r="3.5"/><path d="M2 21c0-3.9 3.1-7 7-7 1.4 0 2.7.4 3.8 1.1"/><circle cx="18" cy="17" r="4"/><path d="M18 15v4"/>',
   balanca: '<path d="M12 3v18M8 21h8M5 7h14M5 7l-3 7c0 1.7 1.3 2.5 3 2.5s3-.8 3-2.5zM19 7l-3 7c0 1.7 1.3 2.5 3 2.5s3-.8 3-2.5z"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4zM9 9.5h6M9 12.5h4"/>',
+  usuario: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+  suporte: '<path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H4zM17 14h3v5h-3zM20 19c0 1.7-1.6 2.5-4 2.5h-2"/>',
+  local: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  online: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>',
+  email: '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/>',
+  relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   cadeado: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/>',
   percentual: '<path d="M19 5L5 19M7 9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM17 19.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/>',
   alerta: '<path d="M12 3l9.5 17H2.5zM12 10v4.5M12 17.5v.01"/>',
@@ -119,24 +126,33 @@ ${corpo(L)}
         <div class="marca"><img src="${L('assets/simbolo-dourado-160.png')}" alt="" width="34" height="37"><span><b>FIDELIS</b><small>Contabilidade &amp; Consultoria</small></span></div>
         <p class="rod-slogan">${esc(E.slogan)}.</p>
         <p>${esc(E.cidade)}</p>
+        <p>Atendimento online</p>
+${(E.redes || []).filter((r) => r.url).map((r) => `        <p><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.nome)}</a></p>\n`).join('')}      </div>
+      <div class="rod-col">
+        <h2>Nossos serviços</h2>
+${C.rodapeServicos.map(([t, href]) => `        <p><a href="${L(href)}">${esc(t)}</a></p>`).join('\n')}
       </div>
       <div class="rod-col">
-        <h2>Contato</h2>
-        ${E.whatsapp ? `<p>WhatsApp: <a class="js-whats" href="${zap('Olá! Vim pelo site da FIDELIS.')}">${esc(E.telefone || E.whatsapp)}</a></p>` : ''}
+        <h2>Atendimento</h2>
+        <p><a href="${L('contato/')}">Central de Atendimento</a></p>
+        <p><a href="${L('proposta/')}">Solicitar proposta</a></p>
+        <p><a href="${L('area-do-cliente/')}">Área do cliente</a></p>
         ${E.email ? `<p>E-mail: <a href="mailto:${esc(E.email)}">${esc(E.email)}</a></p>` : ''}
-        ${E.instagram ? `<p>Instagram: <a href="https://instagram.com/${esc(E.instagram)}" target="_blank" rel="noopener">@${esc(E.instagram)}</a></p>` : ''}
-        <p><a href="${L('proposta/')}">Fale com a FIDELIS pelo formulário</a></p>
+        ${E.whatsapp ? `<p>WhatsApp: <a class="js-whats" href="${zap('Olá! Vim pelo site da FIDELIS.')}">${esc(E.telefone || E.whatsapp)}</a></p>` : ''}
+        ${E.telefone && !E.whatsapp ? `<p>Telefone: <a href="tel:+${esc(E.telefone.replace(/\D/g, ''))}">${esc(E.telefone)}</a></p>` : ''}
+        ${E.horario ? `<p>${esc(E.horario)}</p>` : ''}
       </div>
       <div class="rod-col">
         <h2>Institucional</h2>
         <p><a href="${L('sobre/')}">Sobre a FIDELIS</a></p>
         <p><a href="${L('privacidade/')}">Política de privacidade</a></p>
         <p><a href="${L('termos/')}">Termos de uso</a></p>
-        <p><a href="#" data-instalar class="link-instalar">📲 Instalar o app no celular</a></p>
+        <p><a href="#" data-instalar class="link-instalar">Adicionar o site FIDELIS à tela inicial</a></p>
       </div>
       <div class="rod-legal">
-        ${E.razaoSocial || E.cnpj ? `<p>${[E.razaoSocial && esc(E.razaoSocial), E.cnpj && 'CNPJ ' + esc(E.cnpj)].filter(Boolean).join(' · ')}</p>` : ''}
-        ${E.responsavel ? `<p>Responsável técnico: ${esc(E.responsavel)}${E.crc ? ' · ' + esc(E.crc) : ''}</p>` : ''}
+        ${/* espaço da identificação empresarial: cada linha só aparece quando o dado for cadastrado */ ''}${E.razaoSocial || E.cnpj ? `<p>${[E.razaoSocial && esc(E.razaoSocial), E.cnpj && 'CNPJ ' + esc(E.cnpj)].filter(Boolean).join(' · ')}</p>` : ''}
+        ${E.responsavel || E.crc ? `<p>${[E.responsavel && 'Responsável técnico: ' + esc(E.responsavel), E.crc && esc(E.crc)].filter(Boolean).join(' · ')}</p>` : ''}
+        ${E.endereco ? `<p>${esc(E.endereco)}</p>` : ''}
         <p class="aviso-prot">Protótipo para aprovação · conteúdo em revisão · v${VERSAO}</p>
       </div>
     </div>
@@ -666,6 +682,9 @@ ${C.gruposServicos.map((g) => `            <option value="${g.id}">${esc(g.titul
             <optgroup label="Microempreendedor (MEI)">
 ${C.meiAssuntos.map(([v, t, perfil]) => `              <option value="${v}" data-perfil="${perfil}">${esc(t)}</option>`).join('\n')}
             </optgroup>
+            <optgroup label="Atendimento">
+${C.atendimentoAssuntos.map(([v, t]) => `              <option value="${v}">${esc(t)}</option>`).join('\n')}
+            </optgroup>
             <option value="outro">Outro / ainda não sei</option>
           </select>
         </label>
@@ -693,24 +712,30 @@ ${topoPagina('Área do cliente', 'Portal do Cliente FIDELIS', 'Documentos, obrig
     </section>`);
 
 // CONTATO
-pagina('contato/', 'Contato', 'Contato', `Fale com a FIDELIS – Contabilidade & Consultoria em ${E.cidade}. WhatsApp, e-mail e solicitação de proposta.`, (L) => `
-${topoPagina('Contato', 'Fale com a FIDELIS', '')}
-    <section class="secao">
-      <div class="contato-in">
-        <div class="contato-info">
-          ${E.whatsapp ? `<div class="bloco"><h2>WhatsApp</h2><p><a class="btn btn-marinho js-whats" href="${zap('Olá! Vim pelo site da FIDELIS.')}">Conversar pelo WhatsApp</a></p></div>` : ''}
-          ${E.email ? `<div class="bloco"><h2>E-mail</h2><p><a href="mailto:${esc(E.email)}">${esc(E.email)}</a></p></div>` : ''}
-          ${E.horario ? `<div class="bloco"><h2>Atendimento</h2><p>${esc(E.horario)}</p></div>` : ''}
-          <div class="bloco"><h2>Localização</h2><p>${esc(E.cidade)}${E.endereco ? `<br>${esc(E.endereco)}` : ''}</p>
-            ${E.endereco ? `<div class="acoes-mapa"><a class="btn btn-marinho btn-peq" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(E.endereco)}">Como chegar</a> <a class="btn btn-linha-escura btn-peq" target="_blank" rel="noopener" href="https://waze.com/ul?q=${encodeURIComponent(E.endereco)}&navigate=yes">Abrir no Waze</a></div>` : ''}
+pagina('contato/', 'Contato', 'Central de Atendimento', `Central de Atendimento da FIDELIS – Contabilidade & Consultoria, em ${E.cidade} e online: solicite uma proposta, tire dúvidas, acesse a área do cliente ou peça suporte às ferramentas.`, (L) => `
+${topoPagina('Central de atendimento', 'Fale com a FIDELIS', 'Estamos à disposição para esclarecer suas dúvidas, conhecer suas necessidades e apresentar soluções contábeis para você e sua empresa.')}
+    <section class="secao" id="atendimento">
+      ${cab('Atendimento', 'Como podemos atender você?', 'Escolha a opção mais adequada à sua necessidade.')}
+      <div class="atendimento">
+${C.atendimentoOpcoes.map(([ic, t, d, botao, href, sit], i) => `        <article class="card card-atd">
+          ${icone(ic)}
+          <div class="atd-txt">
+            ${sit ? `<span class="tag-acesso tag-sit">${esc(sit)}</span>` : ''}<h3>${esc(t)}</h3>
+            <p>${esc(d)}</p>
+            <span class="atd-rodape"><a class="btn ${i === 0 ? 'btn-ouro' : 'btn-linha-escura'} btn-peq" href="${L(href)}">${esc(botao)}</a></span>
           </div>
-        </div>
-        <div class="card contato-cta">
-          <h2>Prefere explicar com calma?</h2>
-          <p>Preencha o pedido de proposta. Respondemos com o escopo e os honorários por escrito.</p>
-          <a class="btn btn-ouro" href="${L('proposta/')}">Solicitar proposta</a>
-        </div>
+        </article>`).join('\n')}
       </div>
+      ${E.whatsapp ? '' : '<p class="nota nota-valid">Situação atual: os pedidos ainda não são registrados pelo site. Os formulários montam uma prévia da mensagem, e o envio será ativado com o WhatsApp oficial e, depois, com a Central de Atendimento da FIDELIS.</p>'}
+    </section>
+
+    <section class="secao secao-creme secao-canais" id="canais">
+      <h2 class="canais-tit">Nossos canais de atendimento</h2>
+      <ul class="canais">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES.local}</svg>${esc(E.cidade)}</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES.online}</svg>Atendimento online</li>
+${E.email ? `        <li><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES.email}</svg><a href="mailto:${esc(E.email)}">${esc(E.email)}</a></li>\n` : ''}${E.whatsapp ? `        <li><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES.chat}</svg><a class="js-whats" href="${zap('Olá! Vim pelo site da FIDELIS.')}">WhatsApp ${esc(E.telefone || '')}</a></li>\n` : ''}${E.telefone && !E.whatsapp ? `        <li><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES.chat}</svg><a href="tel:+${esc(E.telefone.replace(/\D/g, ''))}">${esc(E.telefone)}</a></li>\n` : ''}${E.horario ? `        <li><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES.relogio}</svg>${esc(E.horario)}</li>\n` : ''}      </ul>${E.endereco ? `
+      <p class="centro acoes-mapa"><a class="btn btn-marinho btn-peq" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(E.endereco)}">Como chegar</a> <a class="btn btn-linha-escura btn-peq" target="_blank" rel="noopener" href="https://waze.com/ul?q=${encodeURIComponent(E.endereco)}&navigate=yes">Abrir no Waze</a></p>` : ''}
     </section>`);
 
 // PRIVACIDADE e TERMOS (minutas)

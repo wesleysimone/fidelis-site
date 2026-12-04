@@ -84,7 +84,7 @@ window.FIDELIS = {
     },
     {
       "caminho": "contato/",
-      "titulo": "Contato",
+      "titulo": "Central de Atendimento",
       "area": "Contato"
     },
     {

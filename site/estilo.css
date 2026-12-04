@@ -504,3 +504,33 @@ html:has(.nav-interna) { scroll-padding-top: calc(var(--topo-h) + var(--kit-barr
   .cta-tec .btn { width: 100%; }
 }
 @media (max-width: 560px) { .categorias { grid-template-columns: 1fr; } }
+
+/* ===== v0.6.0 — Central de Atendimento (Contato) e rodapé em 4 colunas (04/12/2026) ===== */
+.atendimento { display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 1fr; gap: 20px; max-width: 980px; margin: 0 auto; }
+.card-atd { display: flex; flex-direction: row; align-items: stretch; gap: 16px; padding: 24px 22px; border-top: 3px solid var(--ouro); }
+.card-atd .ic { margin: 0; align-self: flex-start; }
+.atd-txt { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.atd-txt h3 { font-size: 1.05rem; margin: 0; }
+.atd-txt p { color: var(--texto); margin: 0; }
+.atd-rodape { margin-top: auto; padding-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.atd-rodape .btn { white-space: nowrap; }
+.tag-sit { background: #fff1d6; color: #6b4e14; }
+.secao-canais { padding-top: 40px; padding-bottom: 40px; text-align: center; }
+.canais-tit { font-size: 1.25rem; margin: 0 auto 18px; text-align: center; }
+.canais { list-style: none; padding: 0; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 980px; }
+.canais li { display: inline-flex; align-items: center; gap: 9px; background: var(--branco); border: 1px solid rgba(161, 124, 64, .3); border-radius: 999px; padding: 9px 18px; font-weight: 600; color: var(--marinho); font-size: .93rem; }
+.canais svg { width: 20px; height: 20px; fill: none; stroke: var(--ouro-escuro); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.canais a { color: var(--marinho); }
+.acoes-mapa { margin-top: 18px; }
+
+/* Rodapé global: 4 colunas */
+.rodape-in { grid-template-columns: 1.25fr 1fr 1fr 1fr; }
+.link-instalar::before { content: "📲 "; }
+@media (max-width: 1000px) { .rodape-in { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) {
+  .atendimento { grid-template-columns: 1fr; grid-auto-rows: auto; }
+}
+@media (max-width: 560px) {
+  .rodape-in { grid-template-columns: 1fr; }
+  .card-atd { flex-direction: column; }
+}

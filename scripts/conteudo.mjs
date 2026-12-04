@@ -4,6 +4,9 @@
  * Depois de editar: node scripts/gerar-site.mjs
  */
 
+/* CONFIGURAÇÃO CENTRAL DOS DADOS DA EMPRESA
+ * Hoje fica aqui; no futuro virá do painel FIDELIS ADMIN, sem editar página por página.
+ * Campo vazio = o site esconde o campo e o botão correspondente (rodapé, Contato e topo). */
 export const empresa = {
   nome: 'FIDELIS',
   nomeCompleto: 'FIDELIS – Contabilidade & Consultoria',
@@ -19,7 +22,8 @@ export const empresa = {
   razaoSocial: 'FIDELIS – Contabilidade & Consultoria', // autorizado pelo Wesley em 27/11/2026 (sem CNPJ ainda)
   responsavel: '',       // nome do contador responsável
   crc: '',               // ex.: 'CRC-DF 000000/O-0'
-  horario: ''
+  horario: '',          // ex.: 'Segunda a sexta, das 8h às 18h'
+  redes: []             // ex.: [{ nome: 'Instagram', url: 'https://instagram.com/...' }]
 };
 
 // URL pública (usada no sitemap e no Open Graph)
@@ -306,6 +310,27 @@ export const duvidasMei = [
 ];
 
 // Endereços antigos que viraram redirecionamento (o GitHub Pages não faz 301: página estática com refresh + canônica + link)
+/* Central de Atendimento (página Contato, 04/12/2026). [ícone, título, texto, botão, destino, situação] */
+export const atendimentoOpcoes = [
+  ['maleta', 'Quero contratar um serviço', 'Conheça nossas soluções e solicite uma proposta personalizada.', 'Solicitar proposta', 'proposta/', ''],
+  ['chat', 'Tenho uma dúvida', 'Envie sua dúvida sobre nossos serviços ou atendimento.', 'Iniciar atendimento', 'proposta/?interesse=atendimento-duvida', 'Atendimento em preparação'],
+  ['usuario', 'Já sou cliente FIDELIS', 'Acompanhe suas solicitações, documentos e serviços contratados.', 'Acessar área do cliente', 'area-do-cliente/', 'Em desenvolvimento'],
+  ['suporte', 'Suporte às ferramentas', 'Solicite auxílio relacionado às ferramentas e soluções digitais da FIDELIS.', 'Solicitar suporte', 'proposta/?interesse=atendimento-suporte', 'Atendimento em preparação']
+];
+// assuntos do formulário usados pela Central de Atendimento (até existir o formulário próprio de atendimento)
+export const atendimentoAssuntos = [
+  ['atendimento-duvida', 'Atendimento · Dúvida sobre serviços ou atendimento'],
+  ['atendimento-suporte', 'Atendimento · Suporte às ferramentas digitais']
+];
+
+// Rodapé: coluna "Nossos serviços"
+export const rodapeServicos = [
+  ['Contabilidade Empresarial', 'servicos/empresas/'],
+  ['Serviços para o MEI', 'fidelis-mei/#servicos'],
+  ['Imposto de Renda', 'servicos/imposto-de-renda/'],
+  ['Departamento Pessoal e Consultoria Trabalhista', 'servicos/trabalhista/']
+];
+
 export const redirecionamentos = [
   { de: 'espaco-mei/', para: 'fidelis-mei/', ancoras: { abrir: 'abertura', 'ja-sou-mei': 'servicos', 'links-oficiais': 'servicos-oficiais' } },
   { de: 'servicos/mei/', para: 'fidelis-mei/#servicos' },

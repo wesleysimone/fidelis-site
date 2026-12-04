@@ -2,7 +2,7 @@
 window.KIT_CONFIG = {
   nome: 'FIDELIS Contabilidade & Consultoria',
   prefixo: 'fid',
-  versao: '0.5.4',
+  versao: '0.6.0',
   cor: '#081D30',
   responsavel: 'Wesley',
   adminLocal: 'wesley',
